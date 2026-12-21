@@ -443,7 +443,7 @@ const ORD = id => `<div class="ord" data-ord="${id}"></div>`;
 const TF = id => `<div class="tf" data-tf="${id}"></div>`;
 const FLD = (id, label, rows) => `<div class="fld"><label for="${id}">${label}</label>${rows === 0 ? `<input id="${id}" data-save>` : `<textarea id="${id}" rows="${rows || 2}" data-save placeholder="Tulis jawabanmu di sini…"></textarea>`}</div>`;
 const THINK = (id, qs) => `<div class="think">${qs.map((q, i) => `<div class="card"><b><i>${i + 1}</i>${q}</b><textarea id="${id}-${i}" rows="2" data-save placeholder="Tulis pendapatmu…"></textarea></div>`).join('')}</div>`;
-const VID = k => `<div class="vid" data-vid="${k}"><div class="pl"><svg><use href="#i-play"/></svg></div><div><b>${VIDEOS[k].judul}</b><span class="note" style="color:#d9f0d2">Tonton bersama guru, lalu diskusikan isinya.</span><br><a href="${VIDEOS[k].url}" target="_blank" rel="noopener">Tonton di YouTube</a><label>Putar video dari perangkat<input type="file" accept="video/*" data-act="vfile"></label></div></div>`;
+const VID = k => `<div class="vid" data-vid="${k}"><div class="pl"><svg><use href="#i-play"/></svg></div><div><b>${VIDEOS[k].judul}</b><span class="note" style="color:#d9f0d2">Tonton bersama guru, lalu diskusikan isinya.</span><br><a href="${VIDEOS[k].url}" target="_blank" rel="noopener">Tonton di YouTube</a></div></div>`;
 const SIM = (name, extra) => `<div class="sim" data-sim="${name}">${extra || ''}</div>`;
 
 /* ============ data glosarium ============ */
