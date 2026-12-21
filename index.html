@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLODUH – Flipbook Tumpek Uduh</title>
+<meta name="claude:search" content="Flipbook digital interaktif FLODUH untuk IPAS kelas V SD tentang pelestarian lingkungan berbasis tradisi Tumpek Uduh di Bali. Siswa membalik halaman seperti buku, mendengarkan narasi, mengerjakan kuis berskor, permainan seret-lepas, simulasi erosi dan keseimbangan lingkungan, lembar kerja digital, dan jurnal menanam. Bernuansa hijau daun dan emas payung Bali dengan ilustrasi kartun anak sekolah. Disebut juga e-book, buku digital, atau media pembelajaran interaktif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#dcebc4,#0f2214);--desk2:light-dark(#c9e0a8,#163019);--ink:#1d2b1a;--soft:#4b5a45;--paper:#fffdf5;--leaf:#2e7d32;--leafd:#1b5e20;--leafl:#e6f3dc;--gold:#f2b705;--goldl:#fff3c4;--hib:#d8402f;--hibl:#fde4e0;--sky:#2b8ac4;--skyl:#e1f1fb;--line:#d6e5c8;--bar:light-dark(#ffffffe6,#132a17e6);--barink:light-dark(#1d2b1a,#eef6e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,var(--desk2),var(--desk));color:var(--ink);font:500 15px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="currentColor"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3z" fill="currentColor"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+ <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C9 4 4 9 4 16c0 1.5.3 2.8.8 4C7 13 11 10 16 8c-4 3-7 6.5-9 12.5C17 20 20 13 20 4z" fill="currentColor"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5C6 4 9 4 12 6c3-2 6-2 9-.5V19c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/></symbol>
+ <symbol id="i-tree" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="currentColor"/><path d="M12 13v8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8H8M8 1v6h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<style>
+.top{position:fixed;inset:0 0 auto;height:58px;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--bar);color:var(--barink);backdrop-filter:blur(10px);z-index:30;border-bottom:1px solid #2e7d3226}
+.logo{display:flex;align-items:center;gap:8px;font:800 22px/1 "Baloo 2",Nunito,sans-serif;color:var(--leaf);letter-spacing:.5px;flex:none}
+:root[data-theme=dark] .logo{color:#9ad48f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{color:#9ad48f}}
+.logo span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--leaf);color:#fff}
+.logo svg{width:20px;height:20px}
+.ptitle{flex:1;font-weight:800;font-size:14px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:transparent;display:grid;place-items:center;color:inherit;flex:none}
+.ib:hover{background:#2e7d321f}.ib svg{width:22px;height:22px}
+.ib.on{background:var(--gold);color:#3a2b00}
+.pts{display:flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;background:var(--goldl);color:#5b4300;font-weight:800;flex:none}
+.pts svg{width:18px;height:18px;color:#d89a00}
+.pts.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.25)}}
+@media(max-width:560px){.ptitle{display:none}.top{gap:2px;padding:0 6px}.logo{font-size:19px;flex:1}}
+@media(max-width:430px){.logo{font-size:0;gap:0}.top .ib{width:40px}}
+.stage{position:fixed;inset:58px 0 64px;display:grid;place-items:center;padding:10px}
+.bookwrap{width:min(100%,1180px);display:flex;align-items:center;justify-content:center}
+#book{margin:auto;max-width:min(100%,calc((100dvh - 142px) / .7))!important}
+@media(max-width:560px){#book{max-width:min(100%,calc((100dvh - 142px) / 1.4))!important}}
+.stf__parent .sim canvas{position:static;width:100%;height:auto}
+.bot{position:fixed;inset:auto 0 0;height:64px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--bar);color:var(--barink);backdrop-filter:blur(10px);z-index:30;border-top:1px solid #2e7d3226}
+.nav{width:48px;height:48px;border-radius:50%;border:0;background:var(--leaf);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 12px #1b5e2040}
+.nav:disabled{opacity:.35}.nav svg{width:24px;height:24px}
+#slider{flex:1;accent-color:var(--leaf);height:28px}
+.pno{font-weight:800;min-width:74px;text-align:center;font-size:14px}
+.loading{position:fixed;inset:0;display:grid;place-items:center;font:800 20px "Baloo 2",Nunito,sans-serif;color:var(--leaf);z-index:5}
+</style>
+<header class="top">
+ <div class="logo"><span><svg><use href="#i-leaf"/></svg></span>FLODUH</div>
+ <div class="ptitle" id="ptitle">Sampul</div>
+ <div class="pts" id="pts" title="Daun Poin yang sudah kamu kumpulkan"><svg><use href="#i-leaf"/></svg><b id="ptsn">0</b></div>
+ <button class="ib" id="bRead" title="Dengarkan halaman ini" aria-label="Dengarkan halaman ini"><svg><use href="#i-read"/></svg></button>
+ <button class="ib" id="bSnd" title="Efek suara" aria-label="Efek suara"><svg><use href="#i-sound"/></svg></button>
+ <button class="ib" id="bGlo" title="Cari istilah" aria-label="Cari istilah"><svg><use href="#i-search"/></svg></button>
+ <button class="ib" id="bFull" title="Layar penuh" aria-label="Layar penuh"><svg><use href="#i-full"/></svg></button>
+ <button class="ib" id="bShare" title="Bagikan" aria-label="Bagikan flipbook"><svg><use href="#i-share"/></svg></button>
+ <button class="ib" id="bToc" title="Daftar isi" aria-label="Daftar isi"><svg><use href="#i-menu"/></svg></button>
+</header>
+<main class="stage"><div class="bookwrap" id="wrap"><div id="book"></div></div></main>
+<div class="loading" id="loading">Menyiapkan FLODUH…</div>
+<footer class="bot">
+ <button class="nav" id="bPrev" aria-label="Halaman sebelumnya"><svg><use href="#i-prev"/></svg></button>
+ <input type="range" id="slider" min="0" max="1" value="0" aria-label="Geser untuk pindah halaman">
+ <div class="pno" id="pno">1 / 1</div>
+ <button class="nav" id="bNext" aria-label="Halaman berikutnya"><svg><use href="#i-next"/></svg></button>
+</footer>
+
+<style>
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);background:var(--paper);color:var(--ink);z-index:50;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-10px 0 40px #0004}
+.drawer.open{transform:none}
+.drawer header{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 18px;background:var(--leaf);color:#fff}
+.drawer header h3{flex:1;font-size:22px}
+.drawer .ib:hover{background:#ffffff26}
+.dlist{overflow:auto;padding:8px 10px 30px}
+.dsec{font:800 13px Nunito,sans-serif;color:var(--leafd);padding:14px 8px 4px;text-transform:none}
+.ditem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:9px 8px;border-radius:10px;font-weight:700}
+.ditem:hover{background:var(--leafl)}
+.ditem i{font-style:normal;min-width:30px;height:24px;border-radius:7px;background:var(--leafl);color:var(--leafd);display:grid;place-items:center;font-size:12px}
+.ditem.cur{background:var(--goldl)}
+.ditem .ok{margin-left:auto;width:18px;height:18px;color:var(--leaf)}
+.scrim{position:fixed;inset:0;background:#0006;z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.gsearch{padding:12px}
+.gsearch input{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.gitem{padding:10px 12px;border-bottom:1px dashed var(--line)}
+.gitem b{color:var(--leafd);font-family:"Baloo 2",Nunito,sans-serif;font-size:17px}
+.pop{position:fixed;z-index:60;max-width:min(320px,88vw);background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;box-shadow:0 12px 40px #0003;border:2px solid var(--gold);display:none}
+.pop.show{display:block;animation:fin .2s}
+.pop b{display:block;font:700 18px "Baloo 2",Nunito,sans-serif;color:var(--leafd)}
+.pop .row{display:flex;gap:6px;margin-top:8px}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:var(--leafd);color:#fff;padding:10px 18px;border-radius:99px;font-weight:800;z-index:70;opacity:0;transition:.3s;pointer-events:none;display:flex;gap:8px;align-items:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.toast svg{width:18px;height:18px;color:var(--gold)}
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:#0008;padding:16px}
+.modal.open{display:grid}
+.modal .box{background:var(--paper);color:var(--ink);border-radius:20px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:18px;position:relative}
+.modal .box .ib{position:absolute;right:8px;top:8px}
+.shr h3{font:800 24px "Baloo 2",Nunito,sans-serif;color:var(--leafd);margin:0 40px 4px 0}
+.shr input{width:100%;font:700 15px Nunito,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.shr .opt{display:flex;gap:8px;align-items:center;margin:10px 0 4px;font-weight:800;font-size:14px}
+.shr .opt input{width:auto}
+.shr .qr{display:grid;place-items:center;margin:12px auto 4px;width:200px;height:200px;background:#fff;border-radius:12px;padding:8px}
+.shr .qr img,.shr .qr canvas{width:184px!important;height:184px!important}
+.shr a.btn{text-decoration:none}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="toc" aria-label="Daftar isi"><header><h3>Daftar Isi</h3><button class="ib" data-close aria-label="Tutup"><svg><use href="#i-x"/></svg></button></header><div class="dlist" id="tocList"></div></aside>
+<aside class="drawer" id="glo" aria-label="Glosarium"><header><h3>Cari Istilah</h3><button class="ib" data-close aria-label="Tutup"><svg><use href="#i-x"/></svg></button></header><div class="gsearch"><input id="gq" type="search" placeholder="Ketik istilah, misalnya erosi" aria-label="Cari istilah"></div><div class="dlist" id="gList"></div></aside>
+<div class="pop" id="pop" role="dialog"></div>
+<div class="toast" id="toast"><svg><use href="#i-leaf"/></svg><span></span></div>
+<div class="modal" id="modal"><div class="box"><button class="ib" data-mclose aria-label="Tutup"><svg><use href="#i-x"/></svg></button><div id="mbody"></div></div></div>
+
+<style>
+/* ===== book pages ===== */
+.page{background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:inset 0 0 0 1px #e9e2c8}
+.page.--left{box-shadow:inset -18px 0 24px -16px #6b5a2a40}
+.page.--right{box-shadow:inset 18px 0 24px -16px #6b5a2a40}
+.pg{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:16px 18px 44px;scrollbar-width:thin;scrollbar-color:#9cc48c transparent;overscroll-behavior:contain}
+.pg::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(90deg,var(--leaf) 0 22px,var(--gold) 22px 30px)}
+.pfoot{position:absolute;left:0;right:0;bottom:0;height:30px;display:flex;align-items:center;justify-content:center;font:800 12px Nunito,sans-serif;color:#fff;background:linear-gradient(90deg,var(--leafd),var(--leaf));z-index:2}
+.ph{display:flex;align-items:flex-start;gap:8px;margin:6px 0 10px}
+.ph div{flex:1}
+.tag{display:inline-block;font:800 11.5px Nunito,sans-serif;padding:3px 10px;border-radius:99px;background:var(--leafl);color:var(--leafd);margin-bottom:4px}
+.tag.p2{background:var(--skyl);color:#145a86}.tag.p3{background:var(--goldl);color:#6a4c00}.tag.tu{background:var(--hibl);color:#9b2617}
+.ph h2{font-size:clamp(22px,4.2vw,30px);color:var(--leafd);font-weight:800}
+.ph h2 small{display:block;font-size:.62em;color:var(--soft);font-weight:700;margin-top:2px}
+.rd{width:38px;height:38px;border-radius:50%;border:2px solid var(--leaf);background:#fff;color:var(--leaf);display:grid;place-items:center;flex:none}
+.rd svg{width:18px;height:18px}.rd.on{background:var(--leaf);color:#fff}
+.pg p{margin:0 0 8px}
+.pg h3{font-size:19px;color:var(--leafd);margin:14px 0 6px;display:flex;align-items:center;gap:6px}
+.pg h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--gold);transform:rotate(45deg);flex:none}
+.pg img{display:block;max-width:100%;height:auto;border-radius:12px}
+.hl{background:linear-gradient(transparent 55%,#ffe27a 55%);font-weight:800}
+.note{font-size:13px;color:var(--soft)}
+.bub{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.bub img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--gold);background:#fff;flex:none}
+.bub div{position:relative;background:var(--leafl);border-radius:14px;padding:9px 12px;flex:1}
+.bub div::before{content:"";position:absolute;left:-7px;top:16px;border:8px solid transparent;border-left:0;border-right-color:var(--leafl)}
+.bub.g div{background:var(--goldl)}.bub.g div::before{border-right-color:var(--goldl)}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}
+.grid.w{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.btn{border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:800;background:var(--leafl);color:var(--leafd);display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--leaf);color:#fff}.btn.gold{background:var(--gold);color:#3a2b00}
+.btn svg{width:18px;height:18px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.res{margin-top:8px;font-weight:800;padding:8px 12px;border-radius:10px;display:none}
+.res.ok{display:block;background:var(--leafl);color:var(--leafd)}.res.no{display:block;background:var(--hibl);color:#9b2617}
+.gl{border:0;padding:0 2px;background:none;border-bottom:2px dotted var(--sky);color:inherit;font:inherit;font-weight:800;cursor:help}
+.hint{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--sky);margin:6px 0}
+.hint svg{width:16px;height:16px}
+/* bridge Tradisi ⇄ IPAS */
+.bridge{display:grid;grid-template-columns:1fr 34px 1fr;align-items:stretch;margin:12px 0;border-radius:16px;overflow:hidden;border:2px solid var(--gold)}
+.bridge>div{padding:10px 12px}
+.bridge .t{background:var(--hibl)}.bridge .i{background:var(--skyl)}
+.bridge .m{background:var(--gold);display:grid;place-items:center;padding:0}
+.bridge .m svg{width:20px;height:20px;color:#3a2b00}
+.bridge small{display:block;font:800 11px Nunito,sans-serif;opacity:.75;margin-bottom:2px}
+.bridge b{font-family:"Baloo 2",Nunito,sans-serif;font-size:16px;line-height:1.15}
+.bridge .why{grid-column:1/-1;background:#fff;font-size:13.5px;border-top:2px dashed var(--gold)}
+</style>
+<style>
+/* cover */
+.cover .pg{padding:0;overflow:hidden}
+.cover .pg::before{display:none}
+.cover img.cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:0}
+.cover .cta{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:3;box-shadow:0 8px 24px #0005;font-size:17px;padding:12px 22px;animation:breathe 2.4s infinite}
+@keyframes breathe{50%{transform:translateX(-50%) scale(1.06)}}
+.back .pg{background:linear-gradient(160deg,var(--leaf),var(--leafd));color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:30px}
+.back .pg::before{display:none}
+.back h2{font-size:42px;color:#fff}
+/* flip cards */
+.flips{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.fc{perspective:900px;border:0;padding:0;background:none;min-height:150px;text-align:left}
+.fc .in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .55s;transform-style:preserve-3d}
+.fc.on .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.fc .f{background:#fff;border:2px solid var(--line);justify-content:flex-end}
+.fc .f img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:9px}
+.fc .f b{font:700 16px/1.1 "Baloo 2",Nunito,sans-serif;color:var(--leafd)}
+.fc .f i{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+.fc .b{background:var(--leaf);color:#fff;transform:rotateY(180deg);font-size:13.5px;line-height:1.4;justify-content:center}
+.fc .b b{font:700 16px "Baloo 2",Nunito,sans-serif;color:var(--goldl)}
+.fc.tall,.fc.tall .in{min-height:190px}
+/* tabs */
+.tabs .tb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs .tb button{border:2px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;min-height:40px;font-weight:800;font-size:13.5px}
+.tabs .tb button[aria-selected=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.tabs .tp{display:none;animation:fin .25s}.tabs .tp.on{display:block}
+/* accordion */
+details.ac{background:#fff;border:2px solid var(--line);border-radius:14px;margin:7px 0;overflow:hidden}
+details.ac summary{padding:11px 14px;font-weight:800;cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;min-height:44px}
+details.ac summary::-webkit-details-marker{display:none}
+details.ac summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--leaf);line-height:1}
+details.ac[open] summary::after{content:"–"}
+details.ac[open] summary{background:var(--leafl)}
+details.ac .ad{padding:10px 14px}
+/* hotspot */
+.hot{position:relative;margin:8px 0}
+.hot img{width:100%}
+.dot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #fff;background:var(--hib);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:0 0 0 0 #d8402f99;animation:pulse 2s infinite;padding:0}
+.dot.seen{background:var(--leaf);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 12px #d8402f00}}
+.hinfo{min-height:58px;background:var(--goldl);border-radius:12px;padding:9px 12px;font-size:14px}
+.hinfo b{color:var(--leafd);font-family:"Baloo 2",Nunito,sans-serif;font-size:16px}
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:7px;padding:10px;border-radius:14px;background:#f3f7ee;border:2px dashed var(--line);min-height:60px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:99px;background:#fff;border:2px solid var(--line);font-weight:800;font-size:13.5px;min-height:44px;touch-action:none;user-select:none}
+.chip img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.chip.noimg{padding-left:12px}
+.chip.sel{border-color:var(--gold);background:var(--goldl);transform:translateY(-2px);box-shadow:0 4px 10px #0002}
+.chip.ok{border-color:var(--leaf);background:var(--leafl)}.chip.no{border-color:var(--hib);background:var(--hibl);animation:shake .4s}
+.chip.drag{position:fixed;z-index:90;pointer-events:none;opacity:.9;box-shadow:0 10px 24px #0004}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bins{display:grid;gap:8px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}
+.bin{border-radius:14px;border:2px solid var(--leaf);background:#fff;min-height:96px;padding:6px;display:flex;flex-direction:column;gap:5px}
+.bin>b{font:700 15px "Baloo 2",Nunito,sans-serif;text-align:center;color:#fff;background:var(--leaf);border-radius:9px;padding:4px;cursor:pointer;min-height:36px;display:grid;place-items:center}
+.bin .zone{display:flex;flex-wrap:wrap;gap:5px;flex:1;align-content:flex-start}
+.bin.hov{background:var(--goldl)}
+.bin.c1{border-color:var(--sky)}.bin.c1>b{background:var(--sky)}
+.bin.c2{border-color:#c98a00}.bin.c2>b{background:#c98a00}
+.bin.c3{border-color:var(--hib)}.bin.c3>b{background:var(--hib)}
+/* quiz */
+.quiz{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px}
+.qtop{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--soft)}
+.qbar{flex:1;height:8px;border-radius:9px;background:var(--leafl);overflow:hidden}.qbar i{display:block;height:100%;background:var(--leaf);transition:width .3s}
+.lv{padding:2px 8px;border-radius:99px;background:var(--skyl);color:#145a86;font-size:11.5px}
+.qq{font:700 17.5px/1.25 "Baloo 2",Nunito,sans-serif;margin:10px 0}
+.qo{display:grid;gap:7px}
+.qo button{text-align:left;border:2px solid var(--line);background:#fbfdf8;border-radius:12px;padding:9px 12px;min-height:44px;font-weight:700;display:flex;gap:10px;align-items:center}
+.qo button span{width:26px;height:26px;border-radius:8px;background:var(--leafl);display:grid;place-items:center;font-weight:800;flex:none;color:var(--leafd)}
+.qo button.ok{border-color:var(--leaf);background:var(--leafl)}.qo button.no{border-color:var(--hib);background:var(--hibl)}
+.qo button:disabled{cursor:default}
+.qe{margin-top:8px;padding:9px 12px;border-radius:12px;background:var(--goldl);font-size:14px;display:none}.qe.show{display:block}
+.qend{text-align:center;padding:8px}
+.qend .big{font:800 54px/1 "Baloo 2",Nunito,sans-serif;color:var(--leaf)}
+.stars{display:flex;justify-content:center;gap:4px;margin:6px 0}.stars svg{width:30px;height:30px;color:#d9d3bd}.stars svg.on{color:var(--gold)}
+/* before-after */
+.ba{position:relative;border-radius:14px;overflow:hidden;user-select:none;touch-action:pan-y}
+.ba img{width:100%;display:block;border-radius:0}
+.ba .af{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba .af img{height:100%;object-fit:cover}
+.ba .hd{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 8px #0006;pointer-events:none}
+.ba .hd::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;color:var(--leafd)}
+.ba .lb{position:absolute;top:8px;padding:3px 10px;border-radius:99px;font-weight:800;font-size:12.5px;color:#fff}
+.ba .lb.l{left:8px;background:var(--leaf)}.ba .lb.r{right:8px;background:var(--hib)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+/* order game */
+.ord .it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 10px 6px 6px;margin:6px 0;min-height:48px;font-weight:700}
+.ord .it img{width:64px;height:44px;object-fit:cover;border-radius:8px}
+.ord .it em{margin-left:auto;font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--leafl);display:grid;place-items:center;font-weight:800;color:var(--leafd);flex:none}
+.ord .it.pk em{background:var(--gold);color:#3a2b00}
+.ord .it.ok{border-color:var(--leaf);background:var(--leafl)}.ord .it.no{border-color:var(--hib);background:var(--hibl)}
+/* true false */
+.tf .row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tf .row p{flex:1;margin:0;font-weight:700}
+.tf .row button{min-width:58px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:800}
+.tf .row button.ok{background:var(--leafl);border-color:var(--leaf)}.tf .row button.no{background:var(--hibl);border-color:var(--hib)}
+.tf .ex{font-size:13px;color:var(--soft);display:none;width:100%}
+/* think (pertanyaan pemantik) */
+.think{display:grid;gap:8px}
+.think .card{display:flex;flex-direction:column;gap:6px}
+.think b{font-family:"Baloo 2",Nunito,sans-serif;font-size:16px;color:var(--leafd);display:flex;gap:8px;align-items:flex-start}
+.think b i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex:none;color:#3a2b00}
+textarea,.fld input,.fld select{width:100%;font:600 16px Nunito,sans-serif;padding:9px 11px;border-radius:10px;border:2px solid var(--line);background:#fbfdf8;color:var(--ink);resize:vertical}
+textarea:focus,.fld input:focus,.fld select:focus{border-color:var(--leaf);outline:0}
+.fld{margin:8px 0}.fld label{display:block;font-weight:800;font-size:14px;margin-bottom:4px}
+.saved{font-size:12px;color:var(--leaf);font-weight:800}
+/* video */
+.vid{border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#1b5e20,#0e3a12);color:#fff;padding:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.vid .pl{width:56px;height:56px;border-radius:50%;background:var(--gold);color:#3a2b00;display:grid;place-items:center;flex:none}
+.vid .pl svg{width:26px;height:26px}
+.vid>div:not(.pl){flex:1;min-width:160px}.vid b{font-family:"Baloo 2",Nunito,sans-serif;font-size:17px;display:block}
+.vid a,.vid label{color:#3a2b00;background:var(--gold);border-radius:10px;padding:8px 12px;font-weight:800;text-decoration:none;display:inline-flex;min-height:40px;align-items:center;margin:6px 6px 0 0;font-size:13.5px;cursor:pointer}
+.vid label{background:#ffffff26;color:#fff}
+.vid input{display:none}
+.vid video{width:100%;border-radius:10px;margin-top:8px}
+/* sims */
+.sim{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px}
+.sim svg.scene,.sim canvas{width:100%;display:block;border-radius:12px;background:#dff0fb}
+.meters{display:grid;gap:5px;margin-top:8px}
+.meter{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;font-size:13px;font-weight:800}
+.meter .tr{height:12px;border-radius:9px;background:#edf2e8;overflow:hidden}.meter .tr i{display:block;height:100%;border-radius:9px;transition:width .4s,background .4s}
+.range{width:100%;accent-color:var(--leaf);height:32px}
+.seg{display:flex;border-radius:12px;overflow:hidden;border:2px solid var(--leaf);margin:8px 0}
+.seg button{flex:1;border:0;background:#fff;padding:9px;font-weight:800;min-height:44px}
+.seg button.on{background:var(--leaf);color:#fff}
+.ps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.ps button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;font-weight:800;min-height:44px;display:flex;align-items:center;gap:6px}
+.ps button.used{border-color:var(--leaf);background:var(--leafl)}
+/* bridge map */
+.bmap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px 46px;padding:4px 0}
+.bmap svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.bmap .col{display:flex;flex-direction:column;gap:7px;z-index:1}
+.bmap .col h4{font-size:15px;text-align:center;color:#fff;border-radius:10px;padding:4px}
+.bmap .col.t h4{background:var(--hib)}.bmap .col.i h4{background:var(--sky)}
+.bn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 9px;font-weight:800;font-size:13px;text-align:left;min-height:44px}
+.col.t .bn.on{border-color:var(--hib);background:var(--hibl)}
+.col.i .bn.lit{border-color:var(--sky);background:var(--skyl)}
+.bmap .col.i .bn{cursor:default}
+/* misc */
+.cal{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:linear-gradient(135deg,var(--goldl),#fff);border:2px solid var(--gold);border-radius:16px;padding:12px}
+.cal .d{width:84px;border-radius:12px;overflow:hidden;text-align:center;background:#fff;box-shadow:0 4px 12px #0001}
+.cal .d small{display:block;background:var(--hib);color:#fff;font-weight:800;font-size:12px;padding:3px}
+.cal .d b{display:block;font:800 36px/1.1 "Baloo 2",Nunito,sans-serif;color:var(--ink)}
+.cal .d em{font-style:normal;font-size:12px;font-weight:800;color:var(--soft);display:block;padding-bottom:4px}
+.cal .cd{font:800 26px/1 "Baloo 2",Nunito,sans-serif;color:var(--leafd)}
+.tl{display:flex;align-items:center;margin:10px 0;gap:0}
+.tl div{text-align:center;font-size:12px;font-weight:800}
+.tl .bar{flex:1;height:8px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,#fff0 10px 14px);border-radius:9px;position:relative}
+.tl .bar span{position:absolute;left:50%;top:-22px;transform:translateX(-50%);white-space:nowrap;color:var(--soft)}
+.tl i{display:block;width:46px;height:46px;border-radius:50%;margin:0 auto 3px;display:grid;place-items:center;font-style:normal;color:#fff}
+.toc2 button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;border:0;border-bottom:1px dashed var(--line);background:none;padding:8px 4px;font-weight:700;min-height:42px}
+.toc2 button:hover{background:var(--leafl)}
+.toc2 button span{margin-left:auto;font-weight:800;color:var(--leaf)}
+.toc2 .s{font-weight:800;color:var(--leafd);background:var(--leafl);border-radius:8px;padding-left:8px}
+table.t{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:12px;overflow:hidden}
+table.t th{background:var(--leaf);color:#fff;text-align:left;padding:7px 9px}
+table.t td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.t select{font:700 15px Nunito,sans-serif;padding:6px;border-radius:8px;border:2px solid var(--line);width:100%;min-height:40px;background:#fff;color:var(--ink)}
+table.t select.ok{border-color:var(--leaf);background:var(--leafl)}table.t select.no{border-color:var(--hib);background:var(--hibl)}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px dashed var(--line);font-weight:700}
+.chk .sw{display:flex;gap:4px;margin-left:auto;flex:none}
+.chk .sw button{border:2px solid var(--line);background:#fff;border-radius:9px;padding:4px 8px;min-height:40px;font-weight:800;font-size:12px}
+.chk .sw button.on.y{background:var(--leaf);color:#fff;border-color:var(--leaf)}.chk .sw button.on.n{background:var(--hib);color:#fff;border-color:var(--hib)}
+.cert{width:100%;border-radius:12px;display:block}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:flex;gap:8px;align-items:center;padding:6px 12px 6px 6px;border-radius:99px;background:#eee;font-weight:800;font-size:13px;color:#888}
+.badge i{width:30px;height:30px;border-radius:50%;background:#ccc;display:grid;place-items:center;color:#fff}
+.badge i svg{width:16px;height:16px}
+.badge.on{background:var(--goldl);color:#5b4300}.badge.on i{background:var(--gold)}
+.jrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.jlist .card{margin:6px 0;padding:8px 10px;font-size:13.5px}
+.jchart{display:flex;align-items:flex-end;gap:6px;height:110px;padding:8px;background:#f6faf1;border-radius:12px;margin-top:8px}
+.jchart div{flex:1;background:linear-gradient(var(--leaf),#7cc36f);border-radius:6px 6px 0 0;position:relative;min-height:4px}
+.jchart div span{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px;font-weight:800}
+.thk svg{width:100%;max-width:360px;display:block;margin:auto}
+.thk g{cursor:pointer}
+.ring{display:block;margin:auto;width:100%;max-width:300px}
+</style>
+<style>
+/* ===== tema FLODUH seperti PDF ===== */
+.page:not(.cover):not(.back){background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22170%22%20height%3D%22110%22%3E%3Cellipse%20cx%3D%2260%22%20cy%3D%2275%22%20rx%3D%2224%22%20ry%3D%2210.1%22%20transform%3D%22rotate%28-44%2060%2075%29%22%20fill%3D%22%2366bb6a%22/%3E%3Cellipse%20cx%3D%22121%22%20cy%3D%2280%22%20rx%3D%2225%22%20ry%3D%2210.5%22%20transform%3D%22rotate%28-52%20121%2080%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%223%22%20cy%3D%2260%22%20rx%3D%2220%22%20ry%3D%228.4%22%20transform%3D%22rotate%2810%203%2060%29%22%20fill%3D%22%2343a047%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2260%22%20rx%3D%2224%22%20ry%3D%2210.1%22%20transform%3D%22rotate%2847%2049%2060%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%22121%22%20cy%3D%2250%22%20rx%3D%2226%22%20ry%3D%2210.9%22%20transform%3D%22rotate%2850%20121%2050%29%22%20fill%3D%22%2343a047%22/%3E%3Cellipse%20cx%3D%2259%22%20cy%3D%2281%22%20rx%3D%2218%22%20ry%3D%227.6%22%20transform%3D%22rotate%2851%2059%2081%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%2299%22%20cy%3D%221%22%20rx%3D%2226%22%20ry%3D%2210.9%22%20transform%3D%22rotate%2839%2099%201%29%22%20fill%3D%22%232e7d32%22/%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2275%22%20rx%3D%2216%22%20ry%3D%226.7%22%20transform%3D%22rotate%28-22%2040%2075%29%22%20fill%3D%22%232e7d32%22/%3E%3Cellipse%20cx%3D%2268%22%20cy%3D%2260%22%20rx%3D%2225%22%20ry%3D%2210.5%22%20transform%3D%22rotate%2832%2068%2060%29%22%20fill%3D%22%23388e3c%22/%3E%3Cellipse%20cx%3D%22109%22%20cy%3D%2250%22%20rx%3D%2227%22%20ry%3D%2211.3%22%20transform%3D%22rotate%2842%20109%2050%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%22113%22%20cy%3D%2217%22%20rx%3D%2230%22%20ry%3D%2212.6%22%20transform%3D%22rotate%28-14%20113%2017%29%22%20fill%3D%22%232e7d32%22/%3E%3Cellipse%20cx%3D%229%22%20cy%3D%2217%22%20rx%3D%2223%22%20ry%3D%229.7%22%20transform%3D%22rotate%28-33%209%2017%29%22%20fill%3D%22%2366bb6a%22/%3E%3Cellipse%20cx%3D%22111%22%20cy%3D%2280%22%20rx%3D%2229%22%20ry%3D%2212.2%22%20transform%3D%22rotate%28-22%20111%2080%29%22%20fill%3D%22%23388e3c%22/%3E%3Cellipse%20cx%3D%22129%22%20cy%3D%2249%22%20rx%3D%2225%22%20ry%3D%2210.5%22%20transform%3D%22rotate%28-16%20129%2049%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%22149%22%20cy%3D%2252%22%20rx%3D%2225%22%20ry%3D%2210.5%22%20transform%3D%22rotate%28-31%20149%2052%29%22%20fill%3D%22%2366bb6a%22/%3E%3Cellipse%20cx%3D%227%22%20cy%3D%2235%22%20rx%3D%2225%22%20ry%3D%2210.5%22%20transform%3D%22rotate%2825%207%2035%29%22%20fill%3D%22%2343a047%22/%3E%3Cellipse%20cx%3D%2283%22%20cy%3D%2269%22%20rx%3D%2230%22%20ry%3D%2212.6%22%20transform%3D%22rotate%2813%2083%2069%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%2226%22%20cy%3D%2283%22%20rx%3D%2219%22%20ry%3D%228.0%22%20transform%3D%22rotate%2821%2026%2083%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%2268%22%20cy%3D%2236%22%20rx%3D%2217%22%20ry%3D%227.1%22%20transform%3D%22rotate%28-52%2068%2036%29%22%20fill%3D%22%23388e3c%22/%3E%3Cellipse%20cx%3D%22123%22%20cy%3D%2211%22%20rx%3D%2221%22%20ry%3D%228.8%22%20transform%3D%22rotate%2842%20123%2011%29%22%20fill%3D%22%232e7d32%22/%3E%3Cellipse%20cx%3D%22105%22%20cy%3D%2219%22%20rx%3D%2216%22%20ry%3D%226.7%22%20transform%3D%22rotate%28-23%20105%2019%29%22%20fill%3D%22%23388e3c%22/%3E%3Cellipse%20cx%3D%22106%22%20cy%3D%2215%22%20rx%3D%2216%22%20ry%3D%226.7%22%20transform%3D%22rotate%2817%20106%2015%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%2211%22%20cy%3D%2248%22%20rx%3D%2227%22%20ry%3D%2211.3%22%20transform%3D%22rotate%2815%2011%2048%29%22%20fill%3D%22%2366bb6a%22/%3E%3Cellipse%20cx%3D%22141%22%20cy%3D%2235%22%20rx%3D%2224%22%20ry%3D%2210.1%22%20transform%3D%22rotate%28-30%20141%2035%29%22%20fill%3D%22%232e7d32%22/%3E%3Cellipse%20cx%3D%2279%22%20cy%3D%220%22%20rx%3D%2217%22%20ry%3D%227.1%22%20transform%3D%22rotate%28-47%2079%200%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%22137%22%20cy%3D%224%22%20rx%3D%2219%22%20ry%3D%228.0%22%20transform%3D%22rotate%28-8%20137%204%29%22%20fill%3D%22%2366bb6a%22/%3E%3Cg%20transform%3D%22translate%28120%2022%29%22%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%226%22%20ry%3D%2210%22%20fill%3D%22%23fff%22%20stroke%3D%22%23f3d36b%22%20stroke-width%3D%221%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%226%22%20ry%3D%2210%22%20fill%3D%22%23fff%22%20stroke%3D%22%23f3d36b%22%20stroke-width%3D%221%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%226%22%20ry%3D%2210%22%20fill%3D%22%23fff%22%20stroke%3D%22%23f3d36b%22%20stroke-width%3D%221%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%226%22%20ry%3D%2210%22%20fill%3D%22%23fff%22%20stroke%3D%22%23f3d36b%22%20stroke-width%3D%221%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%226%22%20ry%3D%2210%22%20fill%3D%22%23fff%22%20stroke%3D%22%23f3d36b%22%20stroke-width%3D%221%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224%22%20fill%3D%22%23f2b705%22/%3E%3C/g%3E%3C/svg%3E") left -6px top -8px/150px auto no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22170%22%20height%3D%22110%22%3E%3Cg%20transform%3D%22translate%28170%200%29%20scale%28-1%201%29%22%3E%3Cellipse%20cx%3D%2260%22%20cy%3D%2275%22%20rx%3D%2224%22%20ry%3D%2210.1%22%20transform%3D%22rotate%28-44%2060%2075%29%22%20fill%3D%22%2366bb6a%22/%3E%3Cellipse%20cx%3D%22121%22%20cy%3D%2280%22%20rx%3D%2225%22%20ry%3D%2210.5%22%20transform%3D%22rotate%28-52%20121%2080%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%223%22%20cy%3D%2260%22%20rx%3D%2220%22%20ry%3D%228.4%22%20transform%3D%22rotate%2810%203%2060%29%22%20fill%3D%22%2343a047%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2260%22%20rx%3D%2224%22%20ry%3D%2210.1%22%20transform%3D%22rotate%2847%2049%2060%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%22121%22%20cy%3D%2250%22%20rx%3D%2226%22%20ry%3D%2210.9%22%20transform%3D%22rotate%2850%20121%2050%29%22%20fill%3D%22%2343a047%22/%3E%3Cellipse%20cx%3D%2259%22%20cy%3D%2281%22%20rx%3D%2218%22%20ry%3D%227.6%22%20transform%3D%22rotate%2851%2059%2081%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%2299%22%20cy%3D%221%22%20rx%3D%2226%22%20ry%3D%2210.9%22%20transform%3D%22rotate%2839%2099%201%29%22%20fill%3D%22%232e7d32%22/%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2275%22%20rx%3D%2216%22%20ry%3D%226.7%22%20transform%3D%22rotate%28-22%2040%2075%29%22%20fill%3D%22%232e7d32%22/%3E%3Cellipse%20cx%3D%2268%22%20cy%3D%2260%22%20rx%3D%2225%22%20ry%3D%2210.5%22%20transform%3D%22rotate%2832%2068%2060%29%22%20fill%3D%22%23388e3c%22/%3E%3Cellipse%20cx%3D%22109%22%20cy%3D%2250%22%20rx%3D%2227%22%20ry%3D%2211.3%22%20transform%3D%22rotate%2842%20109%2050%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%22113%22%20cy%3D%2217%22%20rx%3D%2230%22%20ry%3D%2212.6%22%20transform%3D%22rotate%28-14%20113%2017%29%22%20fill%3D%22%232e7d32%22/%3E%3Cellipse%20cx%3D%229%22%20cy%3D%2217%22%20rx%3D%2223%22%20ry%3D%229.7%22%20transform%3D%22rotate%28-33%209%2017%29%22%20fill%3D%22%2366bb6a%22/%3E%3Cellipse%20cx%3D%22111%22%20cy%3D%2280%22%20rx%3D%2229%22%20ry%3D%2212.2%22%20transform%3D%22rotate%28-22%20111%2080%29%22%20fill%3D%22%23388e3c%22/%3E%3Cellipse%20cx%3D%22129%22%20cy%3D%2249%22%20rx%3D%2225%22%20ry%3D%2210.5%22%20transform%3D%22rotate%28-16%20129%2049%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%22149%22%20cy%3D%2252%22%20rx%3D%2225%22%20ry%3D%2210.5%22%20transform%3D%22rotate%28-31%20149%2052%29%22%20fill%3D%22%2366bb6a%22/%3E%3Cellipse%20cx%3D%227%22%20cy%3D%2235%22%20rx%3D%2225%22%20ry%3D%2210.5%22%20transform%3D%22rotate%2825%207%2035%29%22%20fill%3D%22%2343a047%22/%3E%3Cellipse%20cx%3D%2283%22%20cy%3D%2269%22%20rx%3D%2230%22%20ry%3D%2212.6%22%20transform%3D%22rotate%2813%2083%2069%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%2226%22%20cy%3D%2283%22%20rx%3D%2219%22%20ry%3D%228.0%22%20transform%3D%22rotate%2821%2026%2083%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%2268%22%20cy%3D%2236%22%20rx%3D%2217%22%20ry%3D%227.1%22%20transform%3D%22rotate%28-52%2068%2036%29%22%20fill%3D%22%23388e3c%22/%3E%3Cellipse%20cx%3D%22123%22%20cy%3D%2211%22%20rx%3D%2221%22%20ry%3D%228.8%22%20transform%3D%22rotate%2842%20123%2011%29%22%20fill%3D%22%232e7d32%22/%3E%3Cellipse%20cx%3D%22105%22%20cy%3D%2219%22%20rx%3D%2216%22%20ry%3D%226.7%22%20transform%3D%22rotate%28-23%20105%2019%29%22%20fill%3D%22%23388e3c%22/%3E%3Cellipse%20cx%3D%22106%22%20cy%3D%2215%22%20rx%3D%2216%22%20ry%3D%226.7%22%20transform%3D%22rotate%2817%20106%2015%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%2211%22%20cy%3D%2248%22%20rx%3D%2227%22%20ry%3D%2211.3%22%20transform%3D%22rotate%2815%2011%2048%29%22%20fill%3D%22%2366bb6a%22/%3E%3Cellipse%20cx%3D%22141%22%20cy%3D%2235%22%20rx%3D%2224%22%20ry%3D%2210.1%22%20transform%3D%22rotate%28-30%20141%2035%29%22%20fill%3D%22%232e7d32%22/%3E%3Cellipse%20cx%3D%2279%22%20cy%3D%220%22%20rx%3D%2217%22%20ry%3D%227.1%22%20transform%3D%22rotate%28-47%2079%200%29%22%20fill%3D%22%237cb342%22/%3E%3Cellipse%20cx%3D%22137%22%20cy%3D%224%22%20rx%3D%2219%22%20ry%3D%228.0%22%20transform%3D%22rotate%28-8%20137%204%29%22%20fill%3D%22%2366bb6a%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2840%2030%29%22%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%226%22%20ry%3D%2210%22%20fill%3D%22%23fff%22%20stroke%3D%22%23f3d36b%22%20stroke-width%3D%221%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%226%22%20ry%3D%2210%22%20fill%3D%22%23fff%22%20stroke%3D%22%23f3d36b%22%20stroke-width%3D%221%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%226%22%20ry%3D%2210%22%20fill%3D%22%23fff%22%20stroke%3D%22%23f3d36b%22%20stroke-width%3D%221%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%226%22%20ry%3D%2210%22%20fill%3D%22%23fff%22%20stroke%3D%22%23f3d36b%22%20stroke-width%3D%221%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%226%22%20ry%3D%2210%22%20fill%3D%22%23fff%22%20stroke%3D%22%23f3d36b%22%20stroke-width%3D%221%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224%22%20fill%3D%22%23f2b705%22/%3E%3C/g%3E%3C/svg%3E") right -6px top -8px/150px auto no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%2290%22%20viewBox%3D%220%200%20600%2090%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2040%20C120%205%20220%2020%20320%2038%20C420%2055%20500%2020%20600%2030%20V90%20H0Z%22%20fill%3D%22%23a5d6a7%22/%3E%3Cpath%20d%3D%22M0%2060%20C140%2035%20260%2052%20380%2060%20C470%2066%20540%2048%20600%2052%20V90%20H0Z%22%20fill%3D%22%237cb342%22/%3E%3Cpath%20d%3D%22M0%2074%20C150%2064%20300%2078%20450%2070%20C520%2066%20570%2070%20600%2072%20V90%20H0Z%22%20fill%3D%22%23558b2f%22/%3E%3C/svg%3E") left bottom 26px/100% 70px no-repeat,linear-gradient(#bfe5fa 0,#e4f5fd 22%,#f6fbef 55%,#e6f4d4 100%)}
+.pg::before{display:none}
+.pg{padding:14px 16px 96px}
+.ph{flex-direction:column;align-items:center;text-align:center;gap:6px;margin:4px 0 12px;position:relative}
+.ph>div{width:100%;display:flex;flex-direction:column;align-items:center}
+.ph .tag{margin:0 0 6px;box-shadow:0 1px 0 #0001;border:1.5px solid #fff}
+.ph h2{position:relative;display:inline-block;max-width:86%;background:linear-gradient(#3c9a40,#1f6a24);color:#fff;text-transform:uppercase;font-size:clamp(19px,3.6vw,25px);letter-spacing:.3px;line-height:1.08;padding:9px 20px 10px;border-radius:18px;border:3px solid #fff;box-shadow:0 3px 0 #145218,0 6px 14px #1b5e2033;text-shadow:0 2px 0 #145218}
+.ph h2::before,.ph h2::after{content:"";position:absolute;top:50%;width:30px;height:22px;margin-top:-11px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2226%22%20height%3D%2218%22%3E%3Cellipse%20cx%3D%2213%22%20cy%3D%229%22%20rx%3D%2212%22%20ry%3D%226%22%20transform%3D%22rotate%28-20%2013%209%29%22%20fill%3D%22%237cb342%22/%3E%3Cpath%20d%3D%22M3%2012%20L23%206%22%20stroke%3D%22%2333691e%22%20stroke-width%3D%221.4%22/%3E%3C/svg%3E") center/contain no-repeat}
+.ph h2::before{left:-24px;transform:scaleX(-1)}.ph h2::after{right:-24px}
+.ph h2 small{display:block;margin:8px -14px -22px;background:#fff7cf;color:#1b5e20;text-shadow:none;border:2.5px solid #2e7d32;border-radius:99px;padding:4px 14px;font-size:.62em;text-transform:uppercase;position:relative;top:4px}
+.ph h2:has(small){margin-bottom:18px}
+.rd{position:absolute;right:0;top:0;width:36px;height:36px;background:#fff;border-color:#2e7d32}
+.home{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;border:2.5px solid #fff;background:radial-gradient(circle at 35% 30%,#6ec6ff,#1976d2);box-shadow:0 2px 6px #0d47a155;padding:7px}
+.home::after{content:"";display:block;width:100%;height:100%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%2011l8-7%208%207v9h-5v-6H9v6H4z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E") center/contain no-repeat}
+.pg>p,.pg>ul,.pg>ol,.tp>p,.tp>ul,.tp>ol,.ad{background:#fffdf3;border:2px solid #b5d99c;border-radius:14px;padding:9px 12px;box-shadow:0 2px 0 #e2efd4}
+.pg>ul,.pg>ol,.tp>ul,.tp>ol{padding-left:30px}
+.pg>p{margin:0 0 9px}
+.back .pg>p{background:none;border:0;box-shadow:none;color:#fff}
+.pg h3{display:table;margin:16px auto 9px;background:linear-gradient(#43a047,#2e7d32);color:#fff;font-size:17px;padding:5px 18px 6px;border-radius:99px;border:2.5px solid #fff;box-shadow:0 2px 0 #1b5e20;text-align:center}
+.pg h3::before{display:none}
+.card{background:#fffdf3;border-color:#b5d99c}
+.bub{align-items:flex-end;margin:10px 0}
+.bub .kids{display:flex;flex:none;align-items:flex-end;margin:0 -4px}.bub .kids img.ch{height:132px;width:auto;max-width:none;border:0;background:none;object-fit:contain;border-radius:0;flex:none;filter:drop-shadow(0 3px 3px #0002)}.bub .kids img.ch+img.ch{margin-left:-14px}
+.bub div{background:#fffdf3;border:2.5px solid #6fb64f;border-radius:18px;align-self:center}
+.bub div::before{left:-10px;border-right-color:#6fb64f;border-width:9px}
+.bub.g div{background:#fff6cc;border-color:#e3b81f}.bub.g div::before{border-right-color:#e3b81f}
+.bub.r{flex-direction:row-reverse}.bub.r div::before{left:auto;right:-10px;border-right-color:transparent;border-left:9px solid #6fb64f;border-width:9px 0 9px 9px}
+.bub.r.g div::before{border-left-color:#e3b81f}
+.bub.tip .kids img.ch{height:88px}.bub.tip div{font-size:13.5px;font-weight:800;color:#145a86;background:#eaf6ff;border-color:#7cc0ee}.bub.tip div::before{border-right-color:#7cc0ee}
+.pfoot{height:28px;background:linear-gradient(#2e7d32,#1b5e20);font-size:13px}
+@media(max-width:480px){.bub .kids img.ch{height:110px}.ph h2{max-width:80%}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ============ KONFIGURASI GURU ============
+   Ganti "url" dengan tautan video YouTube pilihan Ibu (misalnya https://www.youtube.com/watch?v=xxxx).
+   Selama belum diganti, tombol membuka hasil pencarian YouTube untuk topik tersebut. */
+const VIDEOS = {
+  tumpek: {judul: 'Video: Tradisi Tumpek Uduh di Bali', url: 'https://www.youtube.com/results?search_query=tumpek+uduh+bali'},
+  ekosistem: {judul: 'Video: Komponen biotik dan abiotik', url: 'https://www.youtube.com/results?search_query=komponen+biotik+dan+abiotik+kelas+5+SD'},
+  pencemaran: {judul: 'Video: Pencemaran dan kerusakan lingkungan', url: 'https://www.youtube.com/results?search_query=pencemaran+lingkungan+IPAS+kelas+5'},
+  kompos: {judul: 'Video: Membuat kompos dari sampah organik', url: 'https://www.youtube.com/results?search_query=cara+membuat+kompos+untuk+anak+SD'},
+  menanam: {judul: 'Video: Cara menanam pohon yang benar', url: 'https://www.youtube.com/results?search_query=cara+menanam+bibit+pohon+untuk+anak'}
+};
+const ANCHOR_TU = [2026, 4, 23]; // Sabtu, 23 Mei 2026 = Tumpek Uduh (Saniscara Kliwon Wuku Wariga); berulang tiap 210 hari
+
+/* ============ helper tampilan ============ */
+const A = n => `assets/${n}.webp`;
+const H = (tag, cls, t, sub) => `<div class="ph"><button class="home" data-act="go" data-p="3" aria-label="Ke daftar isi" title="Daftar isi"></button><div><span class="tag ${cls||''}">${tag}</span><h2>${t}${sub ? `<small>${sub}</small>` : ''}</h2></div><button class="rd" data-act="read" aria-label="Dengarkan halaman ini" title="Dengarkan"><svg><use href="#i-read"/></svg></button></div>`;
+const CH = {b: ['k_b_point'], g: ['k_g_present'], pray: ['k_b_pray'], wave: ['k_g_wave'], magni: ['k_g_magni'], fist: ['k_b_fist'], book: ['k_g_book'], gid: ['k_g_wave', 'k_b_present'], yay: ['k_b_fist', 'k_g_wave'], think: ['k_b_point']};
+const GIRL = new Set(['g', 'wave', 'magni', 'book', 'gid']);
+const B = (who, t, x) => `<div class="bub ${GIRL.has(who) ? 'g' : ''} ${x || ''}"><span class="kids">${(CH[who] || CH.b).map(k => `<img class="ch" src="${A(k)}" alt="">`).join('')}</span><div>${t}</div></div>`;
+const IMG = (n, alt, st) => `<img src="${A(n)}" alt="${alt}" loading="lazy" ${st ? `style="${st}"` : ''}>`;
+const HINT = t => B('wave', t, 'tip');
+const FL = (items, tall) => `<div class="flips">${items.map((x, i) => `<button class="fc ${tall ? 'tall' : ''}" data-act="flip" aria-label="Balik kartu ${x.f}"><div class="in"><div class="f">${x.img ? IMG(x.img, x.f) : ''}<b>${x.f}</b><i>${x.n || i + 1}</i></div><div class="b">${x.bt ? `<b>${x.bt}</b>` : ''}<span>${x.b}</span></div></div></button>`).join('')}</div>`;
+const TABS = items => `<div class="tabs"><div class="tb" role="tablist">${items.map((x, i) => `<button role="tab" data-act="tab" data-i="${i}" aria-selected="${i === 0}">${x.t}</button>`).join('')}</div>${items.map((x, i) => `<div class="tp ${i === 0 ? 'on' : ''}" role="tabpanel">${x.h}</div>`).join('')}</div>`;
+const ACC = items => items.map(x => `<details class="ac"><summary>${x.t}</summary><div class="ad">${x.h}</div></details>`).join('');
+const HOTSRC = {};
+const HOT = (id, img, alt, pts) => (HOTSRC[id] = pts, `<div class="hot" data-hot="${id}">${IMG(img, alt)}${pts.map((p, i) => `<button class="dot" style="left:${p.x}%;top:${p.y}%" data-act="hot" data-i="${i}" aria-label="${p.t}">${i + 1}</button>`).join('')}</div><div class="hinfo" id="hi-${id}">Ketuk titik merah bernomor pada gambar untuk melihat penjelasannya.</div>`);
+const BA = (a, b, la, lb) => `<div class="ba">${IMG(a, la)}<div class="af">${IMG(b, lb)}</div><div class="hd"></div><span class="lb l">${la}</span><span class="lb r">${lb}</span><input type="range" min="0" max="100" value="50" data-act="ba" aria-label="Geser untuk membandingkan ${la} dan ${lb}"></div>${HINT('Geser gambar ke kiri dan ke kanan untuk membandingkan.')}`;
+const BR = (t, tsub, i, isub, why) => `<div class="bridge"><div class="t"><small>Tradisi Tumpek Uduh</small><b>${t}</b>${tsub ? `<div class="note">${tsub}</div>` : ''}</div><div class="m"><svg><use href="#i-link"/></svg></div><div class="i"><small>Konsep IPAS</small><b>${i}</b>${isub ? `<div class="note">${isub}</div>` : ''}</div>${why ? `<div class="why">${why}</div>` : ''}</div>`;
+const SORT = id => `<div class="sorter" data-sort="${id}"></div>`;
+const QUIZ = id => `<div class="quiz" data-quiz="${id}"></div>`;
+const ORD = id => `<div class="ord" data-ord="${id}"></div>`;
+const TF = id => `<div class="tf" data-tf="${id}"></div>`;
+const FLD = (id, label, rows) => `<div class="fld"><label for="${id}">${label}</label>${rows === 0 ? `<input id="${id}" data-save>` : `<textarea id="${id}" rows="${rows || 2}" data-save placeholder="Tulis jawabanmu di sini…"></textarea>`}</div>`;
+const THINK = (id, qs) => `<div class="think">${qs.map((q, i) => `<div class="card"><b><i>${i + 1}</i>${q}</b><textarea id="${id}-${i}" rows="2" data-save placeholder="Tulis pendapatmu…"></textarea></div>`).join('')}</div>`;
+const VID = k => `<div class="vid" data-vid="${k}"><div class="pl"><svg><use href="#i-play"/></svg></div><div><b>${VIDEOS[k].judul}</b><span class="note" style="color:#d9f0d2">Tonton bersama guru, lalu diskusikan isinya.</span><br><a href="${VIDEOS[k].url}" target="_blank" rel="noopener">Tonton di YouTube</a><label>Putar video dari perangkat<input type="file" accept="video/*" data-act="vfile"></label></div></div>`;
+const SIM = (name, extra) => `<div class="sim" data-sim="${name}">${extra || ''}</div>`;
+
+/* ============ data glosarium ============ */
+const GLOSS = [
+  ['Abiotik', 'Komponen lingkungan yang tidak hidup, seperti air, tanah, udara, cahaya matahari, suhu, serta batu dan mineral.'],
+  ['Biotik', 'Komponen lingkungan yang berupa makhluk hidup, seperti manusia, hewan, tumbuhan, dan jamur.'],
+  ['Deforestasi', 'Berkurangnya tutupan hutan akibat perubahan penggunaan lahan atau kegiatan lainnya.'],
+  ['Erosi', 'Proses pengikisan tanah oleh air, angin, atau faktor lainnya.'],
+  ['Fotosintesis', 'Proses tumbuhan membuat makanan dengan memanfaatkan energi cahaya.'],
+  ['Habitat', 'Tempat hidup suatu organisme.'],
+  ['Kompos', 'Bahan organik yang telah mengalami proses penguraian.'],
+  ['Lingkungan', 'Segala sesuatu di sekitar makhluk hidup yang memengaruhi kehidupannya.'],
+  ['Nutrisi tanaman', 'Zat yang dibutuhkan tumbuhan untuk mendukung proses kehidupan dan pertumbuhan.'],
+  ['Palemahan', 'Bagian Tri Hita Karana yang berkaitan dengan keharmonisan hubungan manusia dan alam.'],
+  ['Pelestarian lingkungan', 'Usaha menjaga dan memelihara fungsi lingkungan.'],
+  ['Pencemaran', 'Masuknya zat atau bahan pencemar yang menurunkan kualitas lingkungan.'],
+  ['Reduce', 'Mengurangi penggunaan barang yang menghasilkan sampah.'],
+  ['Reuse', 'Menggunakan kembali barang yang masih layak.'],
+  ['Recycle', 'Mendaur ulang sampah menjadi barang atau bahan baru.'],
+  ['Sampah organik', 'Sampah yang berasal dari sisa makhluk hidup dan dapat terurai secara alami.'],
+  ['Sesaji bubuh', 'Salah satu unsur persembahan dalam tradisi Tumpek Uduh.'],
+  ['Sesapa', 'Doa atau ungkapan harapan dalam pelaksanaan tradisi.'],
+  ['Tumpek Uduh', 'Tradisi Hindu di Bali yang berkaitan dengan penghormatan terhadap tumbuh-tumbuhan.'],
+  ['Tri Hita Karana', 'Ajaran tentang tiga penyebab keharmonisan: Parahyangan (dengan Tuhan), Pawongan (dengan sesama), dan Palemahan (dengan alam).'],
+  ['Gulma', 'Tumbuhan yang tumbuh di sekitar tanaman dan bersaing memperoleh air, cahaya, serta unsur hara.'],
+  ['Unsur hara', 'Zat makanan dari tanah yang diserap akar untuk pertumbuhan tumbuhan.']
+];
+
+/* ============ data permainan ============ */
+const SORTS = {
+  bioabio: {bins: [{k: 'b', t: 'Biotik (hidup)'}, {k: 'a', t: 'Abiotik (tidak hidup)', c: 'c1'}], items: [
+    ['b', 'Manusia', 'b_manusia'], ['b', 'Pohon mangga', 'b_mangga'], ['b', 'Rumput', 'b_rumput'], ['b', 'Kupu-kupu', 'b_kupu'], ['b', 'Burung', 'b_burung'], ['b', 'Jamur', 'b_jamur'], ['b', 'Cacing tanah', 'b_cacing'],
+    ['a', 'Air', 'a_air'], ['a', 'Tanah', 'a_tanah'], ['a', 'Udara', 'a_udara'], ['a', 'Cahaya matahari', 'a_cahaya'], ['a', 'Suhu', 'a_suhu'], ['a', 'Batu', 'a_batu']]},
+  sampah: {bins: [{k: 'o', t: 'Sampah organik'}, {k: 'n', t: 'Sampah anorganik', c: 'c1'}], items: [
+    ['o', 'Daun kering', 'o_daun'], ['o', 'Sisa sayuran', 'o_sayur'], ['o', 'Kulit buah', 'o_buah'], ['o', 'Ranting kecil', 'o_ranting'], ['o', 'Sisa bunga', 'o_bunga'],
+    ['n', 'Botol plastik', 'an_botol'], ['n', 'Kaleng minuman', 'an_kaleng'], ['n', 'Kantong plastik', 'an_plastik'], ['n', 'Gelas plastik', 'an_gelas']]},
+  r3: {bins: [{k: 'd', t: 'Reduce'}, {k: 'u', t: 'Reuse', c: 'c1'}, {k: 'c', t: 'Recycle', c: 'c2'}], items: [
+    ['d', 'Membawa botol minum sendiri'], ['d', 'Membawa tas belanja kain'], ['d', 'Mengambil makanan secukupnya'], ['d', 'Mengurangi plastik sekali pakai'],
+    ['u', 'Memakai lagi wadah makanan'], ['u', 'Menulis di kertas yang masih kosong'], ['u', 'Mengisi ulang botol minum'],
+    ['c', 'Mengolah daun kering jadi kompos'], ['c', 'Membuat tempat pensil dari kaleng bekas'], ['c', 'Mendaur ulang kertas bekas']]},
+  tindakan: {bins: [{k: 'p', t: 'Dampak positif'}, {k: 'n', t: 'Dampak negatif', c: 'c3'}], items: [
+    ['p', 'Menanam pohon', 'pos1'], ['p', 'Merawat tanaman', 'pos2'], ['p', 'Memilah sampah', 'pos3'], ['p', 'Menjaga kebersihan sumber air', 'pos4'], ['p', 'Menghemat air', 'pos5'], ['p', 'Melindungi habitat hewan', 'pos6'],
+    ['n', 'Membuang sampah ke sungai', 'neg1'], ['n', 'Menebang pohon berlebihan', 'neg2'], ['n', 'Membakar sampah sembarangan', 'neg3'], ['n', 'Merusak tumbuhan', 'neg4'], ['n', 'Mengeruk lahan tanpa aturan', 'neg5']]}
+};
+const ORDS = {
+  alur: {t: 'Urutkan alur: membuang sampah ke sungai', steps: [
+    ['Aktivitas manusia tidak tepat: membuang sampah ke sungai'], ['Perubahan kondisi: air sungai menjadi tercemar'], ['Komponen terganggu: makhluk hidup di sungai terganggu'], ['Dampak: ikan mati dan keseimbangan lingkungan terganggu']]},
+  kompos: {t: 'Urutkan langkah membuat kompos', steps: [
+    ['Mengumpulkan bahan organik', 'ko1'], ['Memilah bahan (pisahkan plastik, kaca, logam)', 'ko2'], ['Menyiapkan wadah pengomposan', 'ko3'], ['Menyusun bahan di dalam wadah', 'ko4'], ['Merawat proses: jaga lembap dan sirkulasi udara', 'ko5'], ['Menunggu penguraian beberapa minggu', 'ko6'], ['Memanfaatkan kompos matang untuk tanaman', 'ko7']]},
+  tanam: {t: 'Urutkan langkah menanam pohon', steps: [
+    ['Memilih bibit yang sehat', 't1'], ['Menentukan lokasi tanam', 't2'], ['Menyiapkan lubang tanam ±30 × 30 cm', 't3'], ['Meletakkan bibit dengan hati-hati', 't4'], ['Menutup akar dengan tanah', 't5'], ['Menyiram tanaman secukupnya', 't6'], ['Merawat dan mengamati secara berkala', 't7']]}
+};
+const TFS = {
+  lingk: [['Lingkungan hanya berisi makhluk hidup saja.', false, 'Lingkungan mencakup makhluk hidup, benda tidak hidup, dan hubungan di antara keduanya.'], ['Sawah adalah contoh lingkungan buatan yang dikelola manusia.', true, 'Taman sekolah, kebun, dan sawah dikelola manusia.'], ['Burung memanfaatkan sawah untuk mencari makan.', true, 'Komponen di sawah saling berhubungan.']],
+  bubuh: [['Sesaji bubuh sama dengan pupuk kompos.', false, 'Sesaji bubuh adalah unsur tradisi keagamaan dan budaya. Kompos adalah bahan organik hasil penguraian. Keduanya berbeda.'], ['Sesaji bubuh menjadi bagian dari penghormatan dan perhatian terhadap tumbuhan.', true, 'Melalui sesaji bubuh, masyarakat menunjukkan perhatian pada tumbuhan.'], ['Dalam IPAS, tanaman membutuhkan unsur hara dan kondisi tanah yang baik.', true, 'Konteks tradisi dihubungkan dengan pengetahuan perawatan tanaman.']]
+};
+
+/* ============ bank soal ============ */
+const QZ = {
+  q1: [
+    ['C1', 'Apa yang dimaksud dengan lingkungan?', ['Segala sesuatu di sekitar makhluk hidup yang memengaruhi kehidupannya', 'Hanya tempat tinggal manusia', 'Kumpulan hewan di hutan', 'Benda-benda buatan manusia'], 0, 'Lingkungan mencakup makhluk hidup, benda tidak hidup, dan hubungan di antara keduanya.'],
+    ['C1', 'Manakah yang termasuk komponen abiotik?', ['Burung', 'Jamur', 'Cahaya matahari', 'Rumput'], 2, 'Cahaya matahari tidak hidup, sehingga termasuk komponen abiotik.'],
+    ['C2', 'Apa peran jamur dan cacing tanah di lingkungan?', ['Menghasilkan cahaya', 'Membantu menguraikan sisa makhluk hidup', 'Mencemari tanah', 'Membuat air menjadi keruh'], 1, 'Pengurai membantu unsur hara kembali ke lingkungan.'],
+    ['C2', 'Tumbuhan dapat membuat makanan sendiri melalui proses…', ['Penguapan', 'Pengomposan', 'Fotosintesis', 'Erosi'], 2, 'Fotosintesis memanfaatkan cahaya matahari, air, dan karbon dioksida.'],
+    ['C2', 'Palemahan dalam Tri Hita Karana mengajarkan hubungan harmonis antara manusia dengan…', ['Tuhan', 'Sesama manusia', 'Alam/lingkungan', 'Teman sekelas saja'], 2, 'Palemahan = keharmonisan manusia dengan alam. Nilai ini sejalan dengan Tumpek Uduh.'],
+    ['C4', 'Banyak pohon di sekitar desa ditebang. Dampak yang paling mungkin terjadi adalah…', ['Hewan kehilangan habitat dan tanah mudah terkikis', 'Udara menjadi lebih sejuk', 'Air hujan lebih mudah meresap', 'Jumlah burung bertambah'], 0, 'Tanpa pohon, hewan kehilangan tempat tinggal dan akar tidak lagi mengikat tanah.']
+  ],
+  q2: [
+    ['C1', 'Membuang sampah ke sungai dapat menyebabkan…', ['Pencemaran air', 'Pencemaran udara', 'Fotosintesis', 'Air menjadi jernih'], 0, 'Sampah yang masuk ke sungai menurunkan kualitas air.'],
+    ['C1', 'Erosi adalah…', ['Proses tumbuhan membuat makanan', 'Pengikisan tanah oleh air, angin, atau faktor lainnya', 'Pengolahan sampah menjadi kompos', 'Penanaman pohon kembali'], 1, 'Erosi meningkat ketika tumbuhan penutup tanah berkurang.'],
+    ['C2', 'Dalam tradisi Tumpek Uduh, doa atau sesapa berisi harapan agar tumbuhan…', ['Cepat ditebang', 'Tumbuh subur dan memberikan hasil yang bermanfaat', 'Tidak perlu dirawat', 'Berpindah tempat'], 1, 'Dalam IPAS, tumbuh subur berarti kebutuhan tumbuhan terpenuhi: air, cahaya, udara, unsur hara.'],
+    ['C2', 'Cara mencegah pencemaran udara adalah…', ['Membakar sampah setiap hari', 'Mengurangi pembakaran sampah dan menanam tumbuhan', 'Membuang limbah ke sungai', 'Menebang pohon'], 1, 'Pembakaran sampah menghasilkan asap yang mencemari udara.'],
+    ['C3', 'Manakah yang termasuk sampah organik?', ['Botol plastik', 'Kaleng minuman', 'Kulit pisang', 'Kantong plastik'], 2, 'Kulit pisang berasal dari makhluk hidup dan dapat terurai alami.'],
+    ['C2', 'Pernyataan yang benar tentang sesaji bubuh adalah…', ['Sesaji bubuh sama dengan pupuk', 'Sesaji bubuh adalah unsur tradisi, bukan pengganti kompos atau pupuk', 'Sesaji bubuh dibuat dari plastik', 'Sesaji bubuh tidak berkaitan dengan tumbuhan'], 1, 'Hubungan bubuh dengan nutrisi tanaman adalah pengaitan konteks belajar, bukan penyamaan fungsi.'],
+    ['C4', 'Mengapa sampah plastik tidak boleh dicampur ke dalam bahan kompos?', ['Plastik mempercepat penguraian', 'Plastik sulit terurai secara alami', 'Plastik adalah sampah organik', 'Plastik menambah unsur hara'], 1, 'Hanya bahan organik yang dapat diuraikan bakteri dan jamur menjadi kompos.']
+  ],
+  q3: [
+    ['C1', 'Membawa botol minum sendiri termasuk prinsip…', ['Reduce', 'Reuse', 'Recycle', 'Erosi'], 0, 'Reduce = mengurangi barang yang menghasilkan sampah.'],
+    ['C1', 'Menggunakan kembali wadah makanan termasuk prinsip…', ['Reduce', 'Reuse', 'Recycle', 'Deforestasi'], 1, 'Reuse = menggunakan kembali barang yang masih layak.'],
+    ['C2', 'Mengapa gulma perlu dibersihkan?', ['Gulma membuat tanaman lebih cepat berbuah', 'Gulma bersaing memperoleh air, cahaya, dan unsur hara', 'Gulma menghasilkan kompos', 'Gulma mengikat tanah'], 1, 'Gulma merebut kebutuhan tanaman yang kita rawat.'],
+    ['C2', 'Akar pohon membantu mencegah erosi karena…', ['Akar mengikat partikel tanah', 'Akar menyerap cahaya', 'Akar menghasilkan oksigen', 'Akar membuat tanah tandus'], 0, 'Tajuk dan daun juga mengurangi hantaman air hujan.'],
+    ['C3', 'Bibit yang baru ditanam tampak layu karena tanah kering. Tindakan yang tepat adalah…', ['Mencabut bibit', 'Menyiram secukupnya sesuai kebutuhan', 'Menyiram sebanyak-banyaknya hingga tergenang', 'Membiarkannya saja'], 1, 'Air yang berlebihan juga bisa mengganggu akar.'],
+    ['C3', 'Wujud nyata nilai Tumpek Uduh di sekolah adalah…', ['Menanam dan merawat pohon di halaman sekolah', 'Memetik bunga sesukanya', 'Membuang daun kering ke selokan', 'Menginjak rumput taman'], 0, 'Penghormatan terhadap tumbuhan diwujudkan melalui tindakan nyata.']
+  ],
+  ev: [
+    ['C1', 'Pelestarian lingkungan adalah…', ['Usaha menjaga dan memelihara lingkungan agar tetap berfungsi dengan baik', 'Kegiatan menebang pohon', 'Membangun gedung sebanyak-banyaknya', 'Menggunakan sumber daya alam sepuasnya'], 0],
+    ['C1', 'Prinsip 3R terdiri atas…', ['Reduce, Reuse, Recycle', 'Read, Run, Repeat', 'Reduce, Repair, Remove', 'Reuse, Rest, Ready'], 0],
+    ['C1', 'Tumpek Uduh dilaksanakan setiap … hari sekali.', ['35', '100', '210', '365'], 2],
+    ['C1', 'Manakah yang termasuk komponen biotik?', ['Batu', 'Cacing tanah', 'Udara', 'Suhu'], 1],
+    ['C2', 'Tumbuhan dikatakan dapat membuat makanan sendiri karena…', ['Tumbuhan memakan hewan kecil', 'Tumbuhan berfotosintesis dengan cahaya, air, dan karbon dioksida', 'Tumbuhan menyerap makanan dari udara', 'Tumbuhan diberi makan manusia'], 1],
+    ['C2', 'Makna utama tradisi Tumpek Uduh adalah…', ['Perayaan panen ikan', 'Penghormatan terhadap tumbuhan dan rasa syukur atas manfaatnya', 'Lomba menanam padi', 'Hari libur sekolah'], 1],
+    ['C2', 'Apa akibat jika sungai tercemar sampah dan limbah?', ['Ikan bertambah banyak', 'Air menjadi lebih jernih', 'Organisme air terganggu bahkan mati', 'Tanah menjadi subur'], 2],
+    ['C2', 'Nilai Palemahan mengajarkan…', ['Hubungan harmonis manusia dengan Tuhan', 'Hubungan harmonis manusia dengan alam', 'Hubungan harmonis antarteman', 'Cara membuat sesaji'], 1],
+    ['C3', 'Di sekolah terdapat banyak sampah plastik. Tindakan yang paling tepat adalah…', ['Membakarnya di halaman', 'Memilah sampah dan membawa botol minum sendiri', 'Menimbunnya di taman', 'Membuangnya ke selokan'], 1],
+    ['C3', 'Daun kering di halaman sekolah sebaiknya…', ['Dibakar', 'Dibuang ke sungai', 'Dikumpulkan dan diolah menjadi kompos', 'Dicampur dengan sampah plastik'], 2],
+    ['C3', 'Kamu baru menanam bibit di halaman. Perawatan yang tepat adalah…', ['Menyiram secukupnya, membersihkan gulma, dan mengamati pertumbuhannya', 'Membiarkannya tanpa disiram', 'Menginjak tanah di sekitarnya', 'Mencabutnya setiap minggu'], 0],
+    ['C3', 'Cara mewujudkan nilai Tumpek Uduh dalam kehidupan sehari-hari adalah…', ['Merusak tanaman liar', 'Menanam dan merawat tumbuhan di sekitar kita', 'Memetik buah yang belum matang', 'Menebang pohon peneduh'], 1],
+    ['C4', 'Lereng tanpa tumbuhan lebih mudah terkena erosi karena…', ['Tidak ada akar yang mengikat tanah dan air hujan langsung menghantam permukaan tanah', 'Matahari lebih panas', 'Tanahnya lebih banyak', 'Hewan lebih banyak tinggal di sana'], 0],
+    ['C4', 'Urutan dampak penebangan hutan berlebihan yang tepat adalah…', ['Habitat bertambah → udara bersih → hutan lebat', 'Tutupan pohon berkurang → habitat hilang dan tanah terkikis → keseimbangan lingkungan terganggu', 'Tanah terkikis → pohon tumbuh → air jernih', 'Hewan bertambah → pohon bertambah → erosi berhenti'], 1],
+    ['C4', 'Pernyataan yang paling tepat tentang sesaji bubuh dan kompos adalah…', ['Keduanya sama-sama pupuk', 'Sesaji bubuh adalah unsur tradisi penghormatan, sedangkan kompos adalah bahan organik hasil penguraian', 'Kompos adalah bagian wajib upacara', 'Sesaji bubuh dibuat dari sampah plastik'], 1]
+  ]
+};
+const URAIAN = [
+  ['C1', 'Apa yang dimaksud dengan pelestarian lingkungan?'], ['C1', 'Apa tujuan dilakukannya pelestarian lingkungan?'], ['C1', 'Sebutkan tiga contoh permasalahan lingkungan yang terdapat di sekitar kita.'], ['C1', 'Sebutkan empat contoh tindakan untuk menjaga kelestarian tumbuhan dan lingkungan.'],
+  ['C2', 'Jelaskan manfaat pelestarian lingkungan bagi kehidupan manusia dan makhluk hidup lainnya.'], ['C2', 'Jelaskan akibat yang dapat terjadi apabila lingkungan tidak dijaga dengan baik.'], ['C2', 'Jelaskan penyebab terjadinya kerusakan lingkungan akibat aktivitas manusia.'], ['C2', 'Jelaskan dampak kerusakan tumbuhan dan hutan terhadap tanah, air, dan kehidupan makhluk hidup.'], ['C2', 'Jelaskan makna tradisi Tumpek Uduh sebagai bentuk penghormatan dan kepedulian terhadap tumbuhan.'], ['C2', 'Jelaskan hubungan nilai Palemahan dengan upaya menjaga kelestarian tumbuhan dan lingkungan.'],
+  ['C3', 'Di lingkungan sekolah terdapat banyak sampah plastik. Tindakan apa yang dapat dilakukan untuk mengatasi masalah tersebut?'], ['C3', 'Bagaimana cara merawat tanaman yang baru ditanam agar dapat tumbuh dengan baik? Jelaskan.'], ['C3', 'Berikan contoh penerapan prinsip Reduce, Reuse, dan Recycle dalam kehidupan sehari-hari.'], ['C3', 'Jika halaman sekolah memiliki lahan kosong, tindakan pelestarian apa yang dapat dilakukan? Jelaskan langkah-langkahnya.'], ['C3', 'Bagaimana cara memanfaatkan sampah organik dari daun kering agar tidak menumpuk? Jelaskan.'],
+  ['C4', 'Mengapa penebangan pohon secara berlebihan dapat menyebabkan erosi? Jelaskan hubungan antara akar tumbuhan dan tanah.'], ['C4', 'Analisis dampak berkurangnya jumlah pohon terhadap ketersediaan air dan kehidupan hewan.'], ['C4', 'Sebuah sungai dipenuhi sampah rumah tangga. Analisis penyebab dan dampak masalah tersebut bagi lingkungan.'], ['C4', 'Jelaskan hubungan antara nilai tradisi Tumpek Uduh dan Palemahan dengan tindakan menjaga tumbuhan.'], ['C4', 'Di suatu daerah, banyak pohon ditebang tanpa penanaman kembali. Analisis kemungkinan dampaknya bagi lingkungan dan jelaskan tindakan pelestarian yang tepat untuk mengatasi masalah tersebut.']
+];
+
+/* ============ sapaan tokoh per halaman ============ */
+const LEAD = {
+ 1: ['gid', 'Kenalan dulu dengan <b>FLODUH</b>, teman belajar kita tentang lingkungan dan tradisi Tumpek Uduh!'],
+ 2: ['pray', 'Mari awali kegiatan belajar dengan rasa syukur.'],
+ 3: ['b', 'Ketuk judul mana saja untuk langsung menuju halamannya.'],
+ 5: ['magni', 'Inilah kemampuan yang akan kalian capai setelah belajar dengan FLODUH.'],
+ 6: ['b', 'Materi kita tumbuh seperti pohon dengan tiga cabang. Ketuk setiap cabang!'],
+ 8: ['pray', 'Yuk, kenali tradisi Tumpek Uduh, hari penghormatan untuk tumbuh-tumbuhan.'],
+ 9: ['g', 'Kapan Tumpek Uduh dirayakan? Lihat hitungan harinya di kalender ini.'],
+ 10: ['pray', 'Ada empat unsur dalam pelaksanaan Tumpek Uduh. Balik kartunya untuk melihat kaitannya dengan IPAS.'],
+ 11: ['b', 'Setiap unsur tradisi punya pasangan konsep IPAS. Ayo temukan hubungannya!'],
+ 13: ['b', 'Apa yang dimaksud dengan lingkungan? Yuk, kita pelajari bersama.'],
+ 14: ['g', 'Lingkungan terdiri atas bagian yang hidup dan yang tidak hidup. Pilih tab untuk melihat contohnya.'],
+ 16: ['b', 'Perhatikan pohon ini. Setiap bagian lingkungan saling membutuhkan.'],
+ 18: ['magni', 'Apa yang terjadi jika pohon ditebang satu per satu? Coba geser jumlah pohonnya!'],
+ 19: ['pray', 'Tri Hita Karana mengajarkan keharmonisan. Kita fokus pada Palemahan, keharmonisan dengan alam.'],
+ 20: ['fist', 'Siap menguji pemahamanmu? Ayo kerjakan kuis Pertemuan 1!'],
+ 21: ['magni', 'Amati lingkungan sekitarmu, lalu kerjakan lembar kerja ini.'],
+ 23: ['magni', 'Setiap permasalahan lingkungan punya penyebab dan dampak. Ayo telusuri alurnya.'],
+ 24: ['b', 'Bandingkan sungai yang bersih dengan sungai yang tercemar.'],
+ 25: ['g', 'Udara dan tanah juga bisa tercemar. Pilih tab untuk mempelajarinya.'],
+ 26: ['b', 'Mengapa lereng gundul mudah longsor? Coba turunkan hujan di simulasi ini!'],
+ 27: ['pray', 'Doa dalam Tumpek Uduh berisi harapan agar tumbuhan subur. Apa yang dibutuhkan tumbuhan agar subur?'],
+ 28: ['pray', 'Kenali sesaji bubuh dan maknanya dalam tradisi Bali.'],
+ 31: ['g', 'Sampah organik bisa diolah menjadi kompos. Ayo urutkan langkahnya!'],
+ 32: ['fist', 'Waktunya kuis Pertemuan 2. Semangat!'],
+ 33: ['magni', 'Amati gambar permasalahan lingkungan ini, lalu analisis bersama kelompokmu.'],
+ 35: ['g', 'Kurangi sampah dengan prinsip 3R: Reduce, Reuse, dan Recycle.'],
+ 36: ['fist', 'Ayo menanam pohon! Urutkan langkah-langkahnya dengan benar.'],
+ 37: ['book', 'Tanaman yang baru ditanam perlu dirawat. Bisakah kamu merawat bibit ini selama 7 hari?'],
+ 38: ['b', 'Akar pohon mengikat tanah. Geser gambar untuk membandingkan kedua lereng.'],
+ 39: ['magni', 'Setiap tindakan kita berdampak pada lingkungan. Mana yang positif, mana yang negatif?'],
+ 41: ['fist', 'Kuis terakhir sebelum evaluasi. Kamu pasti bisa!'],
+ 42: ['wave', 'Tanam bibitmu, lalu catat perkembangannya setiap hari di jurnal ini.'],
+ 43: ['book', 'Mari mengingat kembali materi yang sudah kita pelajari.'],
+ 44: ['fist', 'Kerjakan evaluasi secara mandiri dan teliti, ya!'],
+ 45: ['book', 'Jawablah soal uraian dengan kalimatmu sendiri.'],
+ 46: ['book', 'Renungkan pengalaman belajarmu. Apa yang sudah kamu pahami?'],
+ 47: ['book', 'Lupa arti sebuah istilah? Cari di sini.'],
+ 49: ['yay', 'Hebat! Kalian telah menyelesaikan pembelajaran dengan FLODUH.']
+};
+
+/* ============ halaman ============ */
+const SEC = {pre: 'Pendahuluan', tu: 'Mengenal Tumpek Uduh', p1: 'Pertemuan 1 · Mengenal Lingkungan dan Palemahan', p2: 'Pertemuan 2 · Memahami Permasalahan Lingkungan', p3: 'Pertemuan 3 · Praktik Pelestarian Lingkungan', end: 'Penutup'};
+const PAGES = [
+/* 0 */ {s: 'pre', t: 'Sampul', cls: 'cover', hard: 1, h: () => `<img class="cv" src="${A('cover')}" alt="Sampul FLODUH: Flipbook Digital Berbasis Tradisi Tumpek Uduh, Belajar Mengenal dan Melestarikan Lingkungan, IPAS Kelas V SD, penyusun Luh Gede Priska Pradnyani"><button class="btn gold cta" data-act="go" data-p="1"><svg><use href="#i-book"/></svg>Buka buku</button>`},
+/* 1 */ {s: 'pre', t: 'Identitas Flipbook', h: () => `${H('Pendahuluan', '', 'Identitas Flipbook Digital')}
+<table class="t"><tbody>${[['Nama media', '<b>FLODUH</b>'], ['Bentuk media', 'Flipbook digital interaktif'], ['Mata pelajaran', 'Ilmu Pengetahuan Alam dan Sosial (IPAS)'], ['Fase/Kelas', 'Fase C / Kelas V'], ['Materi', 'Pelestarian Lingkungan'], ['Basis kearifan lokal', 'Tradisi Tumpek Uduh'], ['Sasaran pengguna', 'Siswa kelas V sekolah dasar'], ['Penyusun', '<b>Luh Gede Priska Pradnyani</b>'], ['Tahun pengembangan', '2026']].map(r => `<tr><td style="font-weight:800;width:44%">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>
+<h3>Deskripsi media</h3>
+<p><b>FLODUH</b> adalah media pembelajaran berbentuk flipbook digital yang membantu siswa kelas V memahami materi pelestarian lingkungan melalui integrasi tradisi Tumpek Uduh.</p>
+<p>Materi disusun dalam tiga pertemuan. Setiap pertemuan menghubungkan konsep IPAS dengan unsur tradisi Tumpek Uduh: filosofi Tri Hita Karana khususnya Palemahan, doa atau sesapa, pemberian sesaji bubuh, serta kegiatan penanaman pohon.</p>
+<p>Siswa belajar melalui teks, gambar, narasi suara, permainan, simulasi, kuis berskor, lembar kerja digital, dan jurnal pengamatan.</p>`},
+/* 2 */ {s: 'pre', t: 'Kata Pengantar', h: () => `${H('Pendahuluan', '', 'Kata Pengantar')}
+<p>Puji syukur ke hadapan Ida Sang Hyang Widhi Wasa karena atas asung kerta wara nugraha-Nya, flipbook digital berbasis tradisi Tumpek Uduh pada materi pelestarian lingkungan untuk siswa kelas V sekolah dasar dapat disusun.</p>
+<p>Flipbook digital ini dikembangkan sebagai media pembelajaran IPAS yang menghubungkan pengetahuan tentang lingkungan dengan kearifan lokal Bali. Tradisi Tumpek Uduh dipilih karena mengandung nilai penghormatan dan kepedulian terhadap tumbuh-tumbuhan. Nilai tersebut berkaitan dengan materi pelestarian lingkungan, khususnya pentingnya menjaga tumbuhan, memahami manfaatnya bagi kehidupan, serta melakukan tindakan nyata untuk memelihara lingkungan.</p>
+<p>Materi disajikan dalam tiga pertemuan. Pertemuan pertama membahas konsep dasar lingkungan, komponen biotik dan abiotik, manfaat tumbuhan, keseimbangan lingkungan, serta nilai Palemahan. Pertemuan kedua membahas permasalahan lingkungan dan menghubungkannya dengan makna doa atau sesapa, sesaji bubuh, serta pengetahuan mengenai nutrisi tanaman dan pengolahan sampah organik. Pertemuan ketiga mengarahkan siswa untuk menerapkan tindakan pelestarian lingkungan melalui kegiatan penanaman dan perawatan tumbuhan.</p>
+<p>Penyusun berharap flipbook digital ini dapat membantu siswa memahami materi secara lebih konkret, menarik, dan dekat dengan kehidupan sehari-hari. Semoga media ini juga menumbuhkan kepedulian siswa terhadap lingkungan serta memperkenalkan nilai kearifan lokal Bali sebagai bagian dari pengalaman belajar.</p>
+<p>Penyusun menyadari bahwa media ini masih dapat dikembangkan lebih lanjut. Oleh karena itu, saran dan masukan yang membangun sangat diharapkan untuk penyempurnaan produk.</p>
+<p style="text-align:right;margin-top:14px">Penyusun,<br><b>Luh Gede Priska Pradnyani</b></p>`},
+/* 3 */ {s: 'pre', t: 'Daftar Isi', h: () => `${H('Pendahuluan', '', 'Daftar Isi', 'Ketuk judul untuk langsung menuju halaman')}<div class="toc2" id="toc2"></div>`},
+/* 4 */ {s: 'pre', t: 'Petunjuk Penggunaan', h: () => `${H('Pendahuluan', '', 'Petunjuk Penggunaan FLODUH')}
+${B('g', 'Halo, teman-teman! Selamat datang di <b>FLODUH</b>. Ketuk setiap kartu di bawah untuk mengenal fitur-fitur buku ini.')}
+${ACC([
+ {t: 'Membalik halaman', h: 'Tekan tombol panah hijau di bawah, geser layar ke kiri atau ke kanan, atau tekan tombol panah di papan ketik. Penggeser di bagian bawah membantu melompat jauh.'},
+ {t: 'Mendengarkan bacaan', h: 'Tekan tombol mikrofon bulat di pojok setiap halaman. FLODUH akan membacakan isi halaman untukmu. Tekan lagi untuk berhenti.'},
+ {t: 'Kata bergaris biru', h: 'Kata bergaris titik biru adalah istilah penting. Ketuk untuk melihat artinya. Tombol kaca pembesar di atas membuka daftar semua istilah.'},
+ {t: 'Daun Poin', h: 'Setiap kuis, permainan, dan aktivitas yang kamu selesaikan memberi Daun Poin. Kumpulkan sebanyak-banyaknya untuk sertifikat di akhir buku.'},
+ {t: 'Kartu balik, gambar bertitik, dan penggeser gambar', h: 'Ketuk kartu untuk membaliknya. Ketuk titik merah bernomor pada gambar. Geser gambar perbandingan ke kiri dan ke kanan.'},
+ {t: 'Permainan kelompokkan', h: 'Seret kartu ke kotak yang benar. Bisa juga: ketuk kartu, lalu ketuk judul kotaknya. Tekan <b>Periksa</b> untuk melihat hasil.'},
+ {t: 'Simulasi', h: 'Gunakan penggeser dan tombol pada simulasi untuk melihat apa yang terjadi pada lingkungan.'},
+ {t: 'Lembar kerja dan jurnal', h: 'Jawabanmu tersimpan otomatis di perangkat ini. Tekan <b>Salin jawaban</b> lalu tempelkan ke WhatsApp atau formulir yang diberikan guru.'}
+])}
+<h3>Pesan untuk teman-teman</h3>
+<p>Jangan hanya membaca. Amati, pahami, diskusikan, dan praktikkan tindakan <span class="hl">menjaga lingkungan</span> di sekitar kalian.</p>`},
+/* 5 */ {s: 'pre', t: 'Tujuan Pembelajaran', h: () => `${H('Pendahuluan', '', 'Tujuan Pembelajaran')}
+<p>Setelah mempelajari flipbook ini, siswa diharapkan mampu:</p>
+${TABS([
+ {t: 'Pertemuan 1', h: `<div class="card">Mengidentifikasi dan menjelaskan konsep dasar lingkungan, pelestarian lingkungan, serta hubungan tumbuhan dengan kehidupan.</div>`},
+ {t: 'Pertemuan 2', h: `<div class="card">Menjelaskan penyebab dan dampak permasalahan lingkungan, serta menentukan tindakan yang tepat untuk menjaga kelestarian tumbuhan dan lingkungan.</div>`},
+ {t: 'Pertemuan 3', h: `<div class="card">Menerapkan tindakan pelestarian lingkungan dan menganalisis hubungan nilai tradisi Tumpek Uduh dengan upaya menjaga keseimbangan lingkungan.</div>`}
+])}
+<h3>Kemampuan yang dikembangkan</h3>
+${HINT('Ketuk kartu untuk membaliknya.')}
+${FL([{f: 'Mengingat (C1)', n: 'C1', b: 'Mengenali dan menyebutkan informasi penting.'}, {f: 'Memahami (C2)', n: 'C2', b: 'Menjelaskan makna dan hubungan antarkonsep.'}, {f: 'Menerapkan (C3)', n: 'C3', b: 'Menggunakan pengetahuan untuk menentukan tindakan.'}, {f: 'Menganalisis (C4)', n: 'C4', b: 'Menguraikan penyebab, dampak, dan hubungan suatu permasalahan.'}])}`},
+/* 6 */ {s: 'pre', t: 'Peta Konsep', h: () => `${H('Pendahuluan', '', 'Peta Konsep Materi', 'Pelestarian lingkungan berbasis tradisi Tumpek Uduh')}
+<svg viewBox="0 0 360 120" style="width:100%;display:block" role="img" aria-label="Pohon konsep dengan tiga cabang pertemuan"><path d="M180 118V70M180 70C150 50 80 50 60 20M180 70C180 50 180 40 180 18M180 70C210 50 280 50 300 20" stroke="#8d6e3f" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="60" cy="18" r="16" fill="#2e7d32"/><circle cx="180" cy="16" r="16" fill="#2b8ac4"/><circle cx="300" cy="18" r="16" fill="#f2b705"/><text x="60" y="23" fill="#fff" font-weight="800" font-size="14" text-anchor="middle">1</text><text x="180" y="21" fill="#fff" font-weight="800" font-size="14" text-anchor="middle">2</text><text x="300" y="23" fill="#3a2b00" font-weight="800" font-size="14" text-anchor="middle">3</text><rect x="110" y="94" width="140" height="24" rx="12" fill="#1b5e20"/><text x="180" y="111" fill="#fff" font-weight="800" font-size="12.5" text-anchor="middle">Pelestarian Lingkungan</text></svg>
+${ACC([
+ {t: 'Pertemuan 1 · Mengenal Lingkungan', h: `<ul><li>Pengertian lingkungan</li><li>Komponen biotik dan abiotik</li><li>Hubungan antarkomponen</li><li>Manfaat tumbuhan bagi kehidupan</li><li>Keseimbangan lingkungan</li><li>Tri Hita Karana bagian Palemahan</li></ul><button class="btn pri" data-act="go" data-p="12">Buka Pertemuan 1</button>`},
+ {t: 'Pertemuan 2 · Memahami Permasalahan Lingkungan', h: `<ul><li>Permasalahan dan pencemaran lingkungan</li><li>Penebangan pohon dan erosi</li><li>Doa atau sesapa Tumpek Uduh</li><li>Sesaji bubuh dan nutrisi tanaman</li><li>Sampah organik dan kompos</li></ul><button class="btn pri" data-act="go" data-p="22">Buka Pertemuan 2</button>`},
+ {t: 'Pertemuan 3 · Melakukan Pelestarian Lingkungan', h: `<ul><li>Tindakan pelestarian lingkungan dan prinsip 3R</li><li>Penanaman dan perawatan tumbuhan</li><li>Pemanfaatan sampah organik</li><li>Hubungan tindakan manusia dengan keseimbangan lingkungan</li></ul><button class="btn pri" data-act="go" data-p="34">Buka Pertemuan 3</button>`}
+])}`},
+/* 7 */ {s: 'pre', t: 'Pengantar Cerita', h: () => `${H('Pendahuluan', '', 'Lingkungan Adalah Bagian dari Kehidupan Kita')}
+${B('b', 'Pernahkah kalian memperhatikan lingkungan di sekitar rumah atau sekolah?')}
+<p>Ketika pagi hari, kita dapat melihat pepohonan yang tumbuh, burung yang hinggap di dahan, kupu-kupu yang terbang di antara bunga, serta udara yang terasa lebih sejuk di tempat yang banyak tumbuhannya.</p>
+${BA('sungai_bersih', 'sungai_kotor', 'Sungai bersih', 'Sungai tercemar')}
+<p>Namun, pernahkah kalian melihat sungai yang dipenuhi sampah, tanah yang terkikis air hujan, atau pohon-pohon yang ditebang tanpa ditanam kembali? Keadaan tersebut menunjukkan bahwa <span class="hl">lingkungan dapat berubah akibat aktivitas manusia</span>.</p>
+${B('g', 'Di Bali ada tradisi <b>Tumpek Uduh</b> yang mengajarkan penghormatan terhadap tumbuh-tumbuhan. Melalui FLODUH, kita akan belajar mengenal lingkungan, memahami permasalahannya, dan melakukan tindakan nyata untuk melestarikannya. Ayo menjadi penjaga lingkungan!')}`},
+/* 8 */ {s: 'tu', t: 'Mengenal Tumpek Uduh', h: () => `${H('Mengenal Tumpek Uduh', 'tu', 'Apa Itu Tumpek Uduh?')}
+${IMG('tu_family', 'Keluarga Bali berdoa di bawah pohon dengan persembahan')}
+<p style="margin-top:8px"><span class="hl">Tumpek Uduh</span> adalah salah satu tradisi keagamaan umat Hindu di Bali yang berkaitan dengan penghormatan terhadap tumbuh-tumbuhan. Tumpek Uduh juga dikenal dengan nama Tumpek Wariga, Tumpek Bubuh, Tumpek Pengatag, atau Tumpek Pengarah.</p>
+<p>Tradisi ini mengandung ungkapan rasa syukur dan penghormatan kepada Ida Sang Hyang Widhi Wasa dalam manifestasi-Nya sebagai Sang Hyang Sangkara yang berkaitan dengan tumbuh-tumbuhan.</p>
+<h3>Mengapa tumbuhan dihormati?</h3>
+${HINT('Ketuk kartu untuk melihat manfaat tumbuhan.')}
+${FL([{f: 'Bahan pangan', b: 'Padi, buah, dan sayur berasal dari tumbuhan.'}, {f: 'Bahan obat', b: 'Banyak tumbuhan dimanfaatkan sebagai bahan obat-obatan.'}, {f: 'Bahan bangunan', b: 'Kayu dan bambu dipakai untuk membangun rumah.'}, {f: 'Sumber kehidupan', b: 'Tumbuhan mendukung kehidupan hewan dan menjaga keseimbangan lingkungan.'}])}
+${BR('Penghormatan terhadap tumbuhan', '', 'Fungsi tumbuhan dalam lingkungan', '', 'Dalam IPAS, penghormatan terhadap tumbuhan dihubungkan dengan pemahaman tentang fungsi tumbuhan, manfaatnya bagi kehidupan, dan tindakan pelestarian.')}
+${VID('tumpek')}`},
+/* 9 */ {s: 'tu', t: 'Waktu dan Makna Tumpek Uduh', h: () => `${H('Mengenal Tumpek Uduh', 'tu', 'Waktu dan Makna Tumpek Uduh')}
+<p>Tumpek Uduh dilaksanakan setiap <b>210 hari</b> sekali berdasarkan kalender Bali, tepatnya pada <span class="hl">Saniscara Kliwon Wuku Wariga</span>, yaitu 25 hari sebelum Hari Raya Galungan.</p>
+<div class="cal" id="cal"></div>
+<div class="tl"><div><i style="background:var(--leaf)"><svg width="22" height="22"><use href="#i-tree"/></svg></i>Tumpek Uduh</div><div class="bar"><span>25 hari</span></div><div><i style="background:var(--hib)"><svg width="22" height="22"><use href="#i-star"/></svg></i>Galungan</div></div>
+<h3>Apa makna Tumpek Uduh?</h3>
+${ACC([
+ {t: 'Penghormatan dan rasa syukur', h: 'Tumpek Uduh memiliki makna penghormatan terhadap tumbuh-tumbuhan dan ungkapan rasa syukur atas manfaat yang diberikan alam bagi kehidupan.'},
+ {t: 'Doa agar tumbuhan subur', h: 'Masyarakat menyampaikan doa dan harapan agar tumbuh-tumbuhan dapat tumbuh subur, menghasilkan buah, dan memberikan manfaat.'},
+ {t: 'Mengambil sekaligus menjaga', h: 'Tradisi ini mengingatkan manusia agar tidak hanya mengambil manfaat dari alam, tetapi turut menjaga dan merawatnya.'}
+])}
+<h3>Contoh penerapan sehari-hari</h3>
+<div class="grid">${['Tidak merusak tanaman', 'Menanam pohon di lingkungan sekitar', 'Merawat tanaman yang sudah tumbuh', 'Menggunakan sumber daya alam secara bijaksana', 'Menjaga kebersihan tanah dan air'].map(x => `<div class="card" style="font-weight:800;text-align:center">${x}</div>`).join('')}</div>`},
+/* 10 */ {s: 'tu', t: 'Bentuk Pelaksanaan Tumpek Uduh', h: () => `${H('Mengenal Tumpek Uduh', 'tu', 'Bentuk Pelaksanaan Tumpek Uduh')}
+<p>Tradisi Tumpek Uduh dilaksanakan melalui rangkaian persembahan dan penghormatan terhadap tumbuh-tumbuhan. Bentuknya dapat berbeda sesuai kebiasaan masyarakat setempat.</p>
+${HINT('Ketuk kartu: bagian depan unsur tradisi, bagian belakang kaitannya dengan IPAS.')}
+${FL([
+ {f: 'Persembahan', img: 'tu_persembahan', bt: 'Kaitan IPAS', b: 'Hasil bumi dalam persembahan berasal dari tumbuhan. Ini mengingatkan kita pada manfaat tumbuhan sebagai sumber pangan.'},
+ {f: 'Doa atau sesapa', img: 'tu_doa', bt: 'Kaitan IPAS', b: 'Harapan agar tumbuhan subur berkaitan dengan kebutuhan tumbuhan: air, cahaya, udara, dan unsur hara.'},
+ {f: 'Sesaji bubuh', img: 'tu_bubuh', bt: 'Kaitan IPAS', b: 'Perhatian pada tumbuhan dikaitkan dengan nutrisi tanaman dan kondisi tanah. Bubuh bukan pupuk.'},
+ {f: 'Penghormatan pohon', img: 'tu_pohon', bt: 'Kaitan IPAS', b: 'Pohon memberi oksigen, habitat hewan, dan akarnya menjaga tanah dari erosi.'}
+], 1)}
+<h3>Nilai yang dapat diterapkan</h3>
+<p>Merawat tanaman, menjaga tanah, menghemat air, dan menanam pohon.</p>`},
+/* 11 */ {s: 'tu', t: 'Jembatan Tradisi dan IPAS', h: () => `${H('Mengenal Tumpek Uduh', 'tu', 'Jembatan Tradisi dan IPAS', 'Lihat bagaimana setiap unsur tradisi terhubung dengan materi IPAS')}
+${HINT('Ketuk satu unsur tradisi di kolom merah. Garis akan menunjukkan konsep IPAS yang berhubungan.')}
+<div class="bmap" id="bmap"></div>
+<div class="hinfo" id="bmapInfo" style="margin-top:10px">Pilih salah satu unsur tradisi untuk memulai.</div>`},
+/* 12 */ {s: 'p1', t: 'Pertemuan 1: Mengenal Lingkungan', h: () => `${H('Pertemuan 1', '', 'Mengenal Lingkungan')}
+${B('b', 'Lingkungan adalah bagian yang tidak dapat dipisahkan dari kehidupan manusia. Setiap hari kita membutuhkan udara untuk bernapas, air untuk minum, tanah untuk berbagai kegiatan, serta tumbuhan dan hewan untuk memenuhi kebutuhan hidup.')}
+${IMG('akt1', 'Halaman sekolah dengan pohon, burung, kupu-kupu, kucing, dan kolam')}
+${B('g', 'Coba perhatikan lingkungan sekolah kalian. Apakah ada pohon, rumput, bunga, burung, tanah, dan air? Ada yang termasuk makhluk hidup, ada pula yang tidak hidup, tetapi keduanya saling berhubungan.')}
+<h3>Pertanyaan pemantik</h3>
+${THINK('pm1', ['Apa saja yang kalian temukan di lingkungan sekolah?', 'Mengapa tumbuhan dibutuhkan oleh manusia dan hewan?', 'Apa yang akan terjadi jika lingkungan tidak dijaga?'])}`},
+/* 13 */ {s: 'p1', t: 'Pengertian Lingkungan', h: () => `${H('Pertemuan 1', '', 'Pengertian Lingkungan')}
+<p><span class="hl">Lingkungan</span> adalah segala sesuatu yang berada di sekitar makhluk hidup dan memengaruhi kehidupannya. Lingkungan mencakup makhluk hidup, benda tidak hidup, serta hubungan yang terjadi di antara keduanya.</p>
+<p>Lingkungan sawah, misalnya, terdiri atas tanaman padi, rumput, serangga, katak, burung, tanah, air, udara, dan cahaya matahari. Tanaman padi membutuhkan tanah, air, udara, dan cahaya matahari untuk tumbuh. Serangga memakan tumbuhan, sedangkan burung mencari makan di sawah.</p>
+<h3>Jenis lingkungan</h3>
+${TABS([
+ {t: 'Alam', h: `<div class="card"><b>Lingkungan alam</b><br>Terbentuk secara alami. Contoh: hutan, sungai, dan pantai.</div>`},
+ {t: 'Buatan', h: `<div class="card"><b>Lingkungan buatan</b><br>Dibuat atau dikelola manusia. Contoh: taman sekolah, kebun, dan sawah.</div>`},
+ {t: 'Tempat tinggal', h: `<div class="card"><b>Lingkungan tempat tinggal</b><br>Contoh: rumah dan halaman sekitarnya.</div>`}
+])}
+<h3>Benar atau salah?</h3>
+${TF('lingk')}`},
+/* 14 */ {s: 'p1', t: 'Komponen Biotik dan Abiotik', h: () => `${H('Pertemuan 1', '', 'Komponen Biotik dan Abiotik')}
+${TABS([
+ {t: 'Biotik (hidup)', h: `<p><span class="hl">Komponen biotik</span> adalah semua makhluk hidup di lingkungan: manusia, hewan, tumbuhan, dan organisme lainnya. Setiap komponen memiliki kebutuhan dan peran yang berbeda.</p>${FL([{f: 'Manusia', img: 'b_manusia', b: 'Membutuhkan makanan, air, udara, dan tempat tinggal. Manusia dapat mengubah lingkungan, sehingga bertanggung jawab menjaganya.'}, {f: 'Hewan', img: 'b_burung', b: 'Membutuhkan makanan, air, udara, dan tempat hidup. Ada yang memakan tumbuhan, hewan lain, atau keduanya.'}, {f: 'Tumbuhan', img: 'b_mangga', b: 'Dapat membuat makanan sendiri melalui fotosintesis. Membutuhkan air, udara, cahaya, dan unsur hara.'}, {f: 'Organisme lain', img: 'b_jamur', b: 'Jamur dan mikroorganisme membantu menguraikan sisa makhluk hidup sehingga unsur hara kembali ke lingkungan.'}])}`},
+ {t: 'Abiotik (tidak hidup)', h: `<p><span class="hl">Komponen abiotik</span> adalah unsur tidak hidup yang berpengaruh terhadap kehidupan makhluk hidup.</p>${FL([{f: 'Air', img: 'a_air', b: 'Dibutuhkan semua makhluk hidup. Tumbuhan menggunakannya untuk fotosintesis.'}, {f: 'Tanah', img: 'a_tanah', b: 'Tempat tumbuh tanaman, menyediakan air dan unsur hara bagi akar.'}, {f: 'Udara', img: 'a_udara', b: 'Tumbuhan memanfaatkan karbon dioksida; manusia dan hewan membutuhkan oksigen.'}, {f: 'Cahaya matahari', img: 'a_cahaya', b: 'Sumber energi bagi tumbuhan untuk fotosintesis.'}, {f: 'Suhu', img: 'a_suhu', b: 'Setiap organisme memiliki kisaran suhu yang sesuai untuk hidupnya.'}, {f: 'Batu dan mineral', img: 'a_batu', b: 'Pelapukan batuan dalam waktu lama berperan dalam pembentukan tanah.'}])}`}
+])}
+${VID('ekosistem')}`},
+/* 15 */ {s: 'p1', t: 'Permainan: Biotik atau Abiotik?', h: () => `${H('Pertemuan 1', '', 'Permainan: Biotik atau Abiotik?')}
+${B('g', 'Seret setiap kartu ke kotak yang benar. Kalau sulit menyeret, ketuk kartunya dulu, lalu ketuk judul kotaknya.')}
+${SORT('bioabio')}`},
+/* 16 */ {s: 'p1', t: 'Hubungan Biotik dan Abiotik', h: () => `${H('Pertemuan 1', '', 'Hubungan Biotik dan Abiotik', 'Bagaimana keduanya saling berhubungan?')}
+<p>Komponen biotik dan abiotik saling berhubungan dalam mendukung kehidupan. Perhatikan contoh pada sebuah pohon.</p>
+${HOT('tree', 'tree_hot', 'Pohon dengan cahaya matahari, udara, air, tanah, burung, rusa, dan anak', [
+ {x: 12, y: 18, t: 'Cahaya matahari', d: 'Daun menerima cahaya matahari untuk melakukan fotosintesis.'},
+ {x: 86, y: 22, t: 'Udara', d: 'Udara menyediakan karbon dioksida yang dibutuhkan tumbuhan dalam fotosintesis. Pohon menghasilkan oksigen.'},
+ {x: 50, y: 30, t: 'Daun', d: 'Daun adalah tempat utama fotosintesis. Pohon menghasilkan bahan makanan dan oksigen.'},
+ {x: 13, y: 74, t: 'Air', d: 'Akar menyerap air dari tanah. Air dibutuhkan untuk fotosintesis.'},
+ {x: 86, y: 86, t: 'Tanah', d: 'Akar pohon menyerap air dan unsur hara dari tanah.'},
+ {x: 40, y: 72, t: 'Hewan', d: 'Hewan memanfaatkan pohon sebagai tempat berlindung atau sumber makanan.'},
+ {x: 87, y: 58, t: 'Manusia', d: 'Manusia memanfaatkan hasil tumbuhan untuk memenuhi kebutuhan hidup.'}
+])}
+<h3>Jika salah satu terganggu…</h3>
+${ACC([{t: 'Tanah rusak', h: 'Pertumbuhan tumbuhan dapat terganggu.'}, {t: 'Air tercemar', h: 'Organisme yang membutuhkan air tersebut dapat mengalami gangguan.'}, {t: 'Pohon berkurang', h: 'Hewan yang bergantung pada pohon dapat kehilangan tempat hidup.'}])}
+<div class="card" style="background:var(--goldl);border-color:var(--gold)"><b>Kesimpulan:</b> komponen biotik dan abiotik harus dijaga karena keduanya saling mendukung dalam kehidupan.</div>`},
+/* 17 */ {s: 'p1', t: 'Manfaat Tumbuhan', h: () => `${H('Pertemuan 1', '', 'Manfaat Tumbuhan bagi Kehidupan', 'Mengapa tumbuhan sangat penting?')}
+<p>Tumbuhan adalah komponen biotik yang berperan besar dalam kehidupan. Ketuk setiap kartu untuk mengetahui manfaatnya.</p>
+${FL([
+ {f: 'Menghasilkan oksigen', img: 'm_oksigen', b: 'Melalui fotosintesis, tumbuhan menghasilkan oksigen yang dibutuhkan manusia dan hewan untuk bernapas.'},
+ {f: 'Sumber makanan', img: 'm_makanan', b: 'Padi, jagung, sayuran, dan buah menjadi sumber pangan manusia dan hewan.'},
+ {f: 'Tempat hidup hewan', img: 'm_habitat', b: 'Pepohonan menjadi tempat berlindung, bersarang, dan mencari makan.'},
+ {f: 'Menjaga tanah', img: 'm_tanah', b: 'Akar mengikat tanah sehingga tidak mudah terkikis aliran air.'},
+ {f: 'Menjaga tata air', img: 'm_air', b: 'Tumbuhan dan tanah yang baik membantu air hujan meresap ke dalam tanah.'},
+ {f: 'Bahan kebutuhan', img: 'm_bahan', b: 'Tumbuhan dimanfaatkan sebagai bahan obat, bahan bangunan, serat, dan lainnya.'},
+ {f: 'Lingkungan nyaman', img: 'm_kondisi', b: 'Pepohonan memberi keteduhan dan membuat lingkungan lebih nyaman.'}
+], 1)}
+${B('g', 'Karena memiliki banyak manfaat, tumbuhan perlu dijaga agar tetap tumbuh dan berkembang.')}`},
+/* 18 */ {s: 'p1', t: 'Keseimbangan Lingkungan', h: () => `${H('Pertemuan 1', '', 'Keseimbangan Lingkungan')}
+<p><span class="hl">Keseimbangan lingkungan</span> adalah keadaan ketika komponen biotik dan abiotik berhubungan secara baik sehingga kehidupan dapat berlangsung. Jika salah satu komponen berubah, komponen lain ikut terpengaruh.</p>
+<h3>Simulasi: berapa banyak pohon di bukit ini?</h3>
+${SIM('balance', `<svg class="scene" viewBox="0 0 400 190" id="balSvg" role="img" aria-label="Pemandangan bukit yang berubah sesuai jumlah pohon"></svg><input class="range" type="range" min="0" max="10" value="8" id="balR" aria-label="Jumlah pohon"><div class="meters" id="balM"></div><p class="hinfo" id="balT" style="margin-top:8px"></p>`)}
+<p>Ketika banyak pohon ditebang, hewan dapat kehilangan habitat, tanah mudah terkikis, dan penyerapan air terganggu. Menjaga tumbuhan adalah upaya penting mempertahankan keseimbangan lingkungan.</p>`},
+/* 19 */ {s: 'p1', t: 'Nilai Palemahan dalam Tri Hita Karana', h: () => `${H('Pertemuan 1', 'tu', 'Nilai Palemahan', 'Dalam Tri Hita Karana')}
+<p><span class="hl">Tri Hita Karana</span> adalah konsep dalam ajaran Hindu tentang terciptanya keharmonisan dalam kehidupan. Ketuk setiap bagian.</p>
+<div class="thk" id="thk"></div>
+<div class="hinfo" id="thkInfo">Ketuk Parahyangan, Pawongan, atau Palemahan.</div>
+<h3>Contoh penerapan Palemahan</h3>
+<div class="grid">${[['p_tanam', 'Menanam dan merawat pohon'], ['p_bersih', 'Menjaga kebersihan rumah dan sekolah'], ['p_sampah', 'Tidak membuang sampah sembarangan'], ['p_air', 'Menghemat penggunaan air'], ['p_rusak', 'Tidak merusak tumbuhan'], ['p_lestari', 'Menjaga kelestarian lingkungan sekitar']].map(x => `<div class="card" style="padding:6px">${IMG(x[0], x[1])}<b style="display:block;font-size:13px;margin-top:4px;text-align:center">${x[1]}</b></div>`).join('')}</div>
+${BR('Nilai penghormatan terhadap tumbuhan', '', 'Palemahan: harmonis dengan alam', '', 'Tumpek Uduh sejalan dengan Palemahan karena mengingatkan manusia untuk menjaga hubungan yang harmonis dengan alam. Penghormatan perlu diwujudkan melalui tindakan nyata, bukan hanya ucapan atau kegiatan seremonial.')}`},
+/* 20 */ {s: 'p1', t: 'Kuis Pertemuan 1', h: () => `${H('Pertemuan 1', '', 'Kuis Pertemuan 1', 'Cermati soal, lalu pilih jawaban yang paling tepat')}${QUIZ('q1')}`},
+/* 21 */ {s: 'p1', t: 'Aktivitas 1: Ayo Amati Lingkungan Sekitar', h: () => `${H('Aktivitas 1', '', 'Ayo Amati Lingkungan Sekitar!')}
+<p><b>Tujuan:</b> mengidentifikasi komponen biotik dan abiotik, menjelaskan manfaat tumbuhan, serta menghubungkan nilai Palemahan dengan upaya menjaga lingkungan.</p>
+${FLD('l1-nama', 'Nama', 0)}${FLD('l1-kelas', 'Kelas', 0)}
+<h3>A. Identifikasi komponen</h3>
+<table class="t" id="l1tab"><thead><tr><th>Komponen</th><th>Biotik / Abiotik</th></tr></thead><tbody>${[['Pohon', 'b'], ['Air', 'a'], ['Burung', 'b'], ['Tanah', 'a'], ['Rumput', 'b'], ['Cahaya matahari', 'a']].map((r, i) => `<tr><td>${r[0]}</td><td><select id="l1-s${i}" data-save data-key="${r[1]}" aria-label="${r[0]}"><option value="">Pilih…</option><option value="b">Biotik</option><option value="a">Abiotik</option></select></td></tr>`).join('')}</tbody></table>
+<div class="btns"><button class="btn pri" data-act="chkl1"><svg><use href="#i-check"/></svg>Periksa tabel</button></div><div class="res" id="l1res"></div>
+<h3>B. Jawablah pertanyaan</h3>
+${FLD('l1-q1', '1. Apa yang dimaksud dengan lingkungan?')}${FLD('l1-q2', '2. Jelaskan dua manfaat tumbuhan bagi kehidupan.')}${FLD('l1-q3', '3. Mengapa tumbuhan membutuhkan air, tanah, udara, dan cahaya matahari?')}${FLD('l1-q4', '4. Apa yang dapat terjadi jika jumlah pohon di lingkungan semakin berkurang?')}${FLD('l1-q5', '5. Berikan tiga contoh tindakan yang mencerminkan nilai Palemahan.')}
+${FLD('l1-r', 'Refleksi singkat: setelah mengamati lingkungan, tindakan apa yang akan kalian lakukan untuk menjaga tumbuhan di sekitar?')}
+<div class="btns"><button class="btn gold" data-act="copy" data-pre="l1" data-title="Aktivitas 1"><svg><use href="#i-copy"/></svg>Salin jawaban</button><button class="btn" data-act="done" data-id="lks1"><svg><use href="#i-check"/></svg>Tandai selesai</button></div>`},
+/* 22 */ {s: 'p2', t: 'Pertemuan 2: Lingkungan Dapat Rusak', h: () => `${H('Pertemuan 2', 'p2', 'Lingkungan Dapat Mengalami Kerusakan')}
+${B('b', 'Lingkungan yang sehat dibutuhkan semua makhluk hidup. Akan tetapi, berbagai aktivitas manusia dapat menimbulkan permasalahan lingkungan apabila dilakukan tanpa memperhatikan dampaknya.')}
+${IMG('akt2', 'Sungai tercemar sampah, cerobong pabrik berasap, dan bukit yang pohonnya ditebang')}
+<p class="note" style="margin-top:4px">Membuang sampah ke sungai mencemari air. Menebang pohon berlebihan mengurangi tempat hidup hewan dan meningkatkan risiko erosi. Pembakaran sampah menghasilkan asap yang mencemari udara.</p>
+${BR('Nilai kepedulian terhadap tumbuhan', '', 'Tanggung jawab merawat lingkungan', '', 'Tradisi Tumpek Uduh mengingatkan bahwa manusia memiliki tanggung jawab untuk merawat tanaman dan menjaga lingkungan.')}
+<h3>Pertanyaan pemantik</h3>
+${THINK('pm2', ['Apa saja kerusakan lingkungan yang pernah kalian lihat?', 'Mengapa sampah dapat mencemari lingkungan?', 'Bagaimana cara menjaga tumbuhan agar tetap subur?'])}`},
+/* 23 */ {s: 'p2', t: 'Pengertian Permasalahan Lingkungan', h: () => `${H('Pertemuan 2', 'p2', 'Permasalahan Lingkungan')}
+<p><span class="hl">Permasalahan lingkungan</span> adalah keadaan atau perubahan pada lingkungan yang mengganggu fungsi lingkungan dan dapat berdampak terhadap kehidupan makhluk hidup. Penyebabnya bisa faktor alam maupun aktivitas manusia.</p>
+<div class="grid">${['Pencemaran air', 'Pencemaran udara', 'Pencemaran tanah', 'Penebangan pohon berlebihan', 'Penumpukan sampah'].map(x => `<div class="card" style="text-align:center;font-weight:800;background:var(--hibl);border-color:#f3b9af">${x}</div>`).join('')}</div>
+<h3>Alur sederhana permasalahan lingkungan</h3>
+${ORD('alur')}`},
+/* 24 */ {s: 'p2', t: 'Pencemaran Air', h: () => `${H('Pertemuan 2', 'p2', 'Pencemaran Air')}
+<p><span class="hl">Pencemaran air</span> terjadi ketika zat atau bahan pencemar masuk ke dalam sumber air sehingga kualitas air menurun dan dapat mengganggu kehidupan.</p>
+${BA('sungai_bersih', 'sungai_kotor', 'Air jernih', 'Air keruh dan berbau')}
+${TABS([
+ {t: 'Penyebab', h: '<ul><li>Membuang sampah ke sungai.</li><li>Membuang limbah tanpa pengolahan yang tepat.</li><li>Penggunaan bahan kimia yang mencemari sumber air.</li><li>Kegiatan manusia yang tidak memperhatikan kebersihan perairan.</li></ul>'},
+ {t: 'Dampak', h: '<ul><li>Air menjadi kotor dan berbau.</li><li>Organisme air dapat terganggu atau mati.</li><li>Kualitas air untuk kebutuhan manusia menurun.</li><li>Ekosistem perairan dapat mengalami kerusakan.</li></ul>'},
+ {t: 'Cara mencegah', h: '<ul><li>Tidak membuang sampah ke sungai.</li><li>Mengelola limbah dengan benar.</li><li>Menjaga kebersihan saluran air.</li><li>Menggunakan bahan kimia secara bijaksana.</li></ul>'}
+])}
+${VID('pencemaran')}`},
+/* 25 */ {s: 'p2', t: 'Pencemaran Udara dan Tanah', h: () => `${H('Pertemuan 2', 'p2', 'Pencemaran Udara dan Tanah')}
+${TABS([
+ {t: 'Pencemaran udara', h: `<p><span class="hl">Pencemaran udara</span> terjadi ketika udara tercampur zat pencemar sehingga kualitasnya menurun.</p><div class="card"><b>Contoh:</b> asap kendaraan, asap industri, asap pembakaran sampah.</div><div class="card" style="margin-top:6px"><b>Dampak:</b> gangguan pernapasan, berkurangnya kenyamanan lingkungan, terganggunya kehidupan makhluk hidup.</div><div class="card" style="margin-top:6px;background:var(--leafl)"><b>Cara mencegah:</b> mengurangi pembakaran sampah, menggunakan kendaraan secara bijaksana, menanam dan merawat tumbuhan, menjaga kebersihan lingkungan.</div>`},
+ {t: 'Pencemaran tanah', h: `<p><span class="hl">Pencemaran tanah</span> terjadi ketika bahan pencemar masuk ke dalam tanah sehingga kondisi dan kualitas tanah terganggu.</p><div class="card"><b>Contoh:</b> penumpukan sampah plastik, pembuangan limbah berbahaya, penggunaan bahan tertentu secara tidak tepat.</div><div class="card" style="margin-top:6px"><b>Dampak:</b> organisme tanah terganggu, kualitas tanah menurun, pertumbuhan tumbuhan terganggu.</div><div class="card" style="margin-top:6px;background:var(--leafl)"><b>Cara mencegah:</b> memilah sampah, tidak membuang limbah sembarangan, mengurangi sampah plastik, mengolah sampah sesuai jenisnya.</div>`}
+])}
+<h3>Cek pemahaman</h3>
+<div class="tf" data-tf="udara"></div>`},
+/* 26 */ {s: 'p2', t: 'Penebangan Pohon dan Erosi', h: () => `${H('Pertemuan 2', 'p2', 'Penebangan Pohon dan Erosi')}
+<p>Apabila pohon ditebang berlebihan tanpa upaya pemulihan, kawasan itu kehilangan tutupan vegetasi. Berkurangnya tutupan pohon di hutan disebut <span class="hl">deforestasi</span>.</p>
+${BA('hutan_sehat', 'hutan_gundul', 'Hutan sehat', 'Deforestasi')}
+<p><span class="hl">Erosi</span> adalah proses pengikisan tanah oleh air, angin, atau faktor lainnya. Akar tumbuhan mengikat partikel tanah, sedangkan daun dan tajuk mengurangi hantaman air hujan.</p>
+<h3>Simulasi hujan di lereng</h3>
+${SIM('rain', `<div class="seg" role="group" aria-label="Pilih kondisi lereng"><button class="on" data-rmode="1">Lereng berpohon</button><button data-rmode="0">Lereng gundul</button></div><canvas id="rainC" width="400" height="220" aria-label="Animasi hujan di lereng"></canvas><div class="btns" style="justify-content:space-between;align-items:center"><button class="btn pri" id="rainGo"><svg><use href="#i-play"/></svg>Turunkan hujan</button><b id="rainN">Tanah terbawa: 0</b></div><p class="hinfo" id="rainT">Pilih kondisi lereng, lalu turunkan hujan. Bandingkan jumlah tanah yang terbawa air.</p>`)}`},
+/* 27 */ {s: 'p2', t: 'Doa atau Sesapa dan Fotosintesis', h: () => `${H('Pertemuan 2', 'tu', 'Doa atau Sesapa dalam Tumpek Uduh')}
+${IMG('tu_doa', 'Anak-anak berdoa di depan persembahan')}
+<p style="margin-top:8px">Dalam tradisi Tumpek Uduh, doa atau sesapa adalah ungkapan harapan agar tumbuh-tumbuhan tumbuh subur dan memberikan hasil yang bermanfaat.</p>
+${BR('Harapan agar tumbuhan subur', '', 'Kebutuhan tumbuhan dan fotosintesis', '', 'Harapan tersebut dihubungkan dengan pengetahuan tentang apa yang dibutuhkan tanaman untuk tumbuh.')}
+<h3>Ayo bantu daun berfotosintesis!</h3>
+${SIM('photo', `<svg class="scene" viewBox="0 0 400 230" id="phSvg" role="img" aria-label="Tumbuhan yang berfotosintesis"></svg><div class="ps" id="phBtns"><button data-ph="sun">Cahaya matahari</button><button data-ph="h2o">Air (H₂O)</button><button data-ph="co2">Karbon dioksida (CO₂)</button></div><p class="hinfo" id="phT">Ketuk ketiga bahan agar daun dapat membuat makanan.</p>`)}
+<div class="card" style="background:var(--goldl);border-color:var(--gold);margin-top:8px"><b>Pesan pembelajaran:</b> doa dan harapan dalam tradisi perlu disertai kepedulian serta tindakan nyata untuk menjaga tumbuhan.</div>`},
+/* 28 */ {s: 'p2', t: 'Mengenal Sesaji Bubuh', h: () => `${H('Pertemuan 2', 'tu', 'Mengenal Sesaji Bubuh')}
+${IMG('bubuh_scene', 'Anak-anak menghaturkan sesaji bubuh di depan pohon')}
+<p style="margin-top:8px">Sesaji bubuh adalah salah satu unsur dalam pelaksanaan Tumpek Uduh. Pemberian sesaji bubuh pada pohon menjadi bagian dari bentuk penghormatan, perhatian, dan pemeliharaan tumbuh-tumbuhan dalam konteks tradisi.</p>
+<h3>Makna dalam tradisi Bali</h3>
+${ACC([
+ {t: 'Sarana banten dan persembahan', h: 'Bubur dibuat dari tepung beras dan santan, lalu dihaturkan sebagai bentuk penghormatan kepada alam dan tumbuh-tumbuhan agar kelak berbuah lebat.'},
+ {t: 'Simbol kesuburan', h: 'Bubur sumsum melambangkan kesuburan, sekaligus wujud rasa syukur kepada manifestasi Tuhan sebagai Dewa Sangkara.'},
+ {t: 'Bagian dari ritual di kebun', h: 'Sebagian bubur dihaturkan dalam banten dan ada pula yang dioleskan pada batang pohon yang diupacarai, sering diiringi tradisi ngatag (mengetok pelan batang pohon).'},
+ {t: 'Disantap bersama', h: 'Setelah persembahyangan, bubur yang tersisa dinikmati keluarga, ada yang diberi kuah gula merah cair atau kelapa parut.'}
+])}
+${BR('Sesaji bubuh', '', 'Perawatan tanaman, unsur hara, kondisi tanah, bahan organik', '', '<b style="color:#9b2617">Catatan penting:</b> sesaji bubuh tidak sama dengan kompos atau pupuk. Hubungan dengan nutrisi tanaman di sini adalah pengaitan konteks pembelajaran, bukan penyamaan fungsi ritual dengan proses ilmiah.')}
+<h3>Benar atau salah?</h3>
+${TF('bubuh')}`},
+/* 29 */ {s: 'p2', t: 'Nutrisi Tanaman', h: () => `${H('Pertemuan 2', 'p2', 'Nutrisi Tanaman')}
+<p><span class="hl">Nutrisi tanaman</span> adalah zat yang dibutuhkan tumbuhan untuk menjalankan proses kehidupan dan mendukung pertumbuhannya. Sebagian unsur hara diperoleh dari tanah melalui akar. Kekurangan unsur hara tertentu dapat mengganggu pertumbuhan.</p>
+<h3>Ketuk bagian tumbuhan</h3>
+${SIM('parts', `<svg class="scene" viewBox="0 0 400 250" id="ptSvg" role="img" aria-label="Bagian tumbuhan: daun, batang, akar"></svg><p class="hinfo" id="ptT">Ketuk daun, batang, atau akar.</p>`)}
+<h3>Bagaimana tumbuhan memperoleh nutrisi?</h3>
+<ol><li>Akar menyerap air dan unsur hara dari tanah.</li><li>Air dan zat terlarut diangkut melalui jaringan pengangkut menuju bagian tumbuhan.</li><li>Daun melakukan fotosintesis dengan cahaya matahari, air, dan karbon dioksida.</li><li>Hasil fotosintesis digunakan untuk pertumbuhan dan aktivitas tumbuhan.</li></ol>
+${B('b', 'Tanaman yang kekurangan air, cahaya, atau unsur hara dapat mengalami gangguan pertumbuhan. Karena itu, perawatan perlu dilakukan sesuai kebutuhan tanaman.')}`},
+/* 30 */ {s: 'p2', t: 'Sampah Organik dan Anorganik', h: () => `${H('Pertemuan 2', 'p2', 'Mengenal Sampah Organik')}
+<p><span class="hl">Sampah organik</span> berasal dari sisa makhluk hidup dan dapat terurai secara alami oleh organisme pengurai. <b>Sampah anorganik</b> berasal dari bahan buatan manusia dan sulit terurai.</p>
+${B('g', 'Ayo pilah! Seret atau ketuk setiap sampah ke tempat sampah yang tepat.')}
+${SORT('sampah')}
+<h3>Manfaat mengelola sampah organik</h3>
+<ul><li>Mengurangi jumlah sampah yang dibuang.</li><li>Menjaga kebersihan lingkungan.</li><li>Menghasilkan kompos dari bahan organik.</li><li>Memanfaatkan kembali bahan yang masih dapat diolah.</li></ul>`},
+/* 31 */ {s: 'p2', t: 'Mengolah Sampah Organik Menjadi Kompos', h: () => `${H('Pertemuan 2', 'p2', 'Mengolah Sampah Organik Menjadi Kompos')}
+<p><span class="hl">Kompos</span> adalah bahan organik yang telah mengalami proses penguraian oleh organisme pengurai seperti bakteri dan jamur. Kompos matang membantu memperbaiki kondisi tanah dan menambah bahan organik.</p>
+${ORD('kompos')}
+<div class="card" style="background:var(--hibl);border-color:#f3b9af;margin-top:8px"><b>Hal yang perlu diperhatikan:</b> tidak semua sampah dapat dijadikan kompos. Plastik, kaca, logam, dan bahan berbahaya tidak boleh dicampurkan ke dalam bahan pengomposan.</div>
+${VID('kompos')}`},
+/* 32 */ {s: 'p2', t: 'Kuis Pertemuan 2', h: () => `${H('Pertemuan 2', 'p2', 'Kuis Pertemuan 2', 'Cermati soal, lalu pilih jawaban yang paling tepat')}${QUIZ('q2')}`},
+/* 33 */ {s: 'p2', t: 'Aktivitas 2: Ayo Analisis Permasalahan Lingkungan', h: () => `${H('Aktivitas 2', 'p2', 'Ayo Analisis Permasalahan Lingkungan!')}
+<p><b>Tujuan:</b> mengidentifikasi permasalahan lingkungan, menjelaskan penyebab dan dampaknya, serta menentukan tindakan yang tepat untuk menjaga tumbuhan dan lingkungan.</p>
+${IMG('akt2', 'Gambar permasalahan lingkungan untuk dianalisis')}
+${FLD('l2-nama', 'Nama', 0)}${FLD('l2-kelas', 'Kelas', 0)}
+<h3>A. Analisis gambar</h3>
+${FLD('l2-q1', '1. Apa permasalahan lingkungan yang terlihat pada gambar?')}${FLD('l2-q2', '2. Apa penyebab terjadinya permasalahan tersebut?')}${FLD('l2-q3', '3. Apa dampak permasalahan tersebut bagi lingkungan?')}${FLD('l2-q4', '4. Tindakan apa yang dapat dilakukan untuk mengatasinya?')}
+<h3>B. Menghubungkan tradisi dan IPAS</h3>
+${FLD('l2-q5', '5. Apa makna doa atau sesapa dalam tradisi Tumpek Uduh yang berkaitan dengan tumbuhan?')}${FLD('l2-q6', '6. Mengapa tanaman membutuhkan air dan unsur hara?')}${FLD('l2-q7', '7. Apa perbedaan sesaji bubuh dan kompos?')}${FLD('l2-q8', '8. Mengapa sampah organik perlu dikelola dengan baik?')}
+${FLD('l2-r', 'Refleksi: tuliskan satu kebiasaan yang akan kalian ubah agar tidak menimbulkan kerusakan lingkungan.')}
+<div class="btns"><button class="btn gold" data-act="copy" data-pre="l2" data-title="Aktivitas 2"><svg><use href="#i-copy"/></svg>Salin jawaban</button><button class="btn" data-act="done" data-id="lks2"><svg><use href="#i-check"/></svg>Tandai selesai</button></div>`},
+/* 34 */ {s: 'p3', t: 'Pertemuan 3: Praktik Pelestarian', h: () => `${H('Pertemuan 3', 'p3', 'Praktik Pelestarian Lingkungan', 'Saatnya melakukan tindakan nyata!')}
+${B('g', 'Kita telah mengenal lingkungan, memahami manfaat tumbuhan, dan mempelajari berbagai permasalahan yang dapat mengganggu kelestarian alam. Sekarang, kita belajar melakukan tindakan nyata untuk menjaga lingkungan.')}
+<p>Pelestarian lingkungan dapat dimulai dari kegiatan sederhana: membuang sampah pada tempatnya, menghemat air, merawat tanaman, dan menanam pohon.</p>
+${BR('Penghormatan terhadap tumbuh-tumbuhan', '', 'Tindakan menjaga dan merawat tanaman', '', 'Pada pertemuan ini kalian mempelajari tindakan pelestarian, prinsip 3R, cara menanam pohon, dan cara merawat tumbuhan.')}
+<h3>Pertanyaan pemantik</h3>
+${THINK('pm3', ['Apa tindakan sederhana yang dapat kalian lakukan untuk menjaga lingkungan?', 'Mengapa tanaman harus dirawat setelah ditanam?', 'Apa hubungan penanaman pohon dengan pencegahan erosi?'])}`},
+/* 35 */ {s: 'p3', t: 'Pelestarian Lingkungan dan Prinsip 3R', h: () => `${H('Pertemuan 3', 'p3', 'Pelestarian Lingkungan dan Prinsip 3R')}
+<p><span class="hl">Pelestarian lingkungan</span> adalah usaha menjaga dan memelihara lingkungan agar tetap berfungsi dengan baik serta mampu mendukung kehidupan. Pelestarian bukan hanya tanggung jawab pemerintah atau orang dewasa. Siswa sekolah dasar juga dapat berperan melalui tindakan sehari-hari.</p>
+${FL([{f: 'Reduce', img: 'r_reduce', n: 'R1', bt: 'Mengurangi', b: 'Mengurangi penggunaan barang yang dapat menghasilkan sampah. Contoh: membawa botol minum sendiri.'}, {f: 'Reuse', img: 'r_reuse', n: 'R2', bt: 'Menggunakan kembali', b: 'Menggunakan kembali barang yang masih layak. Contoh: memakai lagi wadah penyimpanan.'}, {f: 'Recycle', img: 'r_recycle', n: 'R3', bt: 'Mendaur ulang', b: 'Mengolah sampah menjadi barang atau bahan baru. Contoh: mengolah sampah organik menjadi kompos.'}], 1)}
+<h3>Permainan: Reduce, Reuse, atau Recycle?</h3>
+${SORT('r3')}`},
+/* 36 */ {s: 'p3', t: 'Ayo Menanam Pohon', h: () => `${H('Pertemuan 3', 'p3', 'Ayo Menanam Pohon!')}
+<p>Menanam pohon adalah tindakan nyata untuk menjaga kelestarian lingkungan: menghasilkan oksigen, menyediakan tempat hidup hewan, menjaga tanah, dan mendukung tata air. Penanaman harus dilakukan dengan benar agar bibit tumbuh dengan baik.</p>
+${ORD('tanam')}
+<div class="card" style="background:var(--goldl);border-color:var(--gold);margin-top:8px"><b>Ingat!</b> Kegiatan menanam pohon tidak selesai setelah bibit dimasukkan ke tanah. Tanaman harus dirawat agar dapat tumbuh dan memberikan manfaat.</div>
+${VID('menanam')}`},
+/* 37 */ {s: 'p3', t: 'Permainan Merawat Tanaman', h: () => `${H('Pertemuan 3', 'p3', 'Perawatan Tumbuhan', 'Permainan: rawat bibitmu selama 7 hari')}
+<p>Tanaman yang baru ditanam membutuhkan perhatian agar dapat beradaptasi dan tumbuh dengan baik. Rawat bibit di bawah ini dengan bijak!</p>
+${SIM('care', `<svg class="scene" viewBox="0 0 400 210" id="caSvg" role="img" aria-label="Bibit tanaman dalam pot"></svg><div class="meters" id="caM"></div><div class="ps" id="caBtns"><button data-ca="siram">Siram</button><button data-ca="gulma">Cabut gulma</button><button data-ca="cahaya">Pindah ke tempat cerah</button><button data-ca="kompos">Beri kompos</button></div><div class="btns" style="justify-content:center"><button class="btn pri" data-ca="hari"><svg><use href="#i-next"/></svg>Lanjut ke hari berikutnya</button><button class="btn" data-ca="ulang"><svg><use href="#i-reset"/></svg>Ulangi</button></div><p class="hinfo" id="caT"></p>`)}
+${ACC([{t: 'Menyiram tanaman', h: 'Berikan air sesuai kebutuhan. Terlalu sedikit membuat tanaman kekurangan air; berlebihan dapat mengganggu kondisi akar.'}, {t: 'Membersihkan gulma', h: 'Gulma bersaing memperoleh air, cahaya, dan unsur hara.'}, {t: 'Memperhatikan kondisi tanah dan cahaya', h: 'Tanah tidak terlalu padat atau tergenang. Letakkan tanaman di tempat dengan cahaya yang sesuai.'}, {t: 'Kompos dan pengamatan', h: 'Berikan kompos matang bila diperlukan. Amati tinggi tanaman, jumlah daun, warna daun, dan kondisi batang.'}])}`},
+/* 38 */ {s: 'p3', t: 'Pohon Mencegah Erosi', h: () => `${H('Pertemuan 3', 'p3', 'Hubungan Penanaman Pohon dengan Pencegahan Erosi')}
+<p>Pohon memiliki akar yang membantu mengikat partikel tanah sehingga tanah tidak mudah terkikis air. Daun dan tajuk pohon mengurangi hantaman langsung air hujan, sedangkan tumbuhan penutup tanah melindungi permukaan tanah.</p>
+${BA('lereng_hijau', 'lereng_gundul', 'Lereng berpohon', 'Lereng gundul')}
+<h3>Hubungan sebab dan akibat</h3>
+<div class="grid">${[['Banyak pohon tumbuh', 'akar membantu mengikat tanah'], ['Permukaan tanah terlindungi', 'pengikisan tanah berkurang'], ['Tanaman dirawat', 'tutupan tumbuhan dapat dipertahankan'], ['Tutupan tumbuhan terjaga', 'fungsi lingkungan lebih terpelihara']].map((x, i) => `<button class="fc" data-act="flip" style="min-height:110px"><div class="in" style="min-height:110px"><div class="f" style="justify-content:center;text-align:center"><b>${x[0]}</b><i>${i + 1}</i></div><div class="b" style="text-align:center"><b>Akibatnya…</b>${x[1]}</div></div></button>`).join('')}</div>
+${BR('Penanaman dan perawatan pohon', '', 'Pencegahan erosi dan keseimbangan lingkungan', '', 'Kegiatan menanam dan merawat pohon adalah tindakan nyata yang sejalan dengan nilai penghormatan terhadap tumbuhan dalam tradisi Tumpek Uduh.')}`},
+/* 39 */ {s: 'p3', t: 'Tindakan Manusia dan Keseimbangan', h: () => `${H('Pertemuan 3', 'p3', 'Setiap Tindakan Memiliki Dampak')}
+<p>Aktivitas manusia dapat memberikan dampak positif maupun negatif terhadap lingkungan. Kelompokkan tindakan berikut!</p>
+${SORT('tindakan')}
+<p style="margin-top:8px">Tindakan positif membantu menjaga fungsi lingkungan. Tindakan negatif dapat menimbulkan pencemaran, kerusakan habitat, dan gangguan keseimbangan lingkungan. Karena itu, setiap orang perlu mempertimbangkan dampak tindakannya terhadap alam.</p>`},
+/* 40 */ {s: 'p3', t: 'Tumpek Uduh dan Pelestarian Lingkungan', h: () => `${H('Pertemuan 3', 'tu', 'Tumpek Uduh dan Pelestarian Lingkungan', 'Menghubungkan nilai tradisi dengan tindakan nyata')}
+${B('b', 'Tradisi Tumpek Uduh mengandung nilai penghormatan dan kepedulian terhadap tumbuh-tumbuhan. Nilai tersebut dapat dihubungkan dengan tindakan pelestarian lingkungan dalam kehidupan sehari-hari.')}
+${BR('1. Palemahan', 'Keharmonisan hubungan manusia dengan alam', 'Penerapan sehari-hari', 'Menjaga kebersihan, merawat tanaman, menggunakan sumber daya alam secara bijaksana')}
+${BR('2. Doa atau sesapa', 'Harapan terhadap kesuburan tumbuhan', 'Kebutuhan tumbuhan dan fotosintesis', 'Air, cahaya matahari, udara, unsur hara, serta cara perawatan agar tumbuh subur')}
+${BR('3. Sesaji bubuh', 'Penghormatan dan perhatian terhadap tumbuhan', 'Nutrisi dan kondisi tanah', 'Kebutuhan nutrisi, tanah yang baik, cara perawatan. Sesaji bubuh tidak disamakan dengan pupuk atau kompos.')}
+${BR('4. Penanaman pohon', 'Tindakan nyata menjaga tumbuhan dan lingkungan', 'Fungsi akar dan keseimbangan', 'Akar mengikat tanah, mengurangi risiko erosi, menjaga keseimbangan lingkungan')}
+<div class="card" style="background:var(--goldl);border-color:var(--gold)"><b>Kesimpulan:</b> nilai tradisi dapat menjadi pengingat untuk melakukan tindakan nyata dalam menjaga alam.</div>`},
+/* 41 */ {s: 'p3', t: 'Kuis Pertemuan 3', h: () => `${H('Pertemuan 3', 'p3', 'Kuis Pertemuan 3', 'Cermati soal, lalu pilih jawaban yang paling tepat')}${QUIZ('q3')}`},
+/* 42 */ {s: 'p3', t: 'Aktivitas 3: Jurnal Pengamatan Tanaman', h: () => `${H('Aktivitas 3', 'p3', 'Ayo Praktik Menanam dan Merawat Tanaman!')}
+<p><b>Tujuan:</b> menerapkan tindakan pelestarian melalui penanaman dan perawatan tumbuhan, serta menganalisis hubungannya dengan nilai Tumpek Uduh.</p>
+${ACC([{t: 'Alat dan bahan', h: 'Bibit tanaman, tanah atau media tanam, sekop kecil, air, wadah penyiraman, kompos matang bila diperlukan, buku catatan pengamatan.'}, {t: 'Petunjuk kegiatan', h: '<ol><li>Pilih bibit yang sesuai dengan lingkungan sekolah.</li><li>Tentukan lokasi penanaman bersama guru.</li><li>Siapkan alat dan bahan.</li><li>Lakukan penanaman sesuai langkah yang telah dipelajari.</li><li>Siram tanaman sesuai kebutuhannya.</li><li>Amati kondisi tanaman setelah ditanam.</li><li>Lakukan perawatan secara berkala.</li><li>Catat perubahan tanaman pada jurnal di bawah.</li></ol>'}])}
+<h3>Jurnal pengamatan digital</h3>
+${FLD('j-nama', 'Nama', 0)}${FLD('j-tanaman', 'Nama tanaman', 0)}
+<div class="card" id="jform"><div class="jrow"><div class="fld"><label for="jd">Tanggal</label><input type="date" id="jd"></div><div class="fld"><label for="jt">Tinggi (cm)</label><input type="number" id="jt" min="0" step="0.5" inputmode="decimal"></div><div class="fld"><label for="jl">Jumlah daun</label><input type="number" id="jl" min="0" inputmode="numeric"></div></div>
+<div class="fld"><label for="jk">Kondisi daun, batang, dan tanah</label><select id="jk"><option>Segar dan hijau</option><option>Sedikit layu</option><option>Daun menguning</option><option>Tanah kering</option><option>Tanah terlalu basah</option></select></div>
+<div class="fld"><label for="jc">Kegiatan perawatan dan catatan</label><textarea id="jc" rows="2" placeholder="Misalnya: menyiram, mencabut gulma"></textarea></div>
+<button class="btn pri" data-act="jadd"><svg><use href="#i-check"/></svg>Simpan catatan</button></div>
+<div class="jchart" id="jchart" aria-label="Grafik tinggi tanaman"></div>
+<div class="jlist" id="jlist"></div>
+<h3>Pertanyaan refleksi</h3>
+${FLD('j-r1', '1. Mengapa bibit tanaman perlu dirawat setelah ditanam?')}${FLD('j-r2', '2. Apa manfaat penanaman pohon bagi lingkungan?')}${FLD('j-r3', '3. Bagaimana akar tumbuhan membantu menjaga tanah?')}${FLD('j-r4', '4. Apa hubungan kegiatan menanam pohon dengan tradisi Tumpek Uduh?')}${FLD('j-r5', '5. Apa yang dapat terjadi jika tanaman tidak dirawat?')}
+<div class="btns"><button class="btn gold" data-act="copy" data-pre="j" data-title="Aktivitas 3 Jurnal"><svg><use href="#i-copy"/></svg>Salin jurnal dan jawaban</button></div>`},
+/* 43 */ {s: 'end', t: 'Rangkuman Materi', h: () => `${H('Penutup', '', 'Rangkuman Materi', 'Mari mengingat kembali!')}
+${TABS([
+ {t: 'Pertemuan 1', h: `<ol><li>Lingkungan adalah segala sesuatu di sekitar makhluk hidup yang memengaruhi kehidupannya.</li><li>Komponen lingkungan terdiri atas biotik dan abiotik.</li><li>Biotik: manusia, hewan, tumbuhan, organisme lainnya.</li><li>Abiotik: air, tanah, udara, cahaya matahari, suhu.</li><li>Tumbuhan bermanfaat sebagai sumber makanan, penghasil oksigen, penyedia habitat, dan penjaga tanah serta tata air.</li><li>Palemahan mengajarkan hubungan harmonis manusia dan alam.</li></ol>`},
+ {t: 'Pertemuan 2', h: `<ol start="7"><li>Permasalahan lingkungan dapat disebabkan faktor alam dan aktivitas manusia.</li><li>Pencemaran terjadi pada air, udara, dan tanah.</li><li>Penebangan berlebihan mengurangi habitat hewan dan meningkatkan risiko erosi.</li><li>Erosi adalah proses pengikisan tanah.</li><li>Doa atau sesapa Tumpek Uduh mengandung harapan terhadap kesuburan tumbuhan.</li><li>Sesaji bubuh adalah bagian tradisi yang mengandung penghormatan dan perhatian terhadap tumbuhan.</li><li>Tumbuhan membutuhkan air, cahaya, udara, dan unsur hara.</li><li>Sampah organik tertentu dapat diolah menjadi kompos.</li></ol>`},
+ {t: 'Pertemuan 3', h: `<ol start="15"><li>Pelestarian lingkungan adalah usaha menjaga dan memelihara fungsi lingkungan.</li><li>Prinsip 3R: Reduce, Reuse, dan Recycle.</li><li>Penanaman pohon adalah salah satu tindakan nyata pelestarian.</li><li>Tanaman harus dirawat agar tumbuh dengan baik.</li><li>Akar tumbuhan mengikat tanah dan mengurangi risiko erosi.</li><li>Nilai Tumpek Uduh dapat diterapkan melalui tindakan nyata menjaga tumbuhan dan lingkungan.</li></ol>`}
+])}
+<div class="card" style="background:var(--leaf);color:#fff;border:0;margin-top:10px"><b style="font-family:'Baloo 2';font-size:18px">Pesan utama</b><br>Menghormati alam berarti memahami manfaatnya, menjaga keberadaannya, dan melakukan tindakan nyata agar lingkungan tetap lestari.</div>`},
+/* 44 */ {s: 'end', t: 'Evaluasi: Pilihan Ganda', h: () => `${H('Evaluasi', '', 'Evaluasi Pembelajaran', 'Bagian A · 15 soal pilihan ganda berskor')}
+<p class="note">Bacalah setiap soal dengan teliti dan kerjakan secara mandiri. Nilai akhir muncul setelah soal terakhir.</p>${FLD('ev-nama', 'Nama', 0)}${QUIZ('ev')}`},
+/* 45 */ {s: 'end', t: 'Evaluasi: Soal Uraian', h: () => `${H('Evaluasi', '', 'Evaluasi Pembelajaran', 'Bagian B · Soal uraian')}
+<p class="note">Jawablah menggunakan kalimat yang jelas. Berikan alasan atau contoh apabila diminta. Periksa kembali jawaban sebelum disalin dan dikumpulkan.</p>
+${['C1', 'C2', 'C3', 'C4'].map(lv => `<h3>${{C1: 'Mengingat (C1)', C2: 'Memahami (C2)', C3: 'Menerapkan (C3)', C4: 'Menganalisis (C4)'}[lv]}</h3>` + URAIAN.map((u, i) => u[0] === lv ? FLD('u-' + (i + 1), `${i + 1}. ${u[1]}`) : '').join('')).join('')}
+<div class="btns"><button class="btn gold" data-act="copy" data-pre="u" data-title="Evaluasi Uraian" data-name="ev-nama"><svg><use href="#i-copy"/></svg>Salin semua jawaban</button><button class="btn" data-act="done" data-id="uraian"><svg><use href="#i-check"/></svg>Tandai selesai</button></div>`},
+/* 46 */ {s: 'end', t: 'Refleksi Pembelajaran', h: () => `${H('Penutup', '', 'Refleksi Pembelajaran', 'Apa yang sudah kalian pelajari?')}
+<p>Pilih <b>Sudah</b> atau <b>Perlu belajar lagi</b> untuk setiap pernyataan.</p>
+<div id="refl"></div>
+<h3>Pertanyaan refleksi</h3>
+${FLD('rf-1', '1. Materi apa yang paling mudah kalian pahami?')}${FLD('rf-2', '2. Materi apa yang masih perlu kalian pelajari kembali?')}${FLD('rf-3', '3. Apa tindakan nyata yang akan kalian lakukan untuk menjaga lingkungan?')}${FLD('rf-4', '4. Bagaimana tradisi Tumpek Uduh mengingatkan kita untuk menghormati tumbuhan?')}
+<h3>Janji menjaga lingkungan</h3>
+<div class="card" style="background:var(--leafl);border-color:#b9dbab;font-weight:700">Saya berjanji akan menjaga kebersihan lingkungan, tidak merusak tumbuhan, menghemat air, mengurangi sampah, serta ikut merawat tanaman di sekitar saya.</div>
+${FLD('rf-janji', 'Tulis namamu sebagai tanda janji', 0)}
+<div class="btns"><button class="btn gold" data-act="copy" data-pre="rf" data-title="Refleksi"><svg><use href="#i-copy"/></svg>Salin refleksi</button><button class="btn pri" data-act="done" data-id="refleksi"><svg><use href="#i-check"/></svg>Saya berjanji</button></div>`},
+/* 47 */ {s: 'end', t: 'Glosarium', h: () => `${H('Penutup', '', 'Glosarium', 'Mari mengenal istilah penting!')}
+<div class="fld"><input id="gq2" type="search" placeholder="Cari istilah…" aria-label="Cari istilah di glosarium"></div>
+<div id="gpage"></div>`},
+/* 48 */ {s: 'end', t: 'Sumber Belajar Tambahan', h: () => `${H('Penutup', '', 'Video dan Sumber Belajar')}
+${B('b', 'Tonton video bersama guru atau orang tua untuk memperdalam materi.')}
+${Object.keys(VIDEOS).map(k => VID(k)).join('<div style="height:8px"></div>')}
+<p class="note" style="margin-top:10px">Catatan untuk guru: tautan video dapat diganti di bagian konfigurasi awal berkas FLODUH.</p>`},
+/* 49 */ {s: 'end', t: 'Selamat dan Sertifikat', h: () => `${H('Penutup', '', 'Selamat!', 'Kalian telah menyelesaikan pembelajaran dengan FLODUH')}
+<p>Kalian telah mengenal lingkungan dan komponennya, memahami manfaat tumbuhan, mempelajari permasalahan lingkungan, serta berbagai cara menjaga kelestarian alam. Kalian juga telah mengenal tradisi Tumpek Uduh yang mengajarkan penghormatan dan kepedulian terhadap tumbuh-tumbuhan.</p>
+<p>Menjaga lingkungan bukan hanya dilakukan saat kegiatan pembelajaran atau perayaan tradisi. Menjaga lingkungan adalah tanggung jawab setiap hari.</p>
+<h3>Lencana kamu</h3>
+<div class="badges" id="badges"></div>
+<h3>Sertifikat Penjaga Lingkungan</h3>
+${FLD('c-nama', 'Tulis namamu untuk sertifikat', 0)}
+<button class="btn pri" data-act="cert"><svg><use href="#i-star"/></svg>Buat sertifikat</button>
+<div id="certBox" style="margin-top:10px"></div>
+<div class="card" style="background:var(--leaf);color:#fff;border:0;text-align:center;margin-top:10px"><b style="font-family:'Baloo 2';font-size:22px">Lingkungan lestari, kehidupan lebih baik!</b></div>`},
+/* 50 */ {s: 'end', t: 'Profil Penyusun', h: () => `${H('Penutup', '', 'Profil Penyusun')}
+${IMG('profil', 'Foto Luh Gede Priska Pradnyani', 'width:58%;margin:0 auto 10px;border:4px solid var(--gold)')}
+<p>Luh Gede Priska Pradnyani, yang akrab disapa Priska, lahir di Tabanan pada 1 Mei 1997. Ia adalah seorang pendidik yang aktif dan alumni SMA Negeri 1 Tabanan. Ia menempuh pendidikan sarjana (S1) Program Studi Pendidikan Guru Sekolah Dasar (PGSD) di Universitas Pendidikan Ganesha, kemudian melanjutkan pendidikan pascasarjana Program Studi Pendidikan Guru Sekolah Dasar di Institut Mpu Kuturan.</p>
+<p>Saat ini, Luh Gede Priska Pradnyani aktif mengajar sebagai guru di SD No. 1 Kerobokan. Ia juga menjalankan tanggung jawab sebagai wali kelas serta koordinator guru dan tenaga kependidikan. Peran tersebut menjadi bagian dari keterlibatannya dalam mendampingi peserta didik dan mendukung koordinasi kegiatan pendidikan di lingkungan sekolah. Di luar bidang pendidikan, Priska juga aktif mengelola bisnis di bidang <i>food and beverage</i> (F&amp;B).</p>
+<p>Priska memiliki prinsip untuk terus bertumbuh tanpa kehilangan nilai-nilai yang diyakini, meraih pencapaian tanpa mengorbankan ketenangan, serta menjalani berbagai pengalaman hidup tanpa melupakan jati diri.</p>`},
+/* 51 */ {s: 'end', t: 'Sampul Belakang', cls: 'back', hard: 1, h: () => `<svg width="64" height="64" style="color:var(--gold)"><use href="#i-leaf"/></svg><h2>FLODUH</h2><p style="max-width:320px">Flipbook Digital Berbasis Tradisi Tumpek Uduh<br>IPAS Kelas V Sekolah Dasar</p><p style="font-weight:800">Lingkungan lestari, kehidupan lebih baik!</p><button class="btn gold" data-act="go" data-p="0"><svg><use href="#i-home"/></svg>Kembali ke sampul</button>`}
+];
+TFS.udara = [['Asap kendaraan dapat mencemari udara.', true, 'Asap kendaraan, industri, dan pembakaran sampah adalah contoh pencemar udara.'], ['Memilah sampah membantu mencegah pencemaran tanah.', true, 'Sampah yang dipilah dapat diolah sesuai jenisnya.'], ['Sampah plastik cepat terurai di dalam tanah.', false, 'Plastik sulit terurai sehingga dapat mencemari tanah dalam waktu lama.']];
+/* ============ mesin FLODUH ============ */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const KEY = 'floduh-v1';
+let S = {pg: 0, pts: 0, done: {}, f: {}, seen: {}, quiz: {}, j: [], refl: {}, snd: 1, ev: null, rain: {}};
+let pf = null, saveT = 0;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 250); }
+
+/* ---- suara ---- */
+let AC = null;
+function tone(f, d = .12, type = 'sine', v = .08, when = 0) { if (!S.snd) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime + when, o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02); } catch (e) {} }
+const sfx = {ok: () => { tone(660, .12); tone(990, .18, 'sine', .08, .1); }, no: () => tone(180, .25, 'square', .05), tap: () => tone(520, .05, 'triangle', .05), win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .2, 'sine', .08, i * .11)),
+  flip: () => { if (!S.snd) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const n = AC.sampleRate * .25, b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2; const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); f.type = 'bandpass'; f.frequency.value = 2200; g.gain.value = .12; s.buffer = b; s.connect(f).connect(g).connect(AC.destination); s.start(); } catch (e) {} }};
+
+/* ---- poin & notifikasi ---- */
+function toast(t) { const el = $('#toast'); $('span', el).textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200); }
+function award(id, n) { if (S.done[id]) return false; S.done[id] = 1; S.pts += n; $('#ptsn').textContent = S.pts; const p = $('#pts'); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); toast(`+${n} Daun Poin!`); sfx.win(); save(); renderBadges(); return true; }
+
+/* ---- membangun halaman ---- */
+function build() {
+  const last = PAGES.length - 1;
+  $('#book').innerHTML = PAGES.map((p, i) => `<div class="page ${p.cls || ''}" ${p.hard ? 'data-density="hard"' : ''}><div class="pg" data-i="${i}">${p.h()}</div>${i > 0 && i < last ? `<div class="pfoot">${i}</div>` : ''}</div>`).join('');
+  Object.entries(LEAD).forEach(([i, l]) => { const ph = $(`.pg[data-i="${i}"] .ph`); if (ph) ph.insertAdjacentHTML('afterend', B(l[0], l[1], +i % 2 ? '' : 'r')); });
+  $$('[data-sort]').forEach(initSort); $$('[data-quiz]').forEach(initQuiz); $$('[data-ord]').forEach(initOrd); $$('[data-tf]').forEach(initTF);
+  initBridge(); initTHK(); initCal(); initBalance(); initRain(); initPhoto(); initParts(); initCare(); initJournal(); initRefl(); initGlossPage(); initToc(); renderBadges();
+  linkGloss();
+  $$('[data-save]').forEach(el => { if (el.id in S.f) el.value = S.f[el.id]; });
+  $$('#l1tab select').forEach(s => s.value && chkSel(s, false));
+}
+
+/* ---- glosarium otomatis ---- */
+function linkGloss() {
+  const terms = GLOSS.map(g => g[0]).filter(t => !/^Re/.test(t)).sort((a, b) => b.length - a.length);
+  const re = new RegExp(`\\b(${terms.map(t => t.replace(/ /g, '\\s')).join('|')})\\b`, 'i');
+  $$('.pg').forEach(pg => {
+    const i = +pg.dataset.i; if (i === 0 || i === 47 || i === PAGES.length - 1) return;
+    const used = new Set();
+    const walker = document.createTreeWalker(pg, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest('button,summary,label,h2,h3,h4,select,textarea,option,.gl,.bridge small,svg,.tag,table,.badges,.vid,.quiz') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      const m = n.nodeValue.match(re); if (!m) return;
+      const key = GLOSS.find(g => g[0].toLowerCase() === m[1].toLowerCase().replace(/\s+/g, ' '));
+      if (!key || used.has(key[0])) return; used.add(key[0]);
+      const after = n.splitText(m.index); after.nodeValue = after.nodeValue.slice(m[1].length);
+      const b = document.createElement('button'); b.className = 'gl'; b.dataset.act = 'gloss'; b.dataset.term = key[0]; b.textContent = m[1];
+      n.parentNode.insertBefore(b, after);
+    });
+  });
+}
+function showPop(el, term) {
+  const g = GLOSS.find(x => x[0] === term); if (!g) return; const p = $('#pop');
+  p.innerHTML = `<b>${esc(g[0])}</b>${esc(g[1])}<div class="row"><button class="btn" data-act="say" data-t="${esc(g[0] + '. ' + g[1])}"><svg><use href="#i-read"/></svg>Dengarkan</button></div>`;
+  p.classList.add('show'); const r = el.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+  p.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+  p.style.top = (r.bottom + h + 10 < innerHeight ? r.bottom + 8 : Math.max(8, r.top - h - 8)) + 'px';
+}
+
+/* ---- narasi ---- */
+let speaking = null, VOICES = [], warnedVoice = false;
+const loadVoices = () => { try { VOICES = speechSynthesis.getVoices() || []; } catch (e) {} };
+try { loadVoices(); speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) {}
+const idVoice = () => VOICES.find(v => /^(id|in)([-_]|$)/i.test(v.lang)) || VOICES.find(v => /indonesia/i.test(v.name));
+const NUM = {1: 'satu', 2: 'dua', 3: 'tiga', 4: 'empat'};
+function ucap(t) {
+  return t.replace(/CO₂|CO2/g, 'karbon dioksida').replace(/H₂O|H2O/g, 'air').replace(/O₂|O2\b/g, 'oksigen')
+    .replace(/±\s*/g, 'kurang lebih ').replace(/\s*×\s*/g, ' kali ').replace(/(\d)\s*cm\b/g, '$1 sentimeter')
+    .replace(/\bC([1-4])\b/g, (m, d) => 'ce ' + NUM[d]).replace(/\b3R\b/g, 'tiga er').replace(/\bB3\b/g, 'be tiga')
+    .replace(/\bIPAS\b/g, 'ipas').replace(/\bFLODUH\b/gi, 'floduh').replace(/\bLKS\b/g, 'el ka es').replace(/\bSD\b/g, 'es de').replace(/\bNPK\b/g, 'en pe ka').replace(/\bF&B\b/g, 'makanan dan minuman')
+    .replace(/\bReduce\b/gi, 'ridyus').replace(/\bReuse\b/gi, 'riyus').replace(/\bRecycle\b/gi, 'risaikel').replace(/\bfood and beverage\b/gi, 'makanan dan minuman')
+    .replace(/\bdll\b\.?/g, 'dan lain-lain').replace(/\s[·–—]\s/g, ', ').replace(/\s+/g, ' ').trim();
+}
+function stopSpeak() { try { speechSynthesis.cancel(); } catch (e) {} speaking = null; $$('.rd.on,#bRead.on').forEach(b => b.classList.remove('on')); }
+function say(text, btn) {
+  if (!('speechSynthesis' in window)) { toast('Perangkat ini belum mendukung fitur dengarkan'); return; }
+  if (speaking === btn && btn) { stopSpeak(); return; }
+  stopSpeak(); loadVoices();
+  const v = idVoice();
+  if (!v && !warnedVoice) { warnedVoice = true; voiceHelp(); }
+  // potong per kalimat agar suara tidak berhenti di tengah pada Chrome
+  const parts = ucap(text).match(/[^.!?]+[.!?]*/g) || [];
+  speaking = btn; btn && btn.classList.add('on');
+  parts.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p.trim()); u.lang = 'id-ID'; u.rate = .92; if (v) u.voice = v; if (i === parts.length - 1) u.onend = () => { if (speaking === btn) stopSpeak(); }; speechSynthesis.speak(u); });
+}
+function voiceHelp() {
+  $('#mbody').innerHTML = `<h3 style="font:800 22px 'Baloo 2',Nunito,sans-serif;color:var(--leafd);margin:0 40px 6px 0">Suara bahasa Indonesia belum terpasang</h3>
+  <p>Perangkat ini belum punya suara bahasa Indonesia, sehingga bacaan bisa terdengar berlogat Inggris. Pasang sekali saja:</p>
+  <ul><li><b>HP Android:</b> Setelan → Aksesibilitas (atau Sistem → Bahasa) → Output text-to-speech → Mesin Google → Instal data suara → <b>Indonesia</b>.</li>
+  <li><b>iPhone/iPad:</b> Pengaturan → Aksesibilitas → Konten Lisan → Suara → <b>Bahasa Indonesia</b> → unduh suara Damayanti.</li>
+  <li><b>Windows:</b> Pengaturan → Waktu &amp; bahasa → Ucapan → Tambahkan suara → <b>Bahasa Indonesia</b>.</li>
+  <li><b>Laptop dengan Chrome:</b> suara "Google Bahasa Indonesia" biasanya sudah tersedia saat tersambung internet.</li></ul>
+  <p class="note">Setelah terpasang, muat ulang FLODUH lalu tekan tombol dengarkan lagi.</p>`;
+  $('#modal').classList.add('open');
+}
+function pageText(i) { const pg = $(`.pg[data-i="${i}"]`); if (!pg) return ''; const els = $$('h2,h3,p,.bub div,li,.card:not(.think .card),.hinfo,.bridge', pg).filter(x => !x.closest('.quiz,.sorter,.ord,.tf,button,.sim .meters')); return els.filter(x => !els.some(o => o !== x && o.contains(x))).map(x => { const c = x.cloneNode(true); c.querySelectorAll('small').forEach(s => s.insertAdjacentText('beforebegin', '. ')); return c.textContent.trim(); }).filter(Boolean).map(s => /[.!?:]$/.test(s) ? s : s + '.').join(' ').replace(/\s+/g, ' '); }
+
+/* ---- komponen: kelompokkan (seret & lepas) ---- */
+function initSort(el) {
+  const id = el.dataset.sort, d = SORTS[id];
+  const render = () => {
+    el.innerHTML = `<div class="pool" data-zone="pool" aria-label="Kartu yang belum dikelompokkan">${shuffle(d.items).map(x => `<button class="chip ${x[2] ? '' : 'noimg'}" data-k="${x[0]}">${x[2] ? `<img src="${A(x[2])}" alt="">` : ''}${x[1]}</button>`).join('')}</div>
+    <div class="bins">${d.bins.map(b => `<div class="bin ${b.c || ''}" data-zone="${b.k}"><b data-act="binTap">${b.t}</b><div class="zone"></div></div>`).join('')}</div>
+    <div class="btns"><button class="btn pri" data-act="sortChk"><svg><use href="#i-check"/></svg>Periksa</button><button class="btn" data-act="sortReset"><svg><use href="#i-reset"/></svg>Ulangi</button></div><div class="res"></div>`;
+  };
+  el._render = render; render();
+  let drag = null;
+  el.addEventListener('pointerdown', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    drag = {c, x: e.clientX, y: e.clientY, g: null, id: e.pointerId};
+  });
+  el.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!drag.g && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) {
+      try { el.setPointerCapture(drag.id); } catch (er) {}
+      drag.g = drag.c.cloneNode(true); drag.g.classList.add('drag'); document.body.appendChild(drag.g); drag.c.style.opacity = .3;
+    }
+    if (drag.g) { e.preventDefault(); drag.g.style.left = e.clientX - 30 + 'px'; drag.g.style.top = e.clientY - 22 + 'px';
+      $$('.bin', el).forEach(b => b.classList.remove('hov')); const t = document.elementFromPoint(e.clientX, e.clientY); const b = t && t.closest('.bin'); if (b && el.contains(b)) b.classList.add('hov'); }
+  });
+  const end = e => {
+    if (!drag) return; const {c, g} = drag; drag = null;
+    $$('.bin', el).forEach(b => b.classList.remove('hov'));
+    if (!g) { // ketukan
+      const was = c.classList.contains('sel'); $$('.chip.sel', el).forEach(x => x.classList.remove('sel')); if (!was) c.classList.add('sel'); sfx.tap(); return;
+    }
+    g.remove(); c.style.opacity = '';
+    const t = document.elementFromPoint(e.clientX, e.clientY), z = t && t.closest('[data-zone]');
+    if (z && el.contains(z)) { (z.querySelector('.zone') || z).appendChild(c); c.classList.remove('ok', 'no', 'sel'); sfx.tap(); }
+  };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', e => { if (drag && drag.g) { drag.g.remove(); drag.c.style.opacity = ''; } drag = null; });
+  el.addEventListener('click', e => {
+    const z = e.target.closest('.bin,.pool'); if (!z || e.target.closest('.chip')) return;
+    const s = $('.chip.sel', el); if (!s) return; (z.querySelector('.zone') || z).appendChild(s); s.classList.remove('sel', 'ok', 'no'); sfx.tap();
+  });
+}
+function sortCheck(el) {
+  const res = $('.res', el), left = $$('.pool .chip', el).length, chips = $$('.bin .chip', el);
+  if (left) { res.className = 'res no'; res.textContent = `Masih ada ${left} kartu yang belum dikelompokkan.`; sfx.no(); return; }
+  let ok = 0; chips.forEach(c => { const good = c.closest('.bin').dataset.zone === c.dataset.k; c.classList.toggle('ok', good); c.classList.toggle('no', !good); ok += good; });
+  if (ok === chips.length) { res.className = 'res ok'; res.textContent = `Hebat! Semua ${ok} kartu benar.`; award('sort-' + el.dataset.sort, 10) || sfx.ok(); }
+  else { res.className = 'res no'; res.textContent = `${ok} dari ${chips.length} benar. Pindahkan kartu yang merah ke kotak lain, lalu periksa lagi.`; sfx.no(); }
+}
+
+/* ---- komponen: kuis ---- */
+function initQuiz(el) {
+  const id = el.dataset.quiz, qs = QZ[id];
+  let st = {i: 0, ok: 0, order: []};
+  const start = () => { st = {i: 0, ok: 0, order: qs.map(q => shuffle(q[2].map((o, j) => j)))}; draw(); };
+  const draw = () => {
+    if (st.i >= qs.length) return end();
+    const q = qs[st.i], ord = st.order[st.i];
+    el.innerHTML = `<div class="qtop"><span>Soal ${st.i + 1} dari ${qs.length}</span><div class="qbar"><i style="width:${st.i / qs.length * 100}%"></i></div><span class="lv">${q[0]}</span></div>
+    <div class="qq">${q[1]}</div><div class="qo">${ord.map((j, k) => `<button data-j="${j}"><span>${'ABCD'[k]}</span>${q[2][j]}</button>`).join('')}</div><div class="qe"></div>`;
+  };
+  const end = () => {
+    const sc = Math.round(st.ok / qs.length * 100), stars = sc >= 80 ? 3 : sc >= 60 ? 2 : sc > 0 ? 1 : 0;
+    S.quiz[id] = Math.max(S.quiz[id] || 0, sc); if (id === 'ev') S.ev = Math.max(S.ev || 0, sc); save();
+    el.innerHTML = `<div class="qend"><div class="note" style="font-weight:800">Nilai kamu</div><div class="big">${sc}</div><div class="stars">${[0, 1, 2].map(k => `<svg class="${k < stars ? 'on' : ''}"><use href="#i-star"/></svg>`).join('')}</div>
+    <p><b>${st.ok}</b> dari ${qs.length} soal benar. ${sc >= 80 ? 'Luar biasa! Kamu sudah memahami materi ini.' : sc >= 60 ? 'Bagus! Baca lagi bagian yang masih keliru.' : 'Ayo baca kembali materinya, lalu coba lagi.'}</p>
+    <div class="btns" style="justify-content:center"><button class="btn pri" data-act="qagain"><svg><use href="#i-reset"/></svg>Ulangi kuis</button></div></div>`;
+    if (!award('quiz-' + id, st.ok * 2)) sfx.win(); renderBadges();
+  };
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.qo button');
+    if (b && !b.disabled) {
+      const q = qs[st.i], good = +b.dataset.j === q[3];
+      $$('.qo button', el).forEach(x => { x.disabled = true; if (+x.dataset.j === q[3]) x.classList.add('ok'); });
+      if (!good) b.classList.add('no'); else st.ok++;
+      good ? sfx.ok() : sfx.no();
+      const ex = $('.qe', el); ex.innerHTML = `<b>${good ? 'Benar!' : 'Belum tepat.'}</b> ${q[4] || 'Jawaban yang tepat: ' + q[2][q[3]] + '.'}<div class="btns" style="margin-bottom:0"><button class="btn pri" data-act="qnext">${st.i + 1 < qs.length ? 'Soal berikutnya' : 'Lihat nilai'}<svg><use href="#i-next"/></svg></button></div>`; ex.classList.add('show');
+    }
+    if (e.target.closest('[data-act=qnext]')) { st.i++; draw(); el.closest('.pg').scrollTo({top: el.offsetTop - 60, behavior: 'smooth'}); }
+    if (e.target.closest('[data-act=qagain]')) start();
+  });
+  if (S.quiz[id] != null) { el.innerHTML = `<div class="qend"><div class="note" style="font-weight:800">Nilai terbaikmu</div><div class="big">${S.quiz[id]}</div><div class="btns" style="justify-content:center"><button class="btn pri" data-act="qagain"><svg><use href="#i-reset"/></svg>Kerjakan lagi</button></div></div>`; st.order = qs.map(q => shuffle(q[2].map((o, j) => j))); }
+  else { el.innerHTML = `<div class="qend"><svg width="56" height="56" style="color:var(--gold)"><use href="#i-star"/></svg><p><b>${qs.length} soal</b> · Setiap jawaban benar bernilai 2 Daun Poin.</p><div class="btns" style="justify-content:center"><button class="btn pri" data-act="qagain"><svg><use href="#i-play"/></svg>Mulai kuis</button></div></div>`; }
+}
+
+/* ---- komponen: urutkan ---- */
+function initOrd(el) {
+  const id = el.dataset.ord, d = ORDS[id];
+  const render = () => {
+    el._seq = [];
+    el.innerHTML = `${HINT(d.t + ': ketuk langkah sesuai urutan yang benar.')}${shuffle(d.steps.map((s, i) => [i, ...s])).map(s => `<button class="it" data-o="${s[0]}">${s[2] ? `<img src="${A(s[2])}" alt="">` : ''}<span>${s[1]}</span><em></em></button>`).join('')}<div class="btns"><button class="btn" data-act="ordReset"><svg><use href="#i-reset"/></svg>Ulangi</button></div><div class="res"></div>`;
+  };
+  el._render = render; render();
+  el.addEventListener('click', e => {
+    const it = e.target.closest('.it'); if (!it || el._doneOk) return;
+    if (it.classList.contains('pk')) { if (+it.dataset.o === el._seq[el._seq.length - 1] || it.querySelector('em').textContent == el._seq.length) { el._seq.pop(); it.classList.remove('pk', 'ok', 'no'); $('em', it).textContent = ''; } return; }
+    el._seq.push(+it.dataset.o); it.classList.add('pk'); $('em', it).textContent = el._seq.length; sfx.tap();
+    if (el._seq.length === d.steps.length) {
+      let ok = 0; $$('.it', el).forEach(x => { const pos = el._seq.indexOf(+x.dataset.o), g = pos === +x.dataset.o; x.classList.add(g ? 'ok' : 'no'); ok += g; });
+      const res = $('.res', el);
+      if (ok === d.steps.length) { res.className = 'res ok'; res.textContent = 'Urutan benar! Hebat!'; el._doneOk = 1; const items = $$('.it', el).sort((a, b) => a.dataset.o - b.dataset.o); items.forEach(x => el.insertBefore(x, $('.btns', el))); award('ord-' + id, 10) || sfx.ok(); }
+      else { res.className = 'res no'; res.textContent = `${ok} dari ${d.steps.length} langkah sudah di posisi yang benar. Tekan Ulangi dan coba lagi.`; sfx.no(); }
+    }
+  });
+}
+
+/* ---- komponen: benar/salah ---- */
+function initTF(el) {
+  const id = el.dataset.tf, d = TFS[id];
+  el.innerHTML = d.map((x, i) => `<div class="row" data-i="${i}" style="flex-wrap:wrap"><p>${x[0]}</p><button data-v="1">Benar</button><button data-v="0">Salah</button><div class="ex">${x[2]}</div></div>`).join('');
+  let ans = 0, ok = 0;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]'); if (!b) return; const row = b.closest('.row'); if (row.dataset.a) return;
+    row.dataset.a = 1; ans++; const good = (b.dataset.v === '1') === d[+row.dataset.i][1]; ok += good;
+    b.classList.add(good ? 'ok' : 'no'); if (!good) $(`button[data-v="${d[+row.dataset.i][1] ? 1 : 0}"]`, row).classList.add('ok');
+    $('.ex', row).style.display = 'block'; good ? sfx.ok() : sfx.no();
+    if (ans === d.length && ok === d.length) award('tf-' + id, 5);
+  });
+}
+
+/* ---- jembatan tradisi–IPAS ---- */
+const IPN = ['Manfaat tumbuhan: pangan, obat, bahan', 'Fotosintesis', 'Kebutuhan tumbuhan: air, cahaya, udara', 'Nutrisi dan kondisi tanah', 'Sampah organik dan kompos', 'Habitat dan keseimbangan lingkungan', 'Pencegahan erosi', 'Tindakan pelestarian dan 3R'];
+const TRN = [
+  ['Persembahan', [0], 'Hasil bumi dalam persembahan berasal dari tumbuhan. Di IPAS kita belajar bahwa tumbuhan adalah sumber pangan, obat, dan bahan kebutuhan manusia.'],
+  ['Doa atau sesapa', [1, 2], 'Doa berisi harapan agar tumbuhan subur. Di IPAS, tumbuhan tumbuh subur bila kebutuhannya terpenuhi dan dapat berfotosintesis dengan baik.'],
+  ['Sesaji bubuh', [3, 4], 'Sesaji bubuh menunjukkan perhatian pada tumbuhan. Di IPAS, perhatian itu dikaitkan dengan nutrisi tanaman, kondisi tanah, dan bahan organik seperti kompos. Ingat: sesaji bubuh bukan pupuk.'],
+  ['Penghormatan pohon', [0, 5, 6], 'Pohon dihormati karena manfaatnya. Di IPAS, pohon menghasilkan oksigen, menjadi habitat hewan, dan akarnya mencegah erosi.'],
+  ['Nilai Palemahan', [5, 7], 'Palemahan berarti harmonis dengan alam. Di IPAS, nilai ini diwujudkan dengan menjaga keseimbangan lingkungan dan melakukan tindakan pelestarian.'],
+  ['Menanam dan merawat', [2, 6, 7], 'Menanam dan merawat tanaman adalah wujud nyata nilai Tumpek Uduh. Di IPAS, kegiatan ini memenuhi kebutuhan tumbuhan, mencegah erosi, dan melestarikan lingkungan.']
+];
+function initBridge() {
+  const el = $('#bmap'); if (!el) return; const seen = new Set();
+  el.innerHTML = `<svg class="ln"></svg><div class="col t"><h4>Tradisi</h4>${TRN.map((t, i) => `<button class="bn" data-tr="${i}">${t[0]}</button>`).join('')}</div><div class="col i"><h4>IPAS</h4>${IPN.map((t, i) => `<div class="bn" data-ip="${i}">${t}</div>`).join('')}</div>`;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-tr]'); if (!b) return; const t = TRN[+b.dataset.tr];
+    $$('[data-tr]', el).forEach(x => x.classList.toggle('on', x === b)); $$('[data-ip]', el).forEach(x => x.classList.toggle('lit', t[1].includes(+x.dataset.ip)));
+    const svg = $('svg.ln', el), x1 = b.offsetLeft + b.offsetWidth, y1 = b.offsetTop + b.offsetHeight / 2;
+    svg.innerHTML = t[1].map(k => { const n = $(`[data-ip="${k}"]`, el), x2 = n.offsetLeft, y2 = n.offsetTop + n.offsetHeight / 2, m = (x1 + x2) / 2; return `<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}" fill="none" stroke="#d8402f" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="22" to="0" dur=".8s" repeatCount="indefinite"/></path><circle cx="${x2}" cy="${y2}" r="5" fill="#2b8ac4"/>`; }).join('');
+    $('#bmapInfo').innerHTML = `<b>${t[0]}</b><br>${t[2]}`; sfx.tap(); seen.add(t[0]); if (seen.size >= 4) award('bmap', 10);
+  });
+}
+/* ---- Tri Hita Karana ---- */
+function initTHK() {
+  const el = $('#thk'); if (!el) return;
+  const D = [['Parahyangan', 'Hubungan harmonis manusia dengan Tuhan.', 180, 62, '#f2b705'], ['Pawongan', 'Hubungan harmonis manusia dengan sesama manusia.', 78, 172, '#2b8ac4'], ['Palemahan', 'Hubungan harmonis manusia dengan alam dan lingkungan. Inilah fokus pelajaran kita: manusia perlu menghargai, menjaga, dan memelihara alam karena lingkungan menyediakan berbagai kebutuhan hidup.', 282, 172, '#2e7d32']];
+  el.innerHTML = `<svg viewBox="0 0 360 236" role="img" aria-label="Diagram Tri Hita Karana"><path d="M180 62L78 172L282 172Z" fill="#fff3c4" stroke="#e0c46a" stroke-width="3"/><text x="180" y="138" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="17" fill="#1b5e20">Tri Hita</text><text x="180" y="156" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="17" fill="#1b5e20">Karana</text>${D.map((d, i) => `<g data-thk="${i}" tabindex="0" role="button" aria-label="${d[0]}"><circle cx="${d[2]}" cy="${d[3]}" r="${i === 2 ? 52 : 46}" fill="${d[4]}" stroke="#fff" stroke-width="5"/><text x="${d[2]}" y="${d[3] + 5}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="14" fill="${i ? '#fff' : '#3a2b00'}">${d[0]}</text></g>`).join('')}</svg>`;
+  const pick = g => { const d = D[+g.dataset.thk]; $('#thkInfo').innerHTML = `<b>${d[0]}</b><br>${d[1]}`; $$('[data-thk] circle', el).forEach(c => c.setAttribute('stroke', '#fff')); $('circle', g).setAttribute('stroke', '#d8402f'); sfx.tap(); };
+  el.addEventListener('click', e => { const g = e.target.closest('[data-thk]'); g && pick(g); });
+  el.addEventListener('keydown', e => { const g = e.target.closest('[data-thk]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g); } });
+}
+/* ---- kalender Tumpek Uduh ---- */
+function initCal() {
+  const el = $('#cal'); if (!el) return;
+  const day = 864e5, t = new Date(), today = new Date(t.getFullYear(), t.getMonth(), t.getDate()), anc = new Date(...ANCHOR_TU);
+  const diff = Math.round((today - anc) / day), k = Math.ceil(diff / 210), next = new Date(anc.getTime() + k * 210 * day), left = Math.round((next - today) / day);
+  const prev = new Date(next.getTime() - 210 * day), gal = new Date(next.getTime() + 25 * day);
+  const fmt = d => d.toLocaleDateString('id-ID', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+  el.innerHTML = `<div class="d"><small>${next.toLocaleDateString('id-ID', {month: 'short'})} ${next.getFullYear()}</small><b>${next.getDate()}</b><em>Sabtu</em></div><div><div class="note" style="font-weight:800">${left === 0 ? 'Hari ini' : 'Tumpek Uduh berikutnya'}</div><div class="cd">${left === 0 ? 'Hari ini Tumpek Uduh!' : left + ' hari lagi'}</div><div style="font-weight:700">${fmt(next)}</div><div class="note">Sebelumnya: ${fmt(left === 0 ? next : prev)}<br>Galungan berikutnya: ${fmt(gal)}</div></div>`;
+}
+/* ---- simulasi keseimbangan ---- */
+function initBalance() {
+  const svg = $('#balSvg'); if (!svg) return; const r = $('#balR');
+  const X = [30, 68, 104, 140, 176, 214, 250, 288, 324, 362], hy = x => 120 - Math.sin(x / 400 * Math.PI) * 50;
+  const tree = (x, y, s) => `<g><rect x="${x - 3}" y="${y - 30 * s}" width="6" height="${30 * s}" fill="#7a5230"/><circle cx="${x}" cy="${y - 36 * s}" r="${17 * s}" fill="#2e8b3a"/><circle cx="${x - 9 * s}" cy="${y - 28 * s}" r="${11 * s}" fill="#3aa64a"/><circle cx="${x + 9 * s}" cy="${y - 30 * s}" r="${12 * s}" fill="#27803a"/></g>`;
+  const stump = (x, y) => `<rect x="${x - 6}" y="${y - 9}" width="12" height="9" rx="2" fill="#a67a4c"/><ellipse cx="${x}" cy="${y - 9}" rx="6" ry="2.5" fill="#d9b382"/>`;
+  const draw = () => {
+    const n = +r.value, river = n >= 7 ? '#4fb3e8' : n >= 4 ? '#7fa6a8' : '#9a835f', ground = n >= 5 ? '#7cc36f' : n >= 3 ? '#b8b56a' : '#c9a36b';
+    let s = `<rect width="400" height="190" fill="#cfeafc"/><circle cx="350" cy="34" r="20" fill="#ffd54a"/><path d="M0 120 ${X.map(x => `L${x} ${hy(x)}`).join(' ')} L400 120 L400 190 L0 190Z" fill="${ground}"/><path d="M0 165 C100 150 200 178 400 160 L400 190 L0 190Z" fill="${river}"/>`;
+    if (n <= 3) s += [60, 150, 240, 320].map(x => `<path d="M${x} ${hy(x) + 6} q6 20 -4 38" stroke="#8a5a2b" stroke-width="3" fill="none" opacity=".7"/>`).join('');
+    X.forEach((x, i) => { s += i < n ? tree(x, hy(x) + 2, .9 + (i % 3) * .12) : stump(x, hy(x) + 3); });
+    if (n >= 4) s += `<path d="M120 40 q6 -6 12 0 q6 -6 12 0" stroke="#333" stroke-width="2" fill="none"/><path d="M160 28 q5 -5 10 0 q5 -5 10 0" stroke="#333" stroke-width="2" fill="none"/>`;
+    if (n >= 6) s += `<g transform="translate(196 ${hy(196) - 4})"><ellipse cx="0" cy="-10" rx="14" ry="8" fill="#c8834a"/><rect x="-10" y="-4" width="3" height="10" fill="#8a5a2b"/><rect x="7" y="-4" width="3" height="10" fill="#8a5a2b"/><circle cx="14" cy="-18" r="5" fill="#c8834a"/></g>`;
+    svg.innerHTML = s;
+    const M = [['Oksigen', n * 10, '#2e7d32'], ['Habitat hewan', n * 10, '#2e7d32'], ['Serapan air', 20 + n * 8, '#2b8ac4'], ['Risiko erosi', 100 - n * 9, '#d8402f']];
+    $('#balM').innerHTML = M.map(m => `<div class="meter"><span>${m[0]}</span><div class="tr"><i style="width:${m[1]}%;background:${m[2]}"></i></div><span>${m[1]}%</span></div>`).join('');
+    $('#balT').innerHTML = n >= 8 ? '<b>Seimbang.</b> Banyak pohon: udara segar, hewan punya rumah, air hujan meresap ke tanah.' : n >= 5 ? '<b>Mulai terganggu.</b> Beberapa hewan kehilangan tempat tinggal dan sungai mulai keruh.' : n >= 2 ? '<b>Tidak seimbang.</b> Tanah mudah terkikis, air sungai keruh, hewan pergi.' : '<b>Rusak.</b> Hampir tidak ada pohon. Tanah terbuka dan mudah tererosi. Ayo tanam kembali!';
+  };
+  r.addEventListener('input', () => { draw(); if (+r.value <= 2) S._bl = 1; if (S._bl && +r.value >= 8) award('sim-balance', 5); });
+  draw();
+}
+/* ---- simulasi hujan & erosi ---- */
+let rainRun = null;
+function initRain() {
+  const cv = $('#rainC'); if (!cv) return; const ctx = cv.getContext('2d'); let mode = 1;
+  const W = 400, H = 220, gy = x => 92 + x * .27, TR = [70, 150, 230, 310];
+  const scene = (drops = [], soil = [], lost = 0) => {
+    ctx.clearRect(0, 0, W, H); const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#9fb8c8'); sky.addColorStop(1, '#dbe8ee'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = mode ? '#6b4a2b' : '#8a6238'; ctx.beginPath(); ctx.moveTo(0, gy(0)); ctx.lineTo(W, gy(W)); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+    if (mode) { ctx.strokeStyle = '#4caf50'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, gy(0)); ctx.lineTo(W, gy(W)); ctx.stroke();
+      TR.forEach(x => { const y = gy(x); ctx.strokeStyle = '#5d3b1e'; ctx.lineWidth = 2; for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + k * 8, y + 14, x + k * 13, y + 24); ctx.stroke(); }
+        ctx.fillStyle = '#7a5230'; ctx.fillRect(x - 4, y - 46, 8, 46); ctx.fillStyle = '#2e8b3a'; ctx.beginPath(); ctx.arc(x, y - 58, 26, 0, 7); ctx.fill(); ctx.fillStyle = '#3aa64a'; ctx.beginPath(); ctx.arc(x - 12, y - 48, 15, 0, 7); ctx.fill(); });
+    } else { TR.forEach(x => { const y = gy(x); ctx.fillStyle = '#a67a4c'; ctx.fillRect(x - 7, y - 10, 14, 10); }); }
+    ctx.fillStyle = '#5aa9d6'; drops.forEach(d => ctx.fillRect(d.x, d.y, 1.6, 7));
+    ctx.fillStyle = '#c58b4a'; soil.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, 7); ctx.fill(); });
+    ctx.fillStyle = '#c58b4a'; const ph = Math.min(40, lost / 6); ctx.beginPath(); ctx.ellipse(W - 14, H - 4, 30, ph + 2, 0, Math.PI, 0); ctx.fill();
+  };
+  scene();
+  $$('[data-rmode]').forEach(b => b.addEventListener('click', () => { if (rainRun) return; mode = +b.dataset.rmode; $$('[data-rmode]').forEach(x => x.classList.toggle('on', x === b)); $('#rainN').textContent = 'Tanah terbawa: 0'; scene(); sfx.tap(); }));
+  $('#rainGo').addEventListener('click', () => {
+    if (rainRun) return; let drops = [], soil = [], lost = 0, f = 0;
+    const step = () => {
+      if (!rainRun) return; f++;
+      if (f < 600) for (let k = 0; k < 5; k++) drops.push({x: Math.random() * W, y: -8, v: 5 + Math.random() * 3});
+      drops = drops.filter(d => { d.y += d.v;
+        if (mode) for (const x of TR) { const cy = gy(x) - 58; if ((d.x - x) ** 2 + (d.y - cy) ** 2 < 26 * 26 && Math.random() < .08) return false; }
+        if (d.y >= gy(d.x)) { if (Math.random() < (mode ? .015 : .28)) soil.push({x: d.x, y: gy(d.x) - 2, v: 1 + Math.random() * 1.5}); return false; } return true; });
+      soil = soil.filter(p => { p.x += p.v * 1.4; p.y = gy(p.x) - 2; if (p.x > W) { lost++; return false; } return true; });
+      scene(drops, soil, lost); $('#rainN').textContent = 'Tanah terbawa: ' + lost;
+      if (f < 720 || drops.length || soil.length) rainRun = requestAnimationFrame(step);
+      else { rainRun = null; S.rain[mode] = lost; save(); const a = S.rain[1], b = S.rain[0];
+        $('#rainT').innerHTML = a != null && b != null ? `<b>Hasil:</b> lereng berpohon kehilangan ${a} butir tanah, lereng gundul ${b} butir. Akar mengikat tanah dan tajuk pohon menahan air hujan, sehingga erosi jauh lebih kecil.` : `<b>${lost} butir tanah</b> terbawa air. Sekarang coba kondisi lereng yang satunya untuk membandingkan.`;
+        if (a != null && b != null) award('sim-rain', 10); }
+    };
+    rainRun = requestAnimationFrame(step);
+  });
+}
+function stopSims() { if (rainRun) { cancelAnimationFrame(rainRun); rainRun = null; } }
+/* ---- fotosintesis ---- */
+function initPhoto() {
+  const svg = $('#phSvg'); if (!svg) return; const got = new Set();
+  svg.innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+  <rect width="400" height="230" fill="#e3f3fc"/><rect y="180" width="400" height="50" fill="#8a6238"/><circle cx="46" cy="40" r="24" fill="#ffcc33"/><g fill="#fff"><ellipse cx="352" cy="62" rx="34" ry="18"/><ellipse cx="330" cy="70" rx="22" ry="14"/></g><text x="352" y="67" text-anchor="middle" font-weight="800" font-size="13" fill="#555">CO₂</text>
+  <path d="M200 180V90" stroke="#3f8f3a" stroke-width="8"/><path id="lf" d="M200 110C150 60 120 90 118 110C140 130 180 128 200 110Z" fill="#43a047"/><path d="M200 96C250 46 286 70 290 92C266 112 226 112 200 96Z" fill="#43a047" id="lf2"/>
+  <g stroke="#5d3b1e" stroke-width="3" fill="none"><path d="M200 180l-20 30M200 180l20 28M200 180v34"/></g>
+  <g class="pin" data-g="sun" opacity="0"><path d="M68 54L150 98" stroke="#f2a900" stroke-width="5" marker-end="url(#ah)" stroke-dasharray="10 6"><animate attributeName="stroke-dashoffset" from="32" to="0" dur=".7s" repeatCount="indefinite"/></path></g>
+  <g class="pin" data-g="h2o" opacity="0"><path d="M214 200V122" stroke="#2b8ac4" stroke-width="5" marker-end="url(#ah)" stroke-dasharray="10 6"><animate attributeName="stroke-dashoffset" from="32" to="0" dur=".7s" repeatCount="indefinite"/></path><text x="222" y="196" font-size="12" font-weight="800" fill="#fff">Air</text></g>
+  <g class="pin" data-g="co2" opacity="0"><path d="M318 76L262 88" stroke="#777" stroke-width="5" marker-end="url(#ah)" stroke-dasharray="10 6"><animate attributeName="stroke-dashoffset" from="32" to="0" dur=".7s" repeatCount="indefinite"/></path></g>
+  <g id="phOut" opacity="0"><path d="M250 72L300 22" stroke="#2e7d32" stroke-width="5" marker-end="url(#ah)"/><rect x="296" y="6" width="96" height="24" rx="12" fill="#2e7d32"/><text x="344" y="23" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">Oksigen (O₂)</text><rect x="98" y="134" width="124" height="24" rx="12" fill="#f2b705"/><text x="160" y="151" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3a2b00">Glukosa (makanan)</text></g>`;
+  $('#phBtns').addEventListener('click', e => {
+    const b = e.target.closest('[data-ph]'); if (!b) return; got.add(b.dataset.ph); b.classList.add('used'); $(`[data-g="${b.dataset.ph}"]`, svg).setAttribute('opacity', 1); sfx.tap();
+    if (got.size === 3) { $('#phOut').setAttribute('opacity', 1); ['#lf', '#lf2'].forEach(s => $(s, svg).setAttribute('fill', '#66bb3a')); $('#phT').innerHTML = '<b>Fotosintesis terjadi!</b> Dengan cahaya matahari, air, dan karbon dioksida, daun membuat glukosa (makanan) dan melepaskan oksigen.'; award('sim-photo', 5); }
+    else $('#phT').textContent = `Bagus! ${3 - got.size} bahan lagi.`;
+  });
+}
+/* ---- bagian tumbuhan ---- */
+function initParts() {
+  const svg = $('#ptSvg'); if (!svg) return;
+  const D = {daun: ['Daun', 'Menjadi tempat utama fotosintesis.'], batang: ['Batang', 'Menopang tumbuhan dan membantu pengangkutan zat.'], akar: ['Akar', 'Menyerap air dan unsur hara serta menambatkan tumbuhan.']}; const seen = new Set();
+  svg.innerHTML = `<rect width="400" height="250" fill="#e3f3fc"/><rect y="150" width="400" height="100" fill="#8a6238"/>
+  <g data-pt="akar" style="cursor:pointer"><g stroke="#f3e2c4" stroke-width="5" fill="none" stroke-linecap="round"><path d="M200 150c-10 30-40 40-60 70M200 150c0 40 0 60 4 90M200 150c14 30 40 44 64 66M180 190c-14 6-26 4-36 0M222 196c12 4 24 2 34-6"/></g><rect x="120" y="150" width="160" height="100" fill="transparent"/></g>
+  <g data-pt="batang" style="cursor:pointer"><rect x="193" y="60" width="14" height="92" rx="5" fill="#3f8f3a"/><rect x="180" y="60" width="40" height="90" fill="transparent"/></g>
+  <g data-pt="daun" style="cursor:pointer"><path d="M200 92C150 40 108 66 104 92C132 116 176 114 200 92Z" fill="#43a047"/><path d="M200 78C252 26 294 52 298 78C270 102 226 100 200 78Z" fill="#4caf50"/><path d="M200 64C178 24 196 6 206 4C222 22 220 50 200 64Z" fill="#66bb6a"/></g>
+  <g font-weight="800" font-size="13" fill="#1b5e20"><text x="60" y="70">Daun</text><text x="236" y="132">Batang</text><text x="290" y="200" fill="#fff">Akar</text></g>`;
+  svg.addEventListener('click', e => { const g = e.target.closest('[data-pt]'); if (!g) return; const d = D[g.dataset.pt]; $('#ptT').innerHTML = `<b>${d[0]}</b>: ${d[1]}`; seen.add(g.dataset.pt); sfx.tap(); $$('[data-pt]', svg).forEach(x => x.style.filter = x === g ? 'drop-shadow(0 0 6px #f2b705)' : ''); if (seen.size === 3) award('sim-parts', 5); });
+}
+/* ---- permainan merawat tanaman ---- */
+function initCare() {
+  const svg = $('#caSvg'); if (!svg) return; let g;
+  const reset = () => { g = {day: 1, air: 55, cahaya: 40, hara: 45, gulma: 20, sehat: 70, tinggi: 1, kd: -9, over: 0}; draw('Hari ke-1. Bibit baru ditanam. Perhatikan kebutuhannya, lalu lanjutkan ke hari berikutnya.'); };
+  const cl = v => Math.max(0, Math.min(100, v));
+  const draw = msg => {
+    const h = 20 + g.tinggi * 14, leaf = g.sehat >= 60 ? '#43a047' : g.sehat >= 35 ? '#9ccc65' : '#c0a14a', lv = Math.min(8, 1 + g.tinggi);
+    let s = `<rect width="400" height="210" fill="${g.cahaya >= 50 ? '#e9f6ff' : '#c9d6df'}"/><circle cx="60" cy="40" r="${g.cahaya >= 50 ? 24 : 14}" fill="${g.cahaya >= 50 ? '#ffcc33' : '#d9c88a'}"/>
+    <path d="M150 150h100l-12 50h-76z" fill="#c8642e"/><rect x="146" y="144" width="108" height="12" rx="4" fill="#a84f22"/><ellipse cx="200" cy="150" rx="50" ry="6" fill="${g.air > 95 ? '#5aa9d6' : g.air < 25 ? '#c9a36b' : '#5d3b1e'}"/>
+    <path d="M200 150V${150 - h}" stroke="#3f8f3a" stroke-width="5"/>`;
+    for (let i = 0; i < lv; i++) { const y = 150 - 12 - i * (h - 10) / lv, dir = i % 2 ? 1 : -1; s += `<path d="M200 ${y}c${dir * 14} -16 ${dir * 30} -12 ${dir * 34} -2c${-dir * 10} 10 ${-dir * 24} 10 ${-dir * 34} 2z" fill="${leaf}"/>`; }
+    for (let i = 0; i < Math.round(g.gulma / 15); i++) { const x = 160 + i * 14; s += `<path d="M${x} 150l-3 -12M${x} 150l3 -14M${x} 150l0 -10" stroke="#7c8b2a" stroke-width="2"/>`; }
+    if (g.sehat <= 0) s += `<text x="200" y="40" text-anchor="middle" font-weight="800" font-size="18" fill="#d8402f">Tanaman layu</text>`;
+    s += `<rect x="290" y="14" width="96" height="30" rx="15" fill="#1b5e20"/><text x="338" y="34" text-anchor="middle" font-weight="800" font-size="14" fill="#fff">Hari ${Math.min(g.day, 7)} / 7</text>`;
+    svg.innerHTML = s;
+    const M = [['Air', g.air, g.air > 95 || g.air < 30 ? '#d8402f' : '#2b8ac4'], ['Cahaya', g.cahaya, g.cahaya < 50 ? '#d8402f' : '#f2b705'], ['Unsur hara', g.hara, g.hara < 30 ? '#d8402f' : '#8a6238'], ['Gulma', g.gulma, g.gulma >= 50 ? '#d8402f' : '#7c8b2a'], ['Kesehatan', g.sehat, g.sehat < 40 ? '#d8402f' : '#2e7d32']];
+    $('#caM').innerHTML = M.map(m => `<div class="meter"><span>${m[0]}</span><div class="tr"><i style="width:${cl(m[1])}%;background:${m[2]}"></i></div><span>${Math.round(cl(m[1]))}</span></div>`).join('');
+    if (msg) $('#caT').innerHTML = msg;
+  };
+  $('#caSvg').closest('.sim').addEventListener('click', e => {
+    const b = e.target.closest('[data-ca]'); if (!b) return; const a = b.dataset.ca;
+    if (a === 'ulang') { reset(); sfx.tap(); return; }
+    if (g.over) { $('#caT').innerHTML = 'Permainan selesai. Tekan <b>Ulangi</b> untuk bermain lagi.'; return; }
+    sfx.tap();
+    if (a === 'siram') { g.air += 35; if (g.air > 100) { g.air = 100; g.sehat -= 10; draw('<b>Terlalu banyak air!</b> Tanah tergenang dan akar bisa terganggu. Siram secukupnya saja.'); sfx.no(); } else draw('Tanaman disiram. Air diserap akar dari tanah.'); }
+    if (a === 'gulma') { g.gulma = 0; draw('Gulma dicabut. Sekarang tanaman tidak perlu berebut air, cahaya, dan unsur hara.'); }
+    if (a === 'cahaya') { if (g.cahaya >= 80) draw('Tanaman sudah berada di tempat yang cerah.'); else { g.cahaya = 85; draw('Tanaman dipindah ke tempat cerah. Cahaya matahari dibutuhkan untuk fotosintesis.'); } }
+    if (a === 'kompos') { if (g.day - g.kd < 3) draw('Kompos sudah diberikan. Tunggu beberapa hari sebelum menambahkannya lagi.'); else { g.hara = cl(g.hara + 40); g.kd = g.day; draw('Kompos matang ditambahkan. Bahan organik membantu memperbaiki kondisi tanah.'); } }
+    if (a === 'hari') {
+      const p = []; if (g.air < 30) p.push('kekurangan air'); if (g.air > 95) p.push('tanah tergenang'); if (g.cahaya < 50) p.push('kurang cahaya'); if (g.hara < 30) p.push('kurang unsur hara'); if (g.gulma >= 50) p.push('terlalu banyak gulma');
+      if (p.length) { g.sehat -= 12 * p.length; } else { g.sehat = cl(g.sehat + 12); g.tinggi++; }
+      g.day++; g.air = cl(g.air - 25); g.hara = cl(g.hara - 12); g.gulma = cl(g.gulma + 18);
+      if (g.sehat <= 0) { g.sehat = 0; g.over = 1; draw('<b>Tanaman layu.</b> Kebutuhannya tidak terpenuhi: ' + p.join(', ') + '. Tekan Ulangi dan coba lagi.'); sfx.no(); return; }
+      if (g.day > 7) { g.over = 1; g.day = 7; if (g.sehat >= 60) { draw(`<b>Berhasil!</b> Setelah 7 hari tanamanmu tumbuh sehat dengan ${1 + g.tinggi} helai daun. Kamu penjaga tanaman sejati!`); award('care', 15); } else draw('<b>Tanaman bertahan, tetapi kurang sehat.</b> Coba lagi dengan perawatan yang lebih teratur.'); return; }
+      draw(p.length ? `Hari ke-${g.day}. Kemarin tanaman <b>${p.join(', ')}</b>, sehingga kesehatannya turun.` : `Hari ke-${g.day}. Tanaman tumbuh lebih tinggi! Air dan unsur hara berkurang, gulma mulai tumbuh lagi.`);
+    }
+  });
+  reset();
+}
+/* ---- jurnal ---- */
+function initJournal() {
+  if (!$('#jlist')) return;
+  const t = new Date(); $('#jd').value = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+  drawJournal();
+}
+function drawJournal() {
+  const L = S.j.slice().sort((a, b) => a.d < b.d ? -1 : 1), max = Math.max(1, ...L.map(x => +x.t || 0));
+  $('#jchart').innerHTML = L.length ? L.slice(-10).map(x => `<div style="height:${(+x.t || 0) / max * 100}%" title="${esc(x.d)}"><span>${esc(x.t || 0)}</span></div>`).join('') : '<span class="note" style="margin:auto">Grafik tinggi tanaman muncul setelah kamu menyimpan catatan.</span>';
+  $('#jlist').innerHTML = L.map(x => `<div class="card"><b>${esc(new Date(x.d + 'T00:00').toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}))}</b> · tinggi ${esc(x.t || '-')} cm · ${esc(x.l || '-')} daun · ${esc(x.k)}<br>${esc(x.c || '')}<div style="text-align:right"><button class="btn" style="min-height:36px;padding:4px 10px" data-act="jdel" data-id="${esc(x.id)}">Hapus</button></div></div>`).join('');
+}
+/* ---- refleksi ---- */
+const REFL = ['Saya dapat menjelaskan pengertian lingkungan.', 'Saya dapat membedakan komponen biotik dan abiotik.', 'Saya dapat menjelaskan manfaat tumbuhan.', 'Saya dapat mengenali permasalahan lingkungan.', 'Saya dapat menjelaskan makna Tumpek Uduh.', 'Saya dapat menentukan tindakan pelestarian lingkungan.', 'Saya dapat menjelaskan hubungan penanaman pohon dengan pencegahan erosi.', 'Saya dapat menerapkan tindakan menjaga lingkungan.'];
+function initRefl() { const el = $('#refl'); if (!el) return; el.innerHTML = REFL.map((r, i) => `<div class="chk"><span>${i + 1}. ${r}</span><div class="sw"><button class="y ${S.refl[i] === 'y' ? 'on' : ''}" data-rf="${i}" data-v="y">Sudah</button><button class="n ${S.refl[i] === 'n' ? 'on' : ''}" data-rf="${i}" data-v="n">Perlu belajar lagi</button></div></div>`).join(''); }
+/* ---- glosarium ---- */
+const glossHTML = q => GLOSS.filter(g => !q || (g[0] + ' ' + g[1]).toLowerCase().includes(q.toLowerCase())).sort((a, b) => a[0].localeCompare(b[0])).map(g => `<div class="gitem"><b>${esc(g[0])}</b> <button class="ib" style="width:36px;height:36px;display:inline-grid;vertical-align:middle" data-act="say" data-t="${esc(g[0] + '. ' + g[1])}" aria-label="Dengarkan ${esc(g[0])}"><svg style="width:18px;height:18px"><use href="#i-read"/></svg></button><br>${esc(g[1])}</div>`).join('') || '<p class="note" style="padding:12px">Istilah tidak ditemukan.</p>';
+function initGlossPage() { const el = $('#gpage'); if (!el) return; el.innerHTML = glossHTML(''); $('#gq2').addEventListener('input', e => el.innerHTML = glossHTML(e.target.value)); }
+/* ---- daftar isi ---- */
+function tocHTML(cls) { let last = ''; return PAGES.map((p, i) => { let h = ''; if (p.s !== last) { last = p.s; h += cls ? `<button class="s" data-act="go" data-p="${i}">${SEC[p.s]}</button>` : `<div class="dsec">${SEC[p.s]}</div>`; } return h + (cls ? `<button data-act="go" data-p="${i}">${p.t}<span>${i || ''}</span></button>` : `<button class="ditem" data-act="go" data-p="${i}"><i>${i || '–'}</i>${p.t}${S.seen[i] ? '<svg class="ok"><use href="#i-check"/></svg>' : ''}</button>`); }).join(''); }
+function initToc() { const el = $('#toc2'); if (el) el.innerHTML = tocHTML(1); }
+/* ---- lencana & sertifikat ---- */
+const BADGES = [['Sahabat Tumpek Uduh', () => S.done.bmap], ['Pengenal Lingkungan', () => S.done['quiz-q1'] && S.done['sort-bioabio']], ['Detektif Lingkungan', () => S.done['quiz-q2'] && S.done['sort-sampah']], ['Penjaga Tanaman', () => S.done['quiz-q3'] && S.done.care], ['Juara Evaluasi', () => (S.ev || 0) >= 75]];
+function renderBadges() { const el = $('#badges'); if (!el) return; el.innerHTML = BADGES.map(b => `<div class="badge ${b[1]() ? 'on' : ''}"><i><svg><use href="#i-star"/></svg></i>${b[0]}</div>`).join(''); }
+async function makeCert() {
+  const name = ($('#c-nama').value || '').trim(); if (!name) { toast('Tulis namamu dulu'); $('#c-nama').focus(); return; }
+  try { await document.fonts.ready; } catch (e) {}
+  const c = document.createElement('canvas'); c.width = 1200; c.height = 850; const x = c.getContext('2d');
+  x.fillStyle = '#fffdf5'; x.fillRect(0, 0, 1200, 850); x.fillStyle = '#2e7d32'; x.fillRect(0, 0, 1200, 850); x.fillStyle = '#fffdf5'; x.fillRect(30, 30, 1140, 790);
+  x.strokeStyle = '#f2b705'; x.lineWidth = 8; x.strokeRect(52, 52, 1096, 746);
+  const leaf = (cx, cy, r, a) => { x.save(); x.translate(cx, cy); x.rotate(a); x.fillStyle = '#43a047'; x.beginPath(); x.ellipse(0, 0, r, r * .45, 0, 0, 7); x.fill(); x.strokeStyle = '#1b5e20'; x.lineWidth = 3; x.beginPath(); x.moveTo(-r, 0); x.lineTo(r, 0); x.stroke(); x.restore(); };
+  [[110, 110, 50, .7], [170, 90, 34, 1.4], [1090, 110, 50, 2.4], [1030, 90, 34, 1.8], [110, 740, 50, -.7], [1090, 740, 50, -2.4]].forEach(l => leaf(...l));
+  x.textAlign = 'center'; x.fillStyle = '#1b5e20'; x.font = '800 40px "Baloo 2", sans-serif'; x.fillText('FLODUH', 600, 150);
+  x.font = '800 66px "Baloo 2", sans-serif'; x.fillText('Sertifikat Penjaga Lingkungan', 600, 240);
+  x.fillStyle = '#4b5a45'; x.font = '700 28px Nunito, sans-serif'; x.fillText('diberikan kepada', 600, 310);
+  x.fillStyle = '#d8402f'; x.font = '800 72px "Baloo 2", sans-serif'; x.fillText(name.slice(0, 32), 600, 400);
+  x.fillStyle = '#f2b705'; x.fillRect(360, 425, 480, 5);
+  x.fillStyle = '#1d2b1a'; x.font = '700 27px Nunito, sans-serif';
+  x.fillText('telah menyelesaikan pembelajaran IPAS Pelestarian Lingkungan', 600, 485); x.fillText('berbasis tradisi Tumpek Uduh dan berjanji menjaga alam.', 600, 525);
+  const badges = BADGES.filter(b => b[1]()).length;
+  x.font = '800 30px Nunito, sans-serif'; x.fillStyle = '#2e7d32'; x.fillText(`${S.pts} Daun Poin  ·  ${badges} lencana  ·  Nilai evaluasi ${S.ev != null ? S.ev : '–'}`, 600, 600);
+  const t = new Date(); x.fillStyle = '#4b5a45'; x.font = '700 24px Nunito, sans-serif'; x.fillText(t.toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}), 600, 690);
+  x.font = '700 20px Nunito, sans-serif'; x.fillText('Lingkungan lestari, kehidupan lebih baik!', 600, 740);
+  $('#certBox').innerHTML = `<img class="cert" alt="Sertifikat Penjaga Lingkungan untuk ${esc(name)}" src="${c.toDataURL('image/png')}"><p class="note">Ambil tangkapan layar atau tekan lama gambar untuk menyimpan sertifikatmu.</p>`;
+  award('cert', 5) || sfx.win();
+}
+/* ---- salin jawaban ---- */
+function copyAnswers(btn) {
+  const pre = btn.dataset.pre, pg = btn.closest('.pg');
+  let out = [`FLODUH – ${btn.dataset.title}`];
+  if (btn.dataset.name) { const n = document.getElementById(btn.dataset.name); if (n && n.value) out.push('Nama: ' + n.value); }
+  $$(`[id^="${pre}-"]`, pg).forEach(f => { const lab = (f.labels && f.labels[0] ? f.labels[0].textContent : f.getAttribute('aria-label')) || f.id; const v = f.tagName === 'SELECT' ? (f.value ? f.options[f.selectedIndex].text : '') : f.value; out.push(`${lab}: ${v || '-'}`); });
+  if (pre === 'j' && S.j.length) { out.push('', 'Catatan pengamatan:'); S.j.slice().sort((a, b) => a.d < b.d ? -1 : 1).forEach(x => out.push(`- ${x.d}: tinggi ${x.t || '-'} cm, ${x.l || '-'} daun, ${x.k}. ${x.c || ''}`)); }
+  if (pre === 'rf') { out.push('', 'Daftar periksa:'); REFL.forEach((r, i) => out.push(`- ${r} ${S.refl[i] === 'y' ? '[Sudah]' : S.refl[i] === 'n' ? '[Perlu belajar lagi]' : '[-]'}`)); }
+  const text = out.join('\n');
+  const fallback = () => { $('#mbody').innerHTML = `<h3 style="font-size:22px;color:var(--leafd)">Salin jawabanmu</h3><p class="note">Pilih semua teks di bawah, lalu salin.</p><textarea rows="12" readonly style="width:100%">${esc(text)}</textarea>`; $('#modal').classList.add('open'); $('#mbody textarea').select(); };
+  try { navigator.clipboard.writeText(text).then(() => toast('Jawaban disalin. Tempelkan ke WhatsApp atau formulir guru.'), fallback); } catch (e) { fallback(); }
+}
+function chkSel(s, sound = true) { const ok = s.value === s.dataset.key; s.classList.toggle('ok', !!s.value && ok); s.classList.toggle('no', !!s.value && !ok); return ok; }
+
+/* ---- navigasi ---- */
+function visible() { const i = pf ? pf.getCurrentPageIndex() : S.pg; if (!pf || pf.getOrientation() === 'portrait' || i === 0) return [i]; return [i, i + 1].filter(x => x < PAGES.length); }
+function go(i) { i = Math.max(0, Math.min(PAGES.length - 1, i)); closeDrawers(); if (!pf) return; const cur = pf.getCurrentPageIndex(); if (Math.abs(i - cur) <= 2) pf.flip(i); else { pf.turnToPage(i); onFlip(); } }
+function onFlip() {
+  const v = visible(); S.pg = v[0]; v.forEach(i => S.seen[i] = 1); save(); stopSpeak(); stopSims(); $('#pop').classList.remove('show');
+  const n = PAGES.length; $('#slider').value = S.pg; $('#pno').textContent = v.map(i => i === 0 ? 'Sampul' : i === n - 1 ? 'Belakang' : i).join('–') + ' / ' + (n - 2);
+  $('#ptitle').textContent = v.map(i => PAGES[i].t).join(' · '); $('#bPrev').disabled = S.pg === 0; $('#bNext').disabled = v[v.length - 1] >= n - 1;
+  try { history.replaceState(null, '', '#hal-' + S.pg); } catch (e) {}
+}
+function closeDrawers() { $$('.drawer,.scrim').forEach(d => d.classList.remove('open')); }
+function openDrawer(id) { closeDrawers(); $(id).classList.add('open'); $('#scrim').classList.add('open'); }
+
+/* ---- bagikan ---- */
+const SHARE_URL = 'https://zhydenxray.github.io/floduh/';
+function shareLink() { const here = $('#shPage') && $('#shPage').checked; return SHARE_URL + (here && S.pg ? '#hal-' + S.pg : ''); }
+function drawShare() {
+  const u = shareLink(); $('#shUrl').value = u;
+  $('#shWa').href = 'https://wa.me/?text=' + encodeURIComponent('Ayo belajar dengan FLODUH, flipbook IPAS berbasis tradisi Tumpek Uduh: ' + u);
+  const box = $('#shQr'); box.innerHTML = '';
+  if (window.QRCode) { try { new QRCode(box, {text: u, width: 184, height: 184, correctLevel: QRCode.CorrectLevel.M}); } catch (e) { box.textContent = 'Kode QR tidak tersedia'; } } else box.innerHTML = '<span class="note">Kode QR belum termuat</span>';
+}
+function openShare() {
+  $('#mbody').innerHTML = `<div class="shr"><h3>Bagikan FLODUH</h3><p class="note">Kirim tautan ini ke siswa, atau minta siswa memindai kode QR dengan kamera HP.</p>
+  <input id="shUrl" readonly aria-label="Tautan FLODUH">
+  <label class="opt"><input type="checkbox" id="shPage">Buka langsung di halaman ${S.pg ? S.pg + ' (' + esc(PAGES[S.pg].t) + ')' : 'ini'}</label>
+  <div class="btns"><button class="btn pri" data-act="shCopy"><svg><use href="#i-copy"/></svg>Salin tautan</button><a class="btn gold" id="shWa" target="_blank" rel="noopener">Kirim lewat WhatsApp</a></div>
+  <div class="qr" id="shQr"></div>
+  <p class="note">Catatan untuk guru: tautan ini terbuka untuk siapa saja yang menerimanya.</p></div>`;
+  $('#modal').classList.add('open'); drawShare(); $('#shPage').addEventListener('change', drawShare);
+}
+/* ---- event global ---- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]');
+  if (!e.target.closest('#pop,.gl')) $('#pop').classList.remove('show');
+  if (!t) return; const a = t.dataset.act;
+  if (a === 'go') go(+t.dataset.p);
+  else if (a === 'flip') { t.classList.toggle('on'); sfx.tap(); }
+  else if (a === 'tab') { const tb = t.closest('.tabs'); $$('.tb button', tb).forEach(b => b.setAttribute('aria-selected', b === t)); $$(':scope>.tp', tb).forEach((p, i) => p.classList.toggle('on', i === +t.dataset.i)); sfx.tap(); }
+  else if (a === 'hot') { const h = t.closest('.hot'), id = h.dataset.hot; t.classList.add('seen'); const d = HOTSRC[id][+t.dataset.i]; $('#hi-' + id).innerHTML = `<b>${d.t}</b><br>${d.d}`; sfx.tap(); if ($$('.dot', h).every(x => x.classList.contains('seen'))) award('hot-' + id, 5); }
+  else if (a === 'read') { const i = +t.closest('.pg').dataset.i; say(pageText(i), t); }
+  else if (a === 'gloss') { e.preventDefault(); showPop(t, t.dataset.term); }
+  else if (a === 'say') say(t.dataset.t, null);
+  else if (a === 'sortChk') sortCheck(t.closest('.sorter'));
+  else if (a === 'sortReset') t.closest('.sorter')._render();
+  else if (a === 'ordReset') { const o = t.closest('.ord'); o._doneOk = 0; o._render(); }
+  else if (a === 'chkl1') { const ss = $$('#l1tab select'); const ok = ss.filter(s => chkSel(s)).length, r = $('#l1res'); if (ok === ss.length) { r.className = 'res ok'; r.textContent = 'Semua benar!'; award('lks1-tab', 5) || sfx.ok(); } else { r.className = 'res no'; r.textContent = `${ok} dari ${ss.length} benar. Perbaiki pilihan yang merah.`; sfx.no(); } }
+  else if (a === 'copy') copyAnswers(t);
+  else if (a === 'done') { award(t.dataset.id, 10) || toast('Sudah ditandai selesai'); }
+  else if (a === 'cert') makeCert();
+  else if (a === 'shCopy') { const u = shareLink(); try { navigator.clipboard.writeText(u).then(() => toast('Tautan disalin'), () => { $('#shUrl').select(); toast('Tekan lama tautan lalu salin'); }); } catch (er) { $('#shUrl').select(); toast('Tekan lama tautan lalu salin'); } }
+  else if (a === 'jadd') { const d = $('#jd').value; if (!d) { toast('Isi tanggal pengamatan'); return; } S.j.push({id: Date.now().toString(36), d, t: $('#jt').value, l: $('#jl').value, k: $('#jk').value, c: $('#jc').value.trim()}); $('#jt').value = $('#jl').value = $('#jc').value = ''; save(); drawJournal(); award('jurnal', 10) || toast('Catatan tersimpan'); }
+  else if (a === 'jdel') { S.j = S.j.filter(x => x.id !== t.dataset.id); save(); drawJournal(); }
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-rf]'); if (!b) return; S.refl[b.dataset.rf] = b.dataset.v; $$(`[data-rf="${b.dataset.rf}"]`).forEach(x => x.classList.toggle('on', x === b)); save(); sfx.tap(); if (Object.keys(S.refl).length === REFL.length) award('refl-list', 5); });
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.matches('[data-act=ba]')) { const ba = t.closest('.ba'), v = t.value; $('.af', ba).style.clipPath = `inset(0 0 0 ${v}%)`; $('.hd', ba).style.left = v + '%'; }
+  if (t.matches('[data-save]') && t.id) { S.f[t.id] = t.value; save(); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.matches('[data-act=vfile]') && t.files[0]) { const v = document.createElement('video'); v.controls = true; v.src = URL.createObjectURL(t.files[0]); const box = t.closest('.vid'); $('video', box)?.remove(); box.appendChild(v); }
+  if (t.matches('[data-save]') && t.id) { S.f[t.id] = t.value; save(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,select')) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); pf && pf.flipNext(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); pf && pf.flipPrev(); } else if (e.key === 'Escape') { closeDrawers(); $('#modal').classList.remove('open'); $('#pop').classList.remove('show'); }
+});
+
+window.FLODUH = {QZ, PAGES};
+function start(hot) {
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(S, s); } catch (e) {}
+  if (hot && typeof hot === 'object' && hot.f) S = Object.assign(S, hot);
+  window.claude?.hot?.snapshot?.(() => S);
+  $('#ptsn').textContent = S.pts; $('#bSnd').classList.toggle('on', !S.snd); $('#bSnd use').setAttribute('href', S.snd ? '#i-sound' : '#i-mute');
+  build();
+  const m = location.hash.match(/hal-(\d+)/); const startPage = m ? Math.min(+m[1], PAGES.length - 1) : (S.pg || 0);
+  const Lib = window.St && window.St.PageFlip;
+  if (!Lib) { $('#loading').textContent = 'Gagal memuat mesin flipbook. Periksa koneksi internet, lalu muat ulang.'; return; }
+  pf = new Lib($('#book'), {width: 500, height: 700, size: 'stretch', minWidth: 260, maxWidth: 640, minHeight: 300, maxHeight: 900, showCover: true, usePortrait: true, useMouseEvents: false, mobileScrollSupport: true, drawShadow: true, maxShadowOpacity: .35, flippingTime: 750, startPage, autoSize: true});
+  pf.loadFromHTML($$('#book .page'));
+  pf.on('flip', () => { onFlip(); sfx.flip(); });
+  pf.on('changeOrientation', onFlip);
+  $('#slider').max = PAGES.length - 1; onFlip(); $('#loading').remove();
+  $('#slider').addEventListener('input', e => go(+e.target.value));
+  $('#bPrev').onclick = () => pf.flipPrev(); $('#bNext').onclick = () => pf.flipNext();
+  $('#bShare').onclick = openShare;
+  $('#bToc').onclick = () => { $('#tocList').innerHTML = tocHTML(0); openDrawer('#toc'); };
+  $('#bGlo').onclick = () => { $('#gList').innerHTML = glossHTML($('#gq').value); openDrawer('#glo'); setTimeout(() => $('#gq').focus(), 300); };
+  $('#gq').addEventListener('input', e => $('#gList').innerHTML = glossHTML(e.target.value));
+  $('#scrim').onclick = closeDrawers; $$('[data-close]').forEach(b => b.onclick = closeDrawers);
+  $('[data-mclose]').onclick = () => $('#modal').classList.remove('open');
+  $('#bSnd').onclick = () => { S.snd = S.snd ? 0 : 1; save(); $('#bSnd').classList.toggle('on', !S.snd); $('#bSnd use').setAttribute('href', S.snd ? '#i-sound' : '#i-mute'); sfx.tap(); };
+  $('#bRead').onclick = () => say(visible().map(pageText).join('. '), $('#bRead'));
+  $('#bFull').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => toast('Layar penuh tidak tersedia di sini')); } catch (e) { toast('Layar penuh tidak tersedia di sini'); } };
+  // geser (swipe) untuk membalik halaman
+  let sw = null; const wrap = $('#wrap');
+  wrap.addEventListener('pointerdown', e => { if (e.target.closest('button,input,textarea,select,a,label,summary,.chip,.ba,.sim,.dot,.gl,video,.bmap,svg')) return; sw = {x: e.clientX, y: e.clientY}; });
+  wrap.addEventListener('pointerup', e => { if (!sw) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y; sw = null; if (Math.abs(dx) > 60 && Math.abs(dy) < 70) dx < 0 ? pf.flipNext() : pf.flipPrev(); });
+  wrap.addEventListener('pointercancel', () => sw = null);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>
