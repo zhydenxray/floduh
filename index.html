@@ -405,6 +405,9 @@ table.t select.ok{border-color:var(--leaf);background:var(--leafl)}table.t selec
 .fc.tall .f img{object-fit:cover}
 .ord .it img{object-fit:cover}
 .grid .card img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.gf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff6cc;border:2.5px solid #e3b81f;border-radius:16px;padding:10px 12px;margin:4px 0 12px}
+.gf>div{flex:1;min-width:170px}.gf b{display:block;font:700 17px "Baloo 2",Nunito,sans-serif;color:#1b5e20}.gf span{font-size:13px;color:#4b5a45}
+.gf a.btn{text-decoration:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -420,6 +423,14 @@ const VIDEOS = {
   kompos: {judul: 'Video: Membuat kompos dari sampah organik', url: 'https://www.youtube.com/results?search_query=cara+membuat+kompos+untuk+anak+SD'},
   menanam: {judul: 'Video: Cara menanam pohon yang benar', url: 'https://www.youtube.com/results?search_query=cara+menanam+bibit+pohon+untuk+anak'}
 };
+/* Google Form (nilai tercatat untuk guru) */
+const FORMS = {
+  q1: 'https://docs.google.com/forms/d/e/1FAIpQLSc92s502jx8Xo5anF8T5FBRpPiwII44EABN-ozJvuCsACtRjg/viewform',
+  q2: 'https://docs.google.com/forms/d/e/1FAIpQLSc2T95MzHTO02wWHWFR2ZXJwNWN7Hl-jxi4zBidmHKsweKMEQ/viewform',
+  q3: 'https://docs.google.com/forms/d/e/1FAIpQLSd0TnzB9inupB-NQltwlFlQwp_yPdCeHMFXCo99FQ4XfRTNsw/viewform',
+  ev: 'https://docs.google.com/forms/d/e/1FAIpQLSdGCz23tuuROYYAP-ibFbaIJUUGmUM4tAFMpJ0-HfZggzCAlQ/viewform'
+};
+const GF = (id, label) => FORMS[id] ? `<div class="gf"><div><b>${label || 'Kerjakan di Google Form'}</b><span>Jawabanmu dikirim ke guru dan nilainya tercatat.</span></div><a class="btn pri" href="${FORMS[id]}" target="_blank" rel="noopener">Buka Google Form</a></div>` : '';
 const ANCHOR_TU = [2026, 4, 23]; // Sabtu, 23 Mei 2026 = Tumpek Uduh (Saniscara Kliwon Wuku Wariga); berulang tiap 210 hari
 
 /* ============ helper tampilan ============ */
@@ -438,7 +449,7 @@ const HOT = (id, img, alt, pts) => (HOTSRC[id] = pts, `<div class="hot" data-hot
 const BA = (a, b, la, lb) => `<div class="ba">${IMG(a, la)}<div class="af">${IMG(b, lb)}</div><div class="hd"></div><span class="lb l">${la}</span><span class="lb r">${lb}</span><input type="range" min="0" max="100" value="50" data-act="ba" aria-label="Geser untuk membandingkan ${la} dan ${lb}"></div>${HINT('Geser gambar ke kiri dan ke kanan untuk membandingkan.')}`;
 const BR = (t, tsub, i, isub, why) => `<div class="bridge"><div class="t"><small>Tradisi Tumpek Uduh</small><b>${t}</b>${tsub ? `<div class="note">${tsub}</div>` : ''}</div><div class="m"><svg><use href="#i-link"/></svg></div><div class="i"><small>Konsep IPAS</small><b>${i}</b>${isub ? `<div class="note">${isub}</div>` : ''}</div>${why ? `<div class="why">${why}</div>` : ''}</div>`;
 const SORT = id => `<div class="sorter" data-sort="${id}"></div>`;
-const QUIZ = id => `<div class="quiz" data-quiz="${id}"></div>`;
+const QUIZ = id => `${GF(id)}<div class="quiz" data-quiz="${id}"></div><p class="note" style="margin-top:6px">Kuis di atas untuk latihan mandiri. Untuk nilai resmi, kerjakan lewat Google Form.</p>`;
 const ORD = id => `<div class="ord" data-ord="${id}"></div>`;
 const TF = id => `<div class="tf" data-tf="${id}"></div>`;
 const FLD = (id, label, rows) => `<div class="fld"><label for="${id}">${label}</label>${rows === 0 ? `<input id="${id}" data-save>` : `<textarea id="${id}" rows="${rows || 2}" data-save placeholder="Tulis jawabanmu di sini…"></textarea>`}</div>`;
@@ -907,6 +918,7 @@ ${TABS([
 <p class="note">Bacalah setiap soal dengan teliti dan kerjakan secara mandiri. Nilai akhir muncul setelah soal terakhir.</p>${FLD('ev-nama', 'Nama', 0)}${QUIZ('ev')}`},
 /* 45 */ {s: 'end', t: 'Evaluasi: Soal Uraian', h: () => `${H('Evaluasi', '', 'Evaluasi Pembelajaran', 'Bagian B · Soal uraian')}
 <p class="note">Jawablah menggunakan kalimat yang jelas. Berikan alasan atau contoh apabila diminta. Periksa kembali jawaban sebelum disalin dan dikumpulkan.</p>
+${GF('ev', 'Kerjakan Bagian A dan B di Google Form')}
 ${['C1', 'C2', 'C3', 'C4'].map(lv => `<h3>${{C1: 'Mengingat (C1)', C2: 'Memahami (C2)', C3: 'Menerapkan (C3)', C4: 'Menganalisis (C4)'}[lv]}</h3>` + URAIAN.map((u, i) => u[0] === lv ? FLD('u-' + (i + 1), `${i + 1}. ${u[1]}`) : '').join('')).join('')}
 <div class="btns"><button class="btn gold" data-act="copy" data-pre="u" data-title="Evaluasi Uraian" data-name="ev-nama"><svg><use href="#i-copy"/></svg>Salin semua jawaban</button><button class="btn" data-act="done" data-id="uraian"><svg><use href="#i-check"/></svg>Tandai selesai</button></div>`},
 /* 46 */ {s: 'end', t: 'Refleksi Pembelajaran', h: () => `${H('Penutup', '', 'Refleksi Pembelajaran', 'Apa yang sudah kalian pelajari?')}
