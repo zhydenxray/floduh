@@ -401,6 +401,10 @@ table.t select.ok{border-color:var(--leaf);background:var(--leafl)}table.t selec
 .bub.tip .kids img.ch{height:88px}.bub.tip div{font-size:13.5px;font-weight:800;color:#145a86;background:#eaf6ff;border-color:#7cc0ee}.bub.tip div::before{border-right-color:#7cc0ee}
 .pfoot{height:28px;background:linear-gradient(#2e7d32,#1b5e20);font-size:13px}
 @media(max-width:480px){.bub .kids img.ch{height:110px}.ph h2{max-width:80%}}
+.fc .f img{object-fit:contain;background:#fff}
+.fc.tall .f img{object-fit:cover}
+.ord .it img{object-fit:cover}
+.grid .card img{aspect-ratio:1/1;object-fit:cover;width:100%}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -711,13 +715,13 @@ ${SORT('bioabio')}`},
 /* 16 */ {s: 'p1', t: 'Hubungan Biotik dan Abiotik', h: () => `${H('Pertemuan 1', '', 'Hubungan Biotik dan Abiotik', 'Bagaimana keduanya saling berhubungan?')}
 <p>Komponen biotik dan abiotik saling berhubungan dalam mendukung kehidupan. Perhatikan contoh pada sebuah pohon.</p>
 ${HOT('tree', 'tree_hot', 'Pohon dengan cahaya matahari, udara, air, tanah, burung, rusa, dan anak', [
- {x: 12, y: 18, t: 'Cahaya matahari', d: 'Daun menerima cahaya matahari untuk melakukan fotosintesis.'},
- {x: 86, y: 22, t: 'Udara', d: 'Udara menyediakan karbon dioksida yang dibutuhkan tumbuhan dalam fotosintesis. Pohon menghasilkan oksigen.'},
- {x: 50, y: 30, t: 'Daun', d: 'Daun adalah tempat utama fotosintesis. Pohon menghasilkan bahan makanan dan oksigen.'},
- {x: 13, y: 74, t: 'Air', d: 'Akar menyerap air dari tanah. Air dibutuhkan untuk fotosintesis.'},
- {x: 86, y: 86, t: 'Tanah', d: 'Akar pohon menyerap air dan unsur hara dari tanah.'},
- {x: 40, y: 72, t: 'Hewan', d: 'Hewan memanfaatkan pohon sebagai tempat berlindung atau sumber makanan.'},
- {x: 87, y: 58, t: 'Manusia', d: 'Manusia memanfaatkan hasil tumbuhan untuk memenuhi kebutuhan hidup.'}
+ {x: 12, y: 10, t: 'Cahaya matahari', d: 'Daun menerima cahaya matahari untuk melakukan fotosintesis.'},
+ {x: 90, y: 10, t: 'Udara', d: 'Udara menyediakan karbon dioksida yang dibutuhkan tumbuhan dalam fotosintesis. Pohon menghasilkan oksigen.'},
+ {x: 48, y: 22, t: 'Daun', d: 'Daun adalah tempat utama fotosintesis. Pohon menghasilkan bahan makanan dan oksigen.'},
+ {x: 14, y: 88, t: 'Air', d: 'Akar menyerap air dari tanah. Air dibutuhkan untuk fotosintesis.'},
+ {x: 85, y: 88, t: 'Tanah', d: 'Akar pohon menyerap air dan unsur hara dari tanah.'},
+ {x: 30, y: 62, t: 'Hewan', d: 'Hewan memanfaatkan pohon sebagai tempat berlindung atau sumber makanan.'},
+ {x: 72, y: 58, t: 'Manusia', d: 'Manusia memanfaatkan hasil tumbuhan untuk memenuhi kebutuhan hidup.'}
 ])}
 <h3>Jika salah satu terganggu…</h3>
 ${ACC([{t: 'Tanah rusak', h: 'Pertumbuhan tumbuhan dapat terganggu.'}, {t: 'Air tercemar', h: 'Organisme yang membutuhkan air tersebut dapat mengalami gangguan.'}, {t: 'Pohon berkurang', h: 'Hewan yang bergantung pada pohon dapat kehilangan tempat hidup.'}])}
